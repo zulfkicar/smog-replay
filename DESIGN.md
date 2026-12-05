@@ -1,0 +1,61 @@
+# Pakistan Smog Replay — study and interface
+
+**Local implementation:** the first station-replay journey below is implemented in `public/`. Run `python serve.py` and open http://127.0.0.1:8796/. The geographic footprint chapter now has a separate local route, `/geography.html`, using archived forecast runs and date-matched estimates (19–24 Nov 2026). The frozen LightGBM + empirical residual replay uses 2,568 scored 24h and 2,252 scored 72h records. See [verification](docs/design/verification.md).
+
+Design direction, 4 December 2026. Not a deployed app or a new research result. Keep the current admissions note deliverable; use its verified examples to seed this longer-term project.
+
+## One question, two scales
+
+At the time a forecast would have been made, what was the probability that the future daily mean would exceed the study threshold? At the valid time, where do we have evidence that it did? Intended audiences: a Pakistani reader investigating a smog episode and a technical reader inspecting forecast skill. Audience needs are hypotheses, not interview findings.
+
+## First journey: forecast, then reveal
+
+Start on a dated historical episode in one city. Show issue time, valid window, station and model version. Show a dotted forecast trace or the recorded probability, whichever the saved model actually produces. A labelled Reveal measurements button adds the observed series, threshold outcome and coverage. Link to other eligible dates and a keyboard-accessible station table. Never imply the researcher issued a historical replay live. On mobile show the episode and evidence before the national overview. Text labels and distinct marks must carry meaning without colour; no autoplay or drag-only slider.
+
+Map typography: system sans, tabular figures for times and concentrations. Quiet neutral geography; dark blue forecast marks, dark solid observed points, hatching plus text for unavailable evidence. Give concentration (µg/m³) and exceedance probability (%) different legends. Use province/district boundaries for orientation only. No interpolation between the four historical stations.
+
+## Research protocol
+
+First produce a joined record per station, issue time, horizon and valid window: forecast, baseline, observed daily mean, coverage flags, units, threshold and provenance. Derive event labels exactly as in the frozen 75 µg/m³ manuscript protocol; a concentration threshold is not a probability cutoff. Check a rendered row against source records and reconcile station totals before making a map. The existing case_table.csv includes probabilities at other thresholds, not a ready-made 75-threshold replay.
+
+Predefine and score all eligible dates; case-study episodes illustrate results and do not select the evaluation population. Compare 24 h and 72 h to a past-only baseline at matched sites/times, using a probability score, reliability, and misses/false alerts at a declared operating point. Report counts and missingness; describe differences between stations, not district-wide accuracy.
+
+## Second journey: geographic footprint
+
+Separate newer external comparison, not an extension of the frozen historical score. Select a forecast issue and valid date, then compare a documented as-issued grid (only if archived for that date) with a later satellite/model estimate. Overlay measured concentrations only at monitors. Compare like units/windows; do not subtract a probability raster from a concentration. For each scored pair store grid-cell selection, instrument ID, QC, coordinates, timestamps and training/calibration independence. If no dated grid exists, use station forecast markers only. Missing overlap yields “not evaluated,” not zero. No health advice or autonomous alerts.
+
+## References and implementation boundary
+
+Desk references (text reviewed 4 December): [Hawanama benchmark](https://hawanama.org/benchmark/) distinguishes as-issued forecasts, hindcasts and estimate maps. Adapt those distinctions; do not duplicate the live tracker. [Refero Styles](https://styles.refero.design/) was consulted for design directions; no visual export or component was adopted. Prefer a map-linked casebook over either a live AQI ranking or an animated heatmap with no ground observations. Candidate components: native date and station controls, reveal button, accessible table, simple SVG traces; defer raster map dependency until archived layers and terms are verified. No UI, assets, new data ingestion or browser testing in this design pass.
+
+## Map-first tracker revision · 5 December
+
+The geographic route now uses a slim top nav, tool rail, full-height pan/zoom map, a floating concentration legend (lower bounds in µg/m³), a right-hand inspector and a bottom surface selector. On narrow screens the inspector follows the map. This supersedes the original wide-screen article layout on the geographic route only. The original station replay and data contracts remain unchanged.
+
+Playback: order frames by valid time, then initialization time for ties. Changing issue/lead, stepping or playing updates both surfaces and the exact-time measured points atomically. Preserve selection even when its station has no reading. Offline OSM context is cartographic background only, not the historical pollution footprint. Select national, Karachi or Lahore extent for the corresponding detail extract.
+
+## Full geographic archive (supersedes the 18-frame pilot)
+Choose the valid date and hour in Pakistan time; the lead selector lists forecasts available for that same hour. Playback advances once per distinct valid timestamp, keeping the requested lead when available (otherwise the shortest available). The UI loads per-frame grids on demand from loopback; a bounded browser cache avoids a single oversized initial download. The station panel lists all exact-time numeric PM2.5 reports from the mirrored public Pakistan catalogue, with station search and provider QC. Missing hours have no marker. The Sources panel reports unsupported registry IDs and snapshot coverage. Forecast-only dates remain selectable when the later daily estimate or monitor histories do not yet exist.
+
+## Local build, 5 December: archive investigation
+Start at Pakistan, then select a district or an individual station. Districts use the retained Hawanama ADM2 geometry (157 units); city labels in the benchmark remain provider registry groupings, not administrative joins. Retain the native 0.1-degree grid for numeric sampling. The default surface interpolates scalar values within valid containing cells for display; missing cells remain transparent in the generated texture. Roads and district outlines stay above the surface. Facility locations do not establish cause.
+
+The district directory explicitly lists places without readings. A benchmark residual links to its original valid instant, lead and station. Common support is the intersection of station and valid time over all six leads. The persistence comparator uses initialization-hour observations, not verified delivery timestamps. CSV is the selected matched-pair ledger; print uses the browser. Canned district questions reuse the same QC-filtered data as rankings. No cloud, live inference or new model training.
+
+Local context provenance: boundaries from https://hawanama.org/pakistan_districts.geojson (vintage unverified); VIIRS from https://hawanama.org/api/v1/ops/analyst-desk/fires?date=2026-11-21 (regional footprint, 587 detections that PKT date, filtered by acquisition time, not guaranteed historically available); kilns from Hamdani et al., https://zenodo.org/records/17897579 (MD5 verified CSV, inventory, not operating status on replay date). Archived wind, population, other five industrial inventories and independent reference monitor validation are not implemented. Local browser tests: check_geo.cjs and check_phases.cjs, with serve.py on loopback 8796.
+## Research screens · 5 December
+Warning explorer revision: promote Smog warnings to a benchmark tab and suppress the unrelated archive introduction on that route. The main journey is city and lead → one warning decision → three clickable counts → one dated case. Keep input provenance one optional disclosure away; keep hashes in source data, not reader-facing prose. Native slider (one percentage point per step) for trying the trade-off, buttons for jumping to dates, native select for a long list of dates. These are design hypotheses, not findings from resident interviews.
+Alert replay: keep the existing research-study route. Use native city, horizon, outcome and date selectors above one forecast, rather than a calendar heatmap that makes missing days look like non-events. Show the probability, target window and numeric outcome together. Default to fully measured targets. Keep a changed sensor feed visible on the selected case and separate in the historical comparison.
+The three study routes now use the Hawanama screenshots and benchmark (https://hawanama.org/benchmark/) as the main reference: persistent four-way navigation, monitor-count rankings, a lead-specific error headline before the full ledger, white surfaces and tabular numerals. Keep the map muted behind observations and never raise the analytical resolution of a forecast with terrain. Station replay prioritises the forecast/reveal task; longer observed history is separate by instrument, without filling missing dates. Preserve all archive selectors, map links and existing tests. Alternative warm editorial layout and external UI dependencies rejected: neither improves comparison on small screens. Relief is generated locally from AWS Terrain Tiles (Terrarium), https://registry.opendata.aws/terrain-tiles/. Scores and evidence states do not depend on the relief layer.
+
+Tracker: float a collapsible measured summary over the map and keep archive time visible. Research pages: white canvas, divider-led sections, one decision at a time. Benchmark modes are archive, prospective and research; historical study hashes remain addressable. Districts lead with ranked measurements and province browsing.
+
+City inspector: distinguish registry cities from administrative districts. Ranked cities open a fitted geographic extent; a site selector narrows the paired trend from city mean to one instrument. Show 48 prior hours at a fixed forecast lead, never a daily estimate as measured truth. Provide a numeric table with time-to-map actions. Share the selected frame, lead, city/station and model layer in the URL. National view keeps station dots; at city scale use measured numeric markers where there is space.
+
+Ask drawer: original local, bounded archive Q&A in the existing map rail. Each answer records its hour, lead and link. Unsupported questions receive an explanation instead of invented attribution. Pan gesture: preview the existing map with a composited translation; commit its new geographic coordinates once on release. Keep inspector and playback controls stationary. No rendering-language migration.
+
+Chat: render the question as a bubble and the answer as readable text with a place/time stamp, ranked numeric rows and map actions. The scrollable conversation and follow-ups sit above a fixed composer; mobile uses a bottom sheet. The visible map sets the scope; nationwide city rankings explicitly label their different denominator. Preserve the transcript across in-map jumps. Hawanama screenshot 9 is the interaction reference, not a source of code or branding.
+
+Default station explorer: daily Smog Replay predictions as discrete enrolled-monitor markers. Hollow = unavailable, never clean air. Independent national/city camera and keyboard station selector use local map context without an hourly grid dependency. The daily inspector states target, issue and measurement separately. Comparison chart, scores, CSV and supported Ask queries use one matched-row module; historical Hawanama frames keep their own URLs and attribution.
+
+Historical station data has a separate catalogue, route parameter, marked CSV and persistent retrospective notice. The live view remains default. A compact mobile control grid and inline selection readout keep the map closer to the first screen. Missing shards clear old answers and offer retry; historical rows never receive fabricated issue timestamps.

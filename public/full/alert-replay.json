@@ -1,0 +1,33 @@
+{
+  "city": "Lahore",
+  "issued": "17 Feb 2025, 08:00",
+  "fold": "01 Feb 2025, 05:00",
+  "probability": 0.9422119095343896,
+  "past_start": "16 Feb 2025, 08:00",
+  "past_end": "17 Feb 2025, 08:00",
+  "last_label": "17 Feb 2025, 07:00",
+  "last": 365.0,
+  "past_mean": 136.83333333333334,
+  "met_time": "14 Feb 2025, 08:00",
+  "solar_time": "10 Feb 2025, 08:00",
+  "temperature": 15.41,
+  "wind": 1.53,
+  "start": "17 Feb 2025, 09:00",
+  "end": "18 Feb 2025, 09:00",
+  "actual": 173.79166666666666,
+  "n": 24,
+  "threshold": 75,
+  "band": [
+    90,
+    100
+  ],
+  "total": 261,
+  "hits": 257,
+  "mean_probability": 0.9763369142667399,
+  "source": {
+    "file": "p75_operational_predictions.parquet",
+    "sha256": "55c9a20ab6da29ab853220e401f76ce86abd9fbc66d3cc541ce08510708f1f8c",
+    "column": "p_two_stage",
+    "utc": "2025-02-17T03:00:00+00:00"
+  }
+}

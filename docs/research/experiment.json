@@ -1,0 +1,24 @@
+{
+  "short_train": 360,
+  "expanded_train": 634,
+  "train_start": "2021-12-04",
+  "train_end": "2025-02-28",
+  "paired_temp_minus_candidate_ci": {
+    "robust_short": [
+      -0.02301544328969035,
+      0.62944544335838
+    ],
+    "robust_long": [
+      -0.5180120626310468,
+      0.34352016028539684
+    ]
+  },
+  "source_hashes": {
+    "karachi-ledger.csv": "771335525b4fd3e5fe77bd547a2525d4c9a2306b36e7c1ef4765abe56468b067",
+    "paired.csv": "1dba540067597b86a883191a386778987e8028803da2518d997e09e72893e8bc",
+    "2025-12-01-matched.csv": "29e9f7fa2b3103f73ed8bd8ba0296e49d6f2a889fdcefc6af445c89209d85974",
+    "2026-12-01-matched.csv": "d42bdca21cbc9f34e8c28e911b472d26f314056f5e2026fb809f7f2027b20cda",
+    "multan-2025-12-01-matched.csv": "fc8c526d73983b702d7c4d5c63f1ffa7c32507db4cd162252996a21c943279ee",
+    "multan-2026-12-01-matched.csv": "6c60742effac97624898b46192473b56c8acd3cabc10c003c44c653aeee36130"
+  }
+}

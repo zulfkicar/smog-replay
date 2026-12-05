@@ -1,0 +1,22 @@
+{
+  "version": "evening-2315-v1",
+  "cols": [
+    "p",
+    "gap",
+    "tilt"
+  ],
+  "coef": [
+    -0.14986361878212515,
+    -0.20153788093576425,
+    0.35495046414215753
+  ],
+  "intercept": 11.526309260163574,
+  "rows": 1275,
+  "last_train": "2025-02-28",
+  "sha256_inputs": {
+    "openaq_pm25_lahore.csv": "435556e2ed8bff89f0635ba997b264cb38f1a9634b9fddc3d4a7875129b7348a",
+    "openaq_pm25_karachi.csv": "975a73742dca1d0bfb24179ba21fce9a612e84ebd3f830548b3ad7c7b2c2f200",
+    "openaq_pm25_islamabad.csv": "7317ff839dfbe2047149e0513d711685965b9a9961fc92c8b8169b093c5b104f",
+    "openaq_pm25_peshawar.csv": "ff873c7448c7390e1abbbc01353c079d02f9794af224f5a22f104bbe461e03ec"
+  }
+}

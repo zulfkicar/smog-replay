@@ -1,0 +1,102 @@
+[
+  {
+    "day": "2026-11-15",
+    "matched": 188,
+    "sha256": "0c0c4c3d536cc89771312b437d17f30db34d95ab3560f6e44ac0da1e94137556"
+  },
+  {
+    "day": "2026-11-16",
+    "matched": 184,
+    "sha256": "5eba2f2a27f01e01032b9ccf1596369367754df6b4b00dbbdfa7358ece01b840"
+  },
+  {
+    "day": "2026-11-17",
+    "matched": 179,
+    "sha256": "6983734a0b1abe38499a979aa4c0ec5d0ffd1ffc5c09864a3a8900e45f715e83"
+  },
+  {
+    "day": "2026-11-18",
+    "matched": 184,
+    "sha256": "1266cec98b24b8ce6689617aba8dbdee55a0a772fa135a79e547fbcdf492490b"
+  },
+  {
+    "day": "2026-11-19",
+    "matched": 190,
+    "sha256": "4e2a3bdf9cbccc9b5460096e48fc701816c4f827d9caca8e6791de72068a4569"
+  },
+  {
+    "day": "2026-11-20",
+    "matched": 191,
+    "sha256": "f049dc46c4f3ba9037db14ee1476c24e268b260ff4a6183e0efe6e29bc882f51"
+  },
+  {
+    "day": "2026-11-21",
+    "matched": 185,
+    "sha256": "d5f8def85a45047875fe4bfec5d4ad558490addd7642d6de32ace48434fc699b"
+  },
+  {
+    "day": "2026-11-22",
+    "matched": 178,
+    "sha256": "2c094cfa4482a073e091e76ae045bcb9ac2a4f531e80009d2d165f051d7b7f02"
+  },
+  {
+    "day": "2026-11-23",
+    "matched": 185,
+    "sha256": "792f42976fddcb9a26bc0bf6c0974f36729b216f02a3b1d5975e345b520c121e"
+  },
+  {
+    "day": "2026-11-24",
+    "matched": 174,
+    "sha256": "debf60100878e63e77b68ce4697b39a59dda775bcd08bbabd2426e8411a95c48"
+  },
+  {
+    "day": "2026-11-25",
+    "matched": 173,
+    "sha256": "b9237a4e6f9f993eedba594f1229276768474f15dd32ec024890c02db04489e5"
+  },
+  {
+    "day": "2026-11-26",
+    "matched": 168,
+    "sha256": "f06f687b8b8c3d7cfe44c0c76bda63b69079c67b7a72e02fc76e66d2424d08c8"
+  },
+  {
+    "day": "2026-11-27",
+    "matched": 167,
+    "sha256": "b32fd63a99585793b105842eea2182998e5c87fd93a3c977bf4aa7300c07f85e"
+  },
+  {
+    "day": "2026-11-28",
+    "matched": 176,
+    "sha256": "e05d2917c4750fc52a2f72779d39a4c3dd3da9d0f22db6ad40b6e178166338db"
+  },
+  {
+    "day": "2026-11-29",
+    "matched": 211,
+    "sha256": "f37e560113c0afe410df8f518378649996d17ba107b854563e51226d3c866f9d"
+  },
+  {
+    "day": "2026-11-30",
+    "matched": 218,
+    "sha256": "dcf67ea4cc01a8d1888813b582d9f62042576f124d5777e7b465e90b7b48afdd"
+  },
+  {
+    "day": "2026-12-01",
+    "matched": 209,
+    "sha256": "1bd65373466ab122e07d5ccc38cc3ef16c636f09937d8170513b66790efbb88b"
+  },
+  {
+    "day": "2026-12-02",
+    "matched": 193,
+    "sha256": "966567522d8b18b711afcb9ac53eb74dc9e3f989c88b6df4d515e06e4a7b43bb"
+  },
+  {
+    "day": "2026-12-03",
+    "matched": 192,
+    "sha256": "1bd0b4f5bfbd88e71d5435d9afe9edb242a131d661d9581ef9992ee67302225d"
+  },
+  {
+    "day": "2026-12-04",
+    "matched": 184,
+    "sha256": "3cce48e0f785d51238e898bbb38a62ea585db33d190fed6059f935a627b9cc2d"
+  }
+]

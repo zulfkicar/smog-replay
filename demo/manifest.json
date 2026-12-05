@@ -1,0 +1,11 @@
+{
+  "file": "episode.json",
+  "sha256": "25307e9c17552c45689ca3ebe6959145a3f7e80174637f9f8edadd6a51db2678",
+  "observation_source": "StateAir Lahore / OpenAQ v3",
+  "location": 8664,
+  "sensor": 25135,
+  "observation_source_url": "https://api.openaq.org/v3/sensors/25135/hours",
+  "source_raw_csv_sha256": "435556e2ed8bff89f0635ba997b264cb38f1a9634b9fddc3d4a7875129b7348a",
+  "forecasts": "LightGBM 24h and 72h retrospective test predictions, project export_replay.py",
+  "selection": "Four consecutive non-imputed windows with paired leads, 2021-01-09 through 2021-01-12; illustration only, not a general performance estimate."
+}

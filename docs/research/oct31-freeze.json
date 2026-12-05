@@ -1,0 +1,26 @@
+{
+  "version": "oct31-v1",
+  "cutoff": "2026-10-31",
+  "last_training_target": "2025-02-28",
+  "rows": 5073,
+  "features": [
+    "carry",
+    "late",
+    "background",
+    "phase",
+    "phase2",
+    "late_phase"
+  ],
+  "coef": [
+    -0.16792949270811036,
+    0.15379131128392576,
+    0.38278529196892197,
+    -2.1288836149786894,
+    3.580903455160651,
+    0.01050425809342319
+  ],
+  "intercept": 24.520428845168325,
+  "error_window_days": 7,
+  "shrink": 3,
+  "lag_hours": 2
+}
