@@ -1,0 +1,546 @@
+{
+  "_about": "Notes the chat shows for questions about what things mean and how the archive works. Each is written from this project's README, its build code (quality checks) and its level definitions, plus the standard definition of PM2.5; none is from other sources. The chat shows a note as written; the optional AI only chooses which one. The Urdu is a first draft awaiting native-speaker review.",
+  "passages": [
+    {
+      "id": "pm25",
+      "title": {
+        "en": "What PM2.5 is",
+        "ur": "PM2.5 کیا ہے"
+      },
+      "text": {
+        "en": "PM2.5 is the amount of very fine particles in the air, those 2.5 micrometres across or smaller, measured in micrograms per cubic metre (µg/m³). Every value in this archive is a daily average of PM2.5.",
+        "ur": "PM2.5 ہوا میں بہت باریک ذرات کی مقدار ہے، جو 2.5 مائیکرومیٹر یا اس سے چھوٹے ہوں، اور اسے مائیکروگرام فی مکعب میٹر (µg/m³) میں ناپا جاتا ہے۔ اس ریکارڈ میں ہر قدر PM2.5 کی روزانہ اوسط ہے۔"
+      },
+      "keys": {
+        "en": [
+          "pm2.5",
+          "pm25",
+          "particles",
+          "particulate",
+          "micrograms",
+          "µg/m³",
+          "ug/m3"
+        ],
+        "ur": [
+          "پی ایم",
+          "ذرات",
+          "مائیکروگرام"
+        ]
+      }
+    },
+    {
+      "id": "levels",
+      "title": {
+        "en": "The levels and the AQI",
+        "ur": "سطحیں اور AQI"
+      },
+      "text": {
+        "en": "Each daily PM2.5 value is given a level and an AQI number on the US AQI scale (2024 version): Good up to 9 µg/m³ (AQI 0–50), Moderate up to 35.4 (51–100), Unhealthy for some up to 55.4 (101–150), Unhealthy up to 125.4 (151–200), Very unhealthy up to 225.4 (201–300) and Hazardous above that (301 and up). The AQI is a 0–500 index made from the PM2.5 value; it is not a separate measurement.",
+        "ur": "ہر روزانہ PM2.5 قدر کو امریکی AQI پیمانے (2024 ورژن) پر ایک سطح اور AQI نمبر دیا جاتا ہے: اچھی 9 µg/m³ تک (AQI 0–50)، درمیانی 35.4 تک (51–100)، حساس افراد کے لیے مضر 55.4 تک (101–150)، مضرِ صحت 125.4 تک (151–200)، انتہائی مضرِ صحت 225.4 تک (201–300) اور اس سے اوپر خطرناک (301 اور اوپر)۔ AQI قدر سے بنایا گیا 0–500 کا اشاریہ ہے، الگ پیمائش نہیں۔"
+      },
+      "keys": {
+        "en": [
+          "aqi",
+          "index",
+          "level",
+          "levels",
+          "scale",
+          "good",
+          "moderate",
+          "unhealthy",
+          "hazardous",
+          "colour",
+          "color",
+          "colours",
+          "colors",
+          "category"
+        ],
+        "ur": [
+          "اے کیو آئی",
+          "سطح",
+          "سطحیں",
+          "پیمانہ",
+          "رنگ",
+          "خطرناک"
+        ]
+      }
+    },
+    {
+      "id": "who",
+      "title": {
+        "en": "The WHO guideline",
+        "ur": "عالمی ادارۂ صحت کی حد"
+      },
+      "text": {
+        "en": "The World Health Organization's 2021 guideline for a 24-hour average of PM2.5 is 15 µg/m³. Answers say how many times above it a day was, for example \"about 10× the WHO daily guideline\".",
+        "ur": "عالمی ادارۂ صحت (WHO) کی 2021 کی حد PM2.5 کی 24 گھنٹے کی اوسط کے لیے 15 µg/m³ ہے۔ جوابات بتاتے ہیں کہ کوئی دن اس سے کتنے گنا زیادہ تھا، مثلاً \"عالمی حد سے تقریباً 10 گنا\"۔"
+      },
+      "keys": {
+        "en": [
+          "who",
+          "world health organization",
+          "guideline",
+          "limit"
+        ],
+        "ur": [
+          "عالمی ادارہ",
+          "حد",
+          "گنا"
+        ]
+      }
+    },
+    {
+      "id": "smogday",
+      "title": {
+        "en": "What a smog day is",
+        "ur": "سموگ والا دن کیا ہے"
+      },
+      "text": {
+        "en": "Here a smog day is a day whose average PM2.5 is above 75 µg/m³. That is the 24-hour target in Pakistan's National Clean Air Policy, and it is also the event the smog-day chance forecasts.",
+        "ur": "یہاں سموگ والا دن وہ ہے جس کی اوسط PM2.5 75 µg/m³ سے زیادہ ہو۔ یہ پاکستان کی قومی صاف ہوا پالیسی کا 24 گھنٹے کا ہدف ہے، اور یہی وہ واقعہ ہے جس کا امکان پیشگوئی بتاتی ہے۔"
+      },
+      "keys": {
+        "en": [
+          "smog day",
+          "smog days",
+          "75",
+          "threshold",
+          "target",
+          "national clean air policy",
+          "policy"
+        ],
+        "ur": [
+          "سموگ والا دن",
+          "سموگ والے دن",
+          "ہدف",
+          "پالیسی",
+          "تعریف"
+        ]
+      }
+    },
+    {
+      "id": "districtvalue",
+      "title": {
+        "en": "How a district's daily value is worked out",
+        "ur": "ضلع کی روزانہ قدر کیسے بنتی ہے"
+      },
+      "text": {
+        "en": "Each district has one daily value, used everywhere on the site: the average of its monitors that have a full day (18 of 24 hourly readings, or 6 of 8 three-hourly readings from 11 November 2026). From 1 January 2025, a district with no such monitor uses PAQI's daily estimate map (for 4–7 December 2026, its forecast). Where there is neither, it uses the average of its low-cost sensors, uncorrected and labelled. Otherwise it has no value and is grey on the map.",
+        "ur": "ہر ضلع کی ایک روزانہ قدر ہے جو سائٹ پر ہر جگہ استعمال ہوتی ہے: اس کے ان مانیٹروں کی اوسط جن کا پورا دن ہو (24 میں سے 18 گھنٹہ وار ریڈنگز، یا 11 نومبر 2026 سے 8 میں سے 6 تین گھنٹہ وار)۔ یکم جنوری 2025 سے، جس ضلع میں ایسا مانیٹر نہ ہو وہ PAQI کا روزانہ اندازہ نقشہ استعمال کرتا ہے (4–7 دسمبر 2026 کے لیے اس کی پیشگوئی)۔ دونوں نہ ہوں تو کم قیمت سینسروں کی اوسط، بغیر درستی اور نشان کے ساتھ۔ ورنہ کوئی قدر نہیں اور نقشے پر سرمئی۔"
+      },
+      "keys": {
+        "en": [
+          "district value",
+          "daily value",
+          "calculated",
+          "computed",
+          "worked out",
+          "grey",
+          "gray",
+          "full day"
+        ],
+        "ur": [
+          "روزانہ قدر",
+          "حساب",
+          "اوسط",
+          "سرمئی"
+        ]
+      }
+    },
+    {
+      "id": "basis",
+      "title": {
+        "en": "Measured, estimate, forecast and low-cost",
+        "ur": "پیمائش، اندازہ، پیشگوئی اور کم قیمت سینسر"
+      },
+      "text": {
+        "en": "Every value says where it came from. Measured: the average of the district's PAQI monitors or US embassy and consulate monitors. Estimate: PAQI's daily model map, from 1 January 2025, for districts without a monitor. Forecast: PAQI's forecast map, used only for 4–7 December 2026. Low-cost: the uncorrected average of AirGradient or Clarity sensors, used only when nothing else is available.",
+        "ur": "ہر قدر بتاتی ہے کہ وہ کہاں سے آئی۔ پیمائش: ضلع کے PAQI مانیٹروں یا امریکی سفارت خانے و قونصل خانوں کے مانیٹروں کی اوسط۔ اندازہ: PAQI کا روزانہ ماڈل نقشہ، یکم جنوری 2025 سے، ان اضلاع کے لیے جہاں مانیٹر نہیں۔ پیشگوئی: PAQI کا پیشگوئی نقشہ، صرف 4–7 دسمبر 2026 کے لیے۔ کم قیمت: AirGradient یا Clarity سینسروں کی بغیر درستی اوسط، صرف جب اور کچھ نہ ہو۔"
+      },
+      "keys": {
+        "en": [
+          "measured",
+          "estimate",
+          "estimated",
+          "model",
+          "forecast",
+          "low-cost",
+          "lowcost",
+          "basis"
+        ],
+        "ur": [
+          "پیمائش",
+          "اندازہ",
+          "ماڈل",
+          "پیشگوئی",
+          "کم قیمت"
+        ]
+      }
+    },
+    {
+      "id": "estimates",
+      "title": {
+        "en": "How accurate the estimate maps are",
+        "ur": "اندازہ نقشے کتنے درست ہیں"
+      },
+      "text": {
+        "en": "PAQI's daily estimate maps cover every district from 1 January 2025. PAQI reports the 2026 map's accuracy against its own monitors as a mean absolute error of 19.4 µg/m³ and a correlation of 0.86, and says it reads low in the smog season. The 2025 maps use an earlier model. Where a district has monitors, the site uses the measurement and shows the model's value only for comparison.",
+        "ur": "PAQI کے روزانہ اندازہ نقشے یکم جنوری 2025 سے ہر ضلع کا احاطہ کرتے ہیں۔ PAQI اپنے مانیٹروں کے مقابلے میں 2026 کے نقشے کی درستی اوسط مطلق غلطی 19.4 µg/m³ اور تعلق 0.86 بتاتا ہے، اور کہتا ہے کہ سموگ کے موسم میں یہ کم پڑھتا ہے۔ 2025 کے نقشے پرانے ماڈل کے ہیں۔ جہاں مانیٹر ہوں، سائٹ پیمائش استعمال کرتی ہے اور ماڈل کی قدر صرف موازنے کے لیے دکھاتی ہے۔"
+      },
+      "keys": {
+        "en": [
+          "accurate",
+          "accuracy",
+          "error",
+          "mae",
+          "estimate map",
+          "estimates",
+          "model map",
+          "reliable",
+          "trust",
+          "reads low",
+          "underestimate"
+        ],
+        "ur": [
+          "درست",
+          "درستی",
+          "غلطی",
+          "بھروسہ",
+          "اندازہ نقشہ"
+        ]
+      }
+    },
+    {
+      "id": "coverage",
+      "title": {
+        "en": "Which years and districts have data",
+        "ur": "کن سالوں اور اضلاع کا ڈیٹا ہے"
+      },
+      "text": {
+        "en": "Coverage is uneven. Lahore, Karachi, Islamabad and Peshawar have US embassy and consulate monitors from 2019 to early 2025 (Islamabad to February 2026). From 2018 to 2024 only 4 to 13 districts have measurements in any year. PAQI's network grows in 2025 and 2026, mostly from November 2025, and from 1 January 2025 the estimate maps give every district a value. Because the networks change, a difference between years is not by itself a trend.",
+        "ur": "ڈیٹا ہر جگہ برابر نہیں۔ لاہور، کراچی، اسلام آباد اور پشاور میں امریکی سفارت خانے اور قونصل خانوں کے مانیٹر 2019 سے 2025 کے شروع تک ہیں (اسلام آباد فروری 2026 تک)۔ 2018 سے 2024 تک کسی بھی سال صرف 4 سے 13 اضلاع میں پیمائش ہے۔ PAQI کا نیٹ ورک 2025 اور 2026 میں بڑھتا ہے، زیادہ تر نومبر 2025 سے، اور یکم جنوری 2025 سے اندازہ نقشے ہر ضلع کو قدر دیتے ہیں۔ نیٹ ورک بدلنے کی وجہ سے سالوں کا فرق خود بخود رجحان نہیں۔"
+      },
+      "keys": {
+        "en": [
+          "coverage",
+          "years",
+          "which districts",
+          "no data",
+          "missing",
+          "gaps",
+          "trend",
+          "trends",
+          "getting worse",
+          "getting better",
+          "improving"
+        ],
+        "ur": [
+          "کوریج",
+          "سال",
+          "ڈیٹا نہیں",
+          "رجحان",
+          "بہتر",
+          "بدتر"
+        ]
+      }
+    },
+    {
+      "id": "lowcost",
+      "title": {
+        "en": "Low-cost sensors",
+        "ur": "کم قیمت سینسر"
+      },
+      "text": {
+        "en": "91 low-cost sensors (AirGradient and Clarity, via OpenAQ) add 15 to 30 districts from late 2024. They give a district a value only when no PAQI or US monitor reported, and their readings are shown uncorrected. About half of AirGradient's sensors in Pakistan are the devices PAQI publishes, so those are skipped and nothing counts twice. On those shared devices the raw readings track PAQI's closely (correlation 0.98).",
+        "ur": "91 کم قیمت سینسر (AirGradient اور Clarity، بذریعہ OpenAQ) 2024 کے آخر سے 15 سے 30 اضلاع کا اضافہ کرتے ہیں۔ یہ کسی ضلع کو قدر صرف تب دیتے ہیں جب کسی PAQI یا امریکی مانیٹر نے رپورٹ نہ کیا ہو، اور ان کی ریڈنگز بغیر درستی کے دکھائی جاتی ہیں۔ پاکستان میں AirGradient کے تقریباً آدھے سینسر وہی ہیں جو PAQI شائع کرتا ہے، اس لیے انہیں چھوڑ دیا جاتا ہے اور کچھ دو بار نہیں گنا جاتا۔ ان مشترکہ آلات پر خام ریڈنگز PAQI کے بہت قریب ہیں (تعلق 0.98)۔"
+      },
+      "keys": {
+        "en": [
+          "low-cost",
+          "lowcost",
+          "sensor",
+          "sensors",
+          "airgradient",
+          "clarity",
+          "openaq",
+          "cheap",
+          "uncorrected"
+        ],
+        "ur": [
+          "سینسر",
+          "کم قیمت",
+          "سستے"
+        ]
+      }
+    },
+    {
+      "id": "chance",
+      "title": {
+        "en": "The smog-day chance",
+        "ur": "سموگ والے دن کا امکان"
+      },
+      "text": {
+        "en": "For Lahore, Karachi, Islamabad and Peshawar, the site shows a probability that the next day would be a smog day (average above 75 µg/m³), issued at 08:00 Pakistan time, 24 and 72 hours ahead. The chances for 2021 to 2025 are the research paper's held-out replay, checked against the US monitor. The chances for October to December 2026 come from a separate experimental model trained on corrected low-cost sensors; they are in-sample and labelled experimental. It is a retrospective study, not a warning anyone received.",
+        "ur": "لاہور، کراچی، اسلام آباد اور پشاور کے لیے سائٹ یہ امکان دکھاتی ہے کہ اگلا دن سموگ والا ہوگا (اوسط 75 µg/m³ سے زیادہ)، جو پاکستانی وقت صبح 8 بجے، 24 اور 72 گھنٹے پہلے جاری ہوا۔ 2021 سے 2025 کے امکانات تحقیقی مقالے کی الگ رکھی گئی دہرائی ہیں، جنہیں امریکی مانیٹر سے جانچا گیا۔ اکتوبر سے دسمبر 2026 کے امکانات ایک الگ تجرباتی ماڈل سے ہیں جو درست کیے گئے کم قیمت سینسروں پر تربیت یافتہ ہے؛ یہ تجرباتی کہلاتے ہیں۔ یہ ماضی کا مطالعہ ہے، کسی کو ملنے والی وارننگ نہیں۔"
+      },
+      "keys": {
+        "en": [
+          "chance",
+          "probability",
+          "forecast",
+          "prediction",
+          "predict",
+          "percent",
+          "warning",
+          "alert",
+          "experimental"
+        ],
+        "ur": [
+          "امکان",
+          "پیشگوئی",
+          "فیصد",
+          "وارننگ",
+          "تجرباتی"
+        ]
+      }
+    },
+    {
+      "id": "paper",
+      "title": {
+        "en": "What the research found",
+        "ur": "تحقیق سے کیا معلوم ہوا"
+      },
+      "text": {
+        "en": "The research behind the smog-day chance compares thirteen probability models on identical forecasts from January 2021 to March 2025, using one US reference monitor per city. A hybrid ensemble had the lowest 24-hour Brier loss (0.0889, against 0.1008 for SARIMAX and 0.1010 for an LSTM). At 72 hours a seasonal model led (0.1040). A rule that lets other cities recalibrate a city's model did not show a measurable gain. This is a retrospective evaluation, not a guarantee for live use.",
+        "ur": "سموگ والے دن کے امکان کے پیچھے تحقیق جنوری 2021 سے مارچ 2025 تک ایک جیسی پیشگوئیوں پر تیرہ امکانی ماڈلوں کا موازنہ کرتی ہے، ہر شہر کے ایک امریکی مانیٹر کے ساتھ۔ ایک مخلوط ماڈل کا 24 گھنٹے کا Brier نقصان سب سے کم تھا (0.0889، SARIMAX کے 0.1008 اور LSTM کے 0.1010 کے مقابلے میں)۔ 72 گھنٹے پر موسمی ماڈل آگے تھا (0.1040)۔ دوسرے شہروں سے ماڈل درست کرنے کے اصول سے ناپنے کے قابل فائدہ نہیں ہوا۔ یہ ماضی کا جائزہ ہے، حقیقی استعمال کی ضمانت نہیں۔"
+      },
+      "keys": {
+        "en": [
+          "research",
+          "paper",
+          "study",
+          "results",
+          "findings",
+          "brier",
+          "models",
+          "ensemble",
+          "lstm",
+          "sarimax",
+          "machine learning",
+          "best model"
+        ],
+        "ur": [
+          "تحقیق",
+          "مقالہ",
+          "نتائج",
+          "ماڈل"
+        ]
+      }
+    },
+    {
+      "id": "sources",
+      "title": {
+        "en": "Where the data comes from",
+        "ur": "ڈیٹا کہاں سے آتا ہے"
+      },
+      "text": {
+        "en": "PAQI / Hawanama (Pakistan Air Quality Initiative): monitor readings, daily estimate maps from 1 January 2025 and forecasts, from its API, licensed CC BY 4.0. The US Department of State's AirNow and StateAir: the embassy and consulate monitors, via OpenAQ, US public domain. The OpenAQ archive: PAQI readings from November 2025 and low-cost sensors from AirGradient (CC BY 4.0) and Clarity (CC0). Everything can be downloaded as CSV on the Data page.",
+        "ur": "PAQI / ہوانامہ (پاکستان ایئر کوالٹی انیشی ایٹو): مانیٹر ریڈنگز، یکم جنوری 2025 سے روزانہ اندازہ نقشے اور پیشگوئیاں، اس کے API سے، CC BY 4.0 لائسنس۔ امریکی محکمۂ خارجہ کا AirNow اور StateAir: سفارت خانے اور قونصل خانوں کے مانیٹر، بذریعہ OpenAQ، امریکی پبلک ڈومین۔ OpenAQ آرکائیو: نومبر 2025 سے PAQI ریڈنگز اور AirGradient (CC BY 4.0) اور Clarity (CC0) کے کم قیمت سینسر۔ سب کچھ ڈیٹا صفحے پر CSV میں ڈاؤن لوڈ ہو سکتا ہے۔"
+      },
+      "keys": {
+        "en": [
+          "source",
+          "sources",
+          "data from",
+          "come from",
+          "comes from",
+          "paqi",
+          "hawanama",
+          "airnow",
+          "stateair",
+          "embassy",
+          "openaq",
+          "licence",
+          "license",
+          "download",
+          "csv",
+          "cite",
+          "credit"
+        ],
+        "ur": [
+          "ذریعہ",
+          "ذرائع",
+          "کہاں سے",
+          "ہوانامہ",
+          "سفارت خانہ",
+          "ڈاؤن لوڈ",
+          "لائسنس"
+        ]
+      }
+    },
+    {
+      "id": "qc",
+      "title": {
+        "en": "Quality checks",
+        "ur": "معیار کی جانچ"
+      },
+      "text": {
+        "en": "A day counts for a monitor only with 18 of its 24 hourly readings. The US monitors report 985 µg/m³, their upper limit, when stuck; those hours are dropped and the day is recomputed from its other hours, or dropped if fewer than 18 remain. This removed a run of stuck days at the Peshawar consulate from 30 September to 2 October 2023. PAQI readings that PAQI marks invalid are not used.",
+        "ur": "کسی مانیٹر کا دن تب ہی گنا جاتا ہے جب اس کی 24 میں سے 18 گھنٹہ وار ریڈنگز ہوں۔ امریکی مانیٹر اٹک جانے پر 985 µg/m³، اپنی بالائی حد، رپورٹ کرتے ہیں؛ وہ گھنٹے نکال دیے جاتے ہیں اور دن باقی گھنٹوں سے دوبارہ نکالا جاتا ہے، یا 18 سے کم بچیں تو نکال دیا جاتا ہے۔ اس سے 30 ستمبر سے 2 اکتوبر 2023 تک پشاور قونصل خانے کے اٹکے ہوئے دن ہٹ گئے۔ جن PAQI ریڈنگز کو PAQI غلط قرار دے وہ استعمال نہیں ہوتیں۔"
+      },
+      "keys": {
+        "en": [
+          "quality",
+          "qc",
+          "check",
+          "checks",
+          "cleaned",
+          "cleaning",
+          "stuck",
+          "985",
+          "invalid",
+          "errors",
+          "wrong data",
+          "outlier",
+          "outliers"
+        ],
+        "ur": [
+          "معیار",
+          "جانچ",
+          "غلط",
+          "اٹکا"
+        ]
+      }
+    },
+    {
+      "id": "causes",
+      "title": {
+        "en": "What causes smog",
+        "ur": "سموگ کی وجہ"
+      },
+      "text": {
+        "en": "This archive records how much PM2.5 there was, not why. It has no data on emissions, crop burning, traffic, industry or weather, so it cannot say what caused smog on a given day. It can show when and where levels were high, which you can compare across districts, days and winters.",
+        "ur": "یہ ریکارڈ بتاتا ہے کہ PM2.5 کتنی تھی، یہ نہیں کہ کیوں۔ اس میں اخراج، فصلیں جلانے، ٹریفک، صنعت یا موسم کا ڈیٹا نہیں، اس لیے یہ نہیں بتا سکتا کہ کسی دن سموگ کی وجہ کیا تھی۔ یہ دکھا سکتا ہے کہ سطحیں کب اور کہاں زیادہ تھیں، جن کا اضلاع، دنوں اور سردیوں میں موازنہ کیا جا سکتا ہے۔"
+      },
+      "keys": {
+        "en": [
+          "why",
+          "cause",
+          "causes",
+          "caused",
+          "reason",
+          "because",
+          "crop burning",
+          "stubble",
+          "traffic",
+          "industry",
+          "weather",
+          "winter",
+          "fog",
+          "inversion",
+          "source of smog"
+        ],
+        "ur": [
+          "کیوں",
+          "وجہ",
+          "وجوہات",
+          "فصل",
+          "ٹریفک",
+          "سردی"
+        ]
+      }
+    },
+    {
+      "id": "health",
+      "title": {
+        "en": "The advice shown with each level",
+        "ur": "ہر سطح کے ساتھ دی گئی ہدایات"
+      },
+      "text": {
+        "en": "The advice with each level is general guidance attached to that AQI level, not medical advice. From Unhealthy for some, children, older people and anyone with heart or lung problems should cut down long or heavy outdoor activity. From Unhealthy, the site suggests a well-fitted N95/KN95 mask outside. At Very unhealthy, avoid outdoor exercise and keep windows closed; at Hazardous, stay indoors if you can.",
+        "ur": "ہر سطح کے ساتھ ہدایات اس AQI سطح سے جڑی عمومی رہنمائی ہیں، طبی مشورہ نہیں۔ حساس افراد کے لیے مضر سطح سے، بچوں، بزرگوں اور دل یا پھیپھڑوں کے مریضوں کو باہر لمبی یا سخت سرگرمی کم کرنی چاہیے۔ مضرِ صحت سے، سائٹ باہر اچھی طرح فٹ N95/KN95 ماسک کا مشورہ دیتی ہے۔ انتہائی مضرِ صحت پر باہر ورزش سے بچیں اور کھڑکیاں بند رکھیں؛ خطرناک پر ہو سکے تو اندر رہیں۔"
+      },
+      "keys": {
+        "en": [
+          "health",
+          "mask",
+          "masks",
+          "n95",
+          "kn95",
+          "advice",
+          "safe",
+          "children",
+          "asthma",
+          "exercise",
+          "outdoors",
+          "protect",
+          "windows"
+        ],
+        "ur": [
+          "صحت",
+          "ماسک",
+          "مشورہ",
+          "بچے",
+          "ورزش",
+          "محفوظ"
+        ]
+      }
+    },
+    {
+      "id": "archive",
+      "title": {
+        "en": "About this archive",
+        "ur": "اس ریکارڈ کے بارے میں"
+      },
+      "text": {
+        "en": "Smog Replay is a research archive of daily PM2.5 in Pakistan's districts from 1 January 2018 to 7 December 2026. It is a fixed snapshot and is not updated, so it has no live or current readings. The Districts view maps any day, Ask answers questions about it, and Data offers everything as CSV, in English and Urdu.",
+        "ur": "سموگ ری پلے پاکستان کے اضلاع میں یکم جنوری 2018 سے 7 دسمبر 2026 تک روزانہ PM2.5 کا تحقیقی ریکارڈ ہے۔ یہ ایک مقررہ تصویر ہے اور اپ ڈیٹ نہیں ہوتی، اس لیے اس میں موجودہ ریڈنگز نہیں۔ اضلاع کا صفحہ کسی بھی دن کا نقشہ دکھاتا ہے، پوچھیں اس کے بارے میں جواب دیتا ہے، اور ڈیٹا سب کچھ CSV میں دیتا ہے، انگریزی اور اردو میں۔"
+      },
+      "keys": {
+        "en": [
+          "archive",
+          "smog replay",
+          "this site",
+          "live",
+          "updated",
+          "update",
+          "snapshot"
+        ],
+        "ur": [
+          "ریکارڈ",
+          "سائٹ",
+          "اپ ڈیٹ"
+        ]
+      }
+    },
+    {
+      "id": "ai",
+      "title": {
+        "en": "How the chat and its AI work",
+        "ur": "چیٹ اور اس کا AI کیسے کام کرتا ہے"
+      },
+      "text": {
+        "en": "Every answer is computed in your browser from the archive files. Optional AI (Qwen3-1.7B, about 1 GB, downloaded once) runs on your own device: it reads the question to pick the kind of answer, chooses among these notes when the search is unsure, and in English writes a short summary. It never supplies the numbers, and a summary with any number not in the computed facts or the question is discarded. No question leaves your device.",
+        "ur": "ہر جواب آپ کے براؤزر میں ریکارڈ کی فائلوں سے نکالا جاتا ہے۔ اختیاری AI (Qwen3-1.7B، تقریباً 1 GB، ایک بار ڈاؤن لوڈ) آپ کے اپنے آلے پر چلتا ہے: یہ سوال پڑھ کر جواب کی قسم چنتا ہے، تلاش غیر یقینی ہو تو ان نوٹس میں سے چنتا ہے، اور انگریزی میں مختصر خلاصہ لکھتا ہے۔ یہ اعداد کبھی نہیں دیتا، اور جس خلاصے میں حساب یا سوال سے باہر کوئی عدد ہو وہ رد ہو جاتا ہے۔ کوئی سوال آپ کے آلے سے باہر نہیں جاتا۔"
+      },
+      "keys": {
+        "en": [
+          "ai",
+          "llm",
+          "qwen",
+          "chatbot",
+          "privacy",
+          "private",
+          "gpu",
+          "webgpu"
+        ],
+        "ur": [
+          "اے آئی",
+          "ماڈل",
+          "رازداری",
+          "چیٹ"
+        ]
+      }
+    }
+  ]
+}

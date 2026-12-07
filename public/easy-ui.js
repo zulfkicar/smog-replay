@@ -20,11 +20,11 @@ export const fmt = v => Math.round(v).toLocaleString('en-GB');
 
 // A ranked row: swatch, name, level word (+ note), value.
 export function rankRow({ name, v, note, onPick, key }) {
-  const l = level(v);
+  const none = v == null, l = none ? null : level(v); // a row without a value shows its note only
   const label = el(onPick ? 'button' : 'div', { className: 'nm' },
-    el('b', { textContent: name }), el('span', { textContent: l.word + (note ? ' · ' + note : '') }));
+    el('b', { textContent: name }), el('span', { textContent: none ? (note || '') : l.word + (note ? ' · ' + note : '') }));
   if (onPick) { label.type = 'button'; label.onclick = () => onPick(key ?? name); }
-  return el('li', {}, swatch(v), label, el('span', { className: 'v', textContent: fmt(v) }));
+  return el('li', {}, none ? el('span', { className: 'sw', ariaHidden: 'true' }) : swatch(v), label, el('span', { className: 'v', textContent: none ? '–' : fmt(v) }));
 }
 
 // ---------- search box with suggestions ----------

@@ -1,12 +1,18 @@
-// "Ask about the air": a chat that answers from the research archive, for one district on one day.
-// It is not a general chatbot. It recognises a handful of question types by keywords (English and Urdu),
-// answers in plain words, and offers tappable follow-ups for the chosen district and day.
+// "Ask about the air": a chat that answers from the research archive.
+// Built-in rules recognise the question types by keywords (English and Urdu); easy-query.js finds places and
+// dates (a day or a period). Questions about what things mean are answered with a note from knowledge.json,
+// found by easy-knowledge.js. With AI turned on (easy-ai.js), a small model running in the browser reads the
+// question instead of the keyword rules, picks the note, and writes a one- or two-sentence English summary.
+// Every number shown is computed here from the archive, and every note is shown as written, never by the model.
 import {
-  archive, districts, districtDay, dayValues, monitorsOn, districtCity, placeNames, dailyPairs, biggestMiss,
-  pastChance, chanceWord, pct, CHANCE_CITY, CITY_HOME, isKarachi, level, aqi, whoLine, dayName, hourLabel, addDays,
+  archive, districts, districtDay, dayValues, monitorsOn, districtCity, dailyPairs, biggestMiss,
+  pastChance, chanceWord, pct, CHANCE_CITY, CITY_HOME, level, aqi, whoLine, dayName, shortDay, monthName, hourLabel, addDays, isKarachi,
 } from './easy-data.js';
 import { el, fmt, rankRow } from './easy-ui.js';
-import { t, province, UR_KEYS, UR_MONTHS } from './easy-i18n.js';
+import { t, LANG, province, UR_KEYS } from './easy-i18n.js';
+import { placesIn, periodIn, districtSeries, rangeSummary, rankPeriod, rankOf, comparePeriod } from './easy-query.js';
+import { search, passage, LEARN_CUE } from './easy-knowledge.js';
+import * as ai from './easy-ai.js';
 
 const KINDS = ['level', 'spots', 'next', 'worst', 'cleanest', 'yesterday', 'miss', 'count', 'safe', 'chance', 'mask'];
 const Q = Object.fromEntries(KINDS.map(k => [k, (d, day) => t('q.' + k, { d: d?.name, day: dayName(day) })]));
@@ -35,44 +41,6 @@ function intent(q) {
   if (has(q, /\b(safe|run|running|jog|jogging|walk|exercise|outside|outdoors?|school|kids|children|masks?|windows?|sport)\b/) || ur(q, 'safe')) return 'safe';
   if (has(q, /\b(how bad|how was|how is|level|air|quality|aqi|pm ?2\.?5|smog|pollution|polluted)\b/) || ur(q, 'level')) return 'level';
   return null;
-}
-
-const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-// The district named in a question (longest name first), and the question with that name removed.
-// Karachi neighbourhoods people name instead of a district.
-// Only names that are Karachi's alone: DHA, Saddar and Gulshan exist in other cities too.
-const AREAS = [['clifton', '150'], ['gulistan-e-johar', '146'], ['orangi', '147']];
-async function placeIn(q, current) {
-  for (const [name, id] of [...await placeNames(), ...AREAS]) {
-    const re = new RegExp('(^|[^a-z])' + esc(name) + '([^a-z]|$)');
-    if (re.test(q)) {
-      const pick = name === 'karachi' && isKarachi(current) ? current : id; // "Karachi" is seven districts
-      return { id: pick, rest: q.replace(re, '$1 $2') };
-    }
-  }
-  return { id: null, rest: q };
-}
-// A day named in a question ("4 dec", "dec 4 2021", "2021-12-04", "4 دسمبر 2021"), and the question without it.
-// Without a year, the chosen day's year.
-const MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
-const monthOf = w => { const i = MONTHS.indexOf(w.slice(0, 3)); return i >= 0 ? i : UR_MONTHS.indexOf(w); };
-async function dayIn(q, current) {
-  const a = await archive();
-  const ok = d => d >= a.first && d <= a.last ? d : null;
-  const fmtDay = (y, m, d) => `${y}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
-  const isoM = q.match(/\b(20\d\d)-(\d\d)-(\d\d)\b/);
-  if (isoM) return { day: ok(isoM[0]), rest: q.replace(isoM[0], ' ') };
-  const W = '([a-z]+|[\u0600-\u06ff]+)';
-  const tries = [new RegExp('(\\d{1,2})(?:st|nd|rd|th)?\\s+(?:of\\s+)?' + W + '(?:,?\\s+(20\\d\\d))?', 'u'),
-    new RegExp(W + '\\s+(\\d{1,2})(?:st|nd|rd|th)?(?:,?\\s+(20\\d\\d))?', 'u')];
-  for (const [k, re] of tries.entries()) {
-    const m = q.replace(/,/g, ' ').match(re); if (!m) continue;
-    const [dd, ww] = k === 0 ? [m[1], m[2]] : [m[2], m[1]], mi = monthOf(ww);
-    if (mi < 0 || +dd < 1 || +dd > 31) continue;
-    const day = ok(fmtDay(m[3] || current.slice(0, 4), mi, +dd));
-    return { day, rest: q.replace(/,/g, ' ').replace(m[0], ' ').replace(/\b(mon|tue|wed|thu|fri|sat|sun)[a-z]*\b/g, ' ') };
-  }
-  return { day: null, rest: q };
 }
 
 const p = text => el('p', { textContent: text });
@@ -175,14 +143,142 @@ const ANSWER = {
     ] };
   },
 
-  why: () => ({ parts: [p(t('a.why'))] }),
+  // The archive records levels, not causes: "why" questions get the note that says so.
+  why: (d, day, ctx) => ANSWER.learn(d, day, { ...ctx, passageId: 'causes' }),
+
+  // ---------- Notes on what things mean (knowledge.json, easy-knowledge.js) ----------
+  async learn(d, day, ctx) {
+    const hit = ctx.passageId ? await passage(ctx.passageId) : null;
+    if (!hit) return { parts: [p(t('a.learn.none'))], related: ctx.related || [] };
+    // "Why was Lahore so bad on 4 Dec 2021?": the reading for that day, then the note on causes.
+    const day0 = hit.id === 'causes' && ctx.dataNamed ? (await levelAnswer(d, day)).parts : [];
+    return { parts: [...day0, el('div', { className: 'kb' }, el('b', { className: 'kbt', textContent: hit.title }), p(hit.text)),
+      note(t('a.learn.src'))], related: (ctx.related || []).filter(r => r.id !== hit.id), passage: hit };
+  },
+
+  // ---------- Periods (easy-query.js) ----------
+  async range(d, day, ctx) {
+    const { from, to } = ctx.period, [s, series] = await Promise.all([rangeSummary(d.id, from, to), districtSeries(d.id, from, to)]);
+    const per = periodLabel(from, to);
+    if (!s.n) return { parts: [p(t('a.range.none', { d: d.name, per }))] };
+    const L = level(s.mean);
+    return { parts: [
+      p(t('a.range', { d: d.name, per, v: fmt(s.mean), word: L.word })),
+      strip(series, from, to, s.worst.day),
+      listOf([{ name: t('a.range.worstday', { day: shortDay(s.worst.day) }), v: s.worst.v },
+        { name: t('a.range.bestday', { day: shortDay(s.best.day) }), v: s.best.v }]),
+      p(t('a.range.smog', { smog: s.smog, n: s.n })),
+      await rankContext(d, from, to, s),
+      note(basisLine(s)), trendNote(from, to),
+    ].filter(Boolean), facts: { place: d.name, period: per, days_with_data: s.n, days_in_period: s.total, average: Math.round(s.mean),
+      level_of_average: L.word, worst_day: shortDay(s.worst.day), worst_value: Math.round(s.worst.v), worst_level: level(s.worst.v).word,
+      cleanest_day: shortDay(s.best.day), cleanest_value: Math.round(s.best.v), cleanest_level: level(s.best.v).word, smog_days: s.smog } };
+  },
+
+  async rankp(d, day, ctx) {
+    const { from, to } = ctx.period, per = periodLabel(from, to), clean = ctx.order === 'cleanest';
+    const { rows, considered } = await rankPeriod(from, to, ctx.order, ctx.province, 5);
+    if (!rows.length) return { parts: [p(t('a.rank.none'))] };
+    const where = ctx.province ? t('a.rankp.in', { prov: province(ctx.province) }) : '';
+    return { parts: [
+      p(t(clean ? 'a.rankp.clean' : 'a.rankp', { per, where, a: rows[0].d.name, b: andList(rows.slice(1, 3).map(r => r.d.name)) })),
+      listOf(rows.map(r => ({ name: r.d.name, key: r.d.id, v: r.s.mean, note: province(r.d.province), onPick: ctx.pick }))),
+      note(t(from === to ? 'a.rank.note' : 'a.rankp.note', { n: considered })), trendNote(from, to),
+    ].filter(Boolean), facts: { ranking: 'districts ranked by their average PM2.5 over the period (not days)', period: per, province: ctx.province || 'all of Pakistan', order: clean ? 'cleanest' : 'worst', districts_listed: rows.length,
+      districts: rows.map(r => ({ place: r.d.name, average: Math.round(r.s.mean), level: level(r.s.mean).word })) } };
+  },
+
+  async compare(d, day, ctx) {
+    const { from, to } = ctx.period, per = periodLabel(from, to);
+    if (ctx.places.length < 2) return { parts: [p(t('a.cmp.one'))] };
+    const rows = await comparePeriod(ctx.places, from, to), got = rows.filter(r => r.s.n);
+    if (got.length < 2) return { parts: [p(t('a.cmp.none', { per }))] };
+    const hi = got.reduce((a, b) => (b.s.mean > a.s.mean ? b : a)), lo = got.reduce((a, b) => (b.s.mean < a.s.mean ? b : a));
+    const close = hi.s.mean - lo.s.mean < 0.1 * hi.s.mean;
+    return { parts: [
+      p(close ? t('a.cmp.same', { per, names: andList(got.map(r => r.d.name)) }) : t('a.cmp', { per, hi: hi.d.name, lo: lo.d.name })),
+      listOf(rows.map(r => r.s.n
+        ? { name: r.d.name, key: r.d.id, v: r.s.mean, note: from === to ? level(r.s.mean).word : t('a.cmp.row', { smog: r.s.smog, n: r.s.n }), onPick: ctx.pick }
+        : { name: r.d.name, key: r.d.id, note: t('a.cmp.nodata') })),
+      note(from === to ? t('a.cmp.note1') : t('a.cmp.note')), trendNote(from, to),
+    ].filter(Boolean), facts: { period: per, places: got.map(r => ({ place: r.d.name, average: Math.round(r.s.mean), level: level(r.s.mean).word,
+      smog_days: r.s.smog, days_with_data: r.s.n })) } };
+  },
+
+  none: () => ({ parts: [p(t('a.offtopic'))] }),
 };
+
+const periodLabel = (from, to) => (from === to ? dayName(from) : t('period', { from: shortDay(from), to: shortDay(to) }));
+const basisLine = s => t('a.basis', { n: s.n, total: s.total, m: s.basis.m || 0, e: (s.basis.e || 0) + (s.basis.f || 0), l: s.basis.l || 0 });
+// Only for periods longer than about a year: a winter crosses New Year without comparing years.
+const trendNote = (from, to) => ((Date.parse(to) - Date.parse(from)) / 864e5 > 400 ? note(t('a.trend')) : null);
+const FOLLOW_UP = /^(and|what about|how about|same for|then|اور)(\s|$)/;
+
+// Where the district stood among all districts over the same days (like with like: same period, same rule as rankings).
+async function rankContext(d, from, to, s) {
+  if (s.n < s.total / 2) return null;
+  const r = await rankOf(d.id, from, to);
+  return !r || r.n < 5 ? null : note(t('a.ctx.rank', { d: d.name, k: r.k, n: r.n }));
+}
+
+// A small bar for every day of the period (by month when it is longer than about 13 months), coloured by level.
+function strip(series, from, to, worstDay) {
+  if (series.length < 2) return null;
+  const long = (Date.parse(to) - Date.parse(from)) / 864e5 > 400;
+  let bars = series.map(x => ({ key: x.day, v: x.v }));
+  if (long) {
+    const m = new Map();
+    for (const x of series) { const k = x.day.slice(0, 7), a = m.get(k) || m.set(k, { key: k, sum: 0, n: 0 }).get(k); a.sum += x.v; a.n++; }
+    bars = [...m.values()].map(a => ({ key: a.key, v: a.sum / a.n }));
+  }
+  const W = 600, H = 64, max = Math.max(...bars.map(b => b.v), 80), bw = W / bars.length;
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('preserveAspectRatio', 'none');
+  svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', t(long ? 'a.strip.months' : 'a.strip.days', { n: bars.length }));
+  const y75 = H - (75 / max) * H;
+  svg.innerHTML = bars.map((b, i) => {
+    const h = Math.max(2, (b.v / max) * H);
+    return `<rect x="${(i * bw).toFixed(2)}" y="${(H - h).toFixed(2)}" width="${Math.max(1, bw - (bw > 3 ? 1 : 0)).toFixed(2)}" height="${h.toFixed(2)}" fill="${level(b.v).bg}"${!long && b.key === worstDay ? ' stroke="#16181b" stroke-width="1.5"' : ''}><title>${long ? b.key : shortDay(b.key)}: ${fmt(b.v)} µg/m³</title></rect>`;
+  }).join('') + `<line x1="0" x2="${W}" y1="${y75.toFixed(1)}" y2="${y75.toFixed(1)}" stroke="#16181b" stroke-dasharray="4 4" stroke-width="1" opacity=".55"/>`;
+  const label = (from === to ? '' : shortDay(series[0].day)), end = shortDay(series.at(-1).day);
+  return el('figure', { className: 'strip-mini', dir: 'ltr' }, svg,
+    el('figcaption', {}, el('span', { textContent: label }), el('span', { className: 'small', textContent: t('a.strip.line') }), el('span', { textContent: end })));
+}
+
+// The answer kind from the AI's reading of the question (null: let the rules decide).
+function kindFromAI(plan, rule, { places, period, provinces }) {
+  if (!plan) return null;
+  const isRange = period.named && period.from !== period.to;
+  switch (plan.type) {
+    case 'none': return 'none';
+    case 'learn': return 'learn';
+    case 'day': return ['safe', 'mask', 'next', 'why'].includes(rule) ? rule : isRange ? 'range' : 'level';
+    case 'range': return isRange ? 'range' : 'level';
+    case 'rank': return isRange || provinces.length ? 'rankp' : plan.order === 'cleanest' ? 'cleanest' : 'worst';
+    case 'compare': return places.length < 2 && isRange ? 'range' : 'compare'; // one place over a period: its summary
+    case 'monitors': return rule === 'count' ? 'count' : 'spots';
+    case 'chance': return 'chance';
+    case 'forecast_check': return rule === 'miss' ? 'miss' : 'yesterday';
+  }
+  return null;
+}
+// The rules' answer kind, extended for periods, provinces and comparisons.
+function kindFromRules(rule, { places, period, provinces }) {
+  const isRange = period.named && period.from !== period.to;
+  if (places.length >= 2 && (!rule || ['level', 'worst', 'cleanest', 'safe'].includes(rule))) return 'compare';
+  if ((isRange || provinces.length) && ['worst', 'cleanest'].includes(rule)) return 'rankp';
+  if (isRange && (!rule || ['level', 'safe', 'count', 'next'].includes(rule))) return rule === 'next' ? 'next' : 'range';
+  return rule;
+}
+// The rule a kind stands for, so a follow-up ("and in 2024?") can repeat it.
+const ruleOf = (kind, order) => ({ rankp: order, range: 'level', compare: 'level' }[kind] || kind);
 
 function nextQuestions(kind, d, day) {
   const order = { level: ['next', 'spots', 'safe'], safe: ['next', 'level', 'worst'], mask: ['next', 'level', 'worst'],
     worst: ['cleanest', 'level', 'yesterday'], cleanest: ['worst', 'level', 'next'], spots: ['count', 'level', 'miss'],
     count: ['spots', 'level', 'worst'], next: ['yesterday', 'safe', 'worst'], yesterday: ['miss', 'next', 'level'],
-    miss: ['yesterday', 'spots', 'next'], why: ['level', 'worst', 'next'], chance: ['next', 'level', 'yesterday'] }[kind] || ['level', 'worst', 'next'];
+    miss: ['yesterday', 'spots', 'next'], why: ['level', 'worst', 'next'], chance: ['next', 'level', 'yesterday'],
+    range: ['level', 'worst', 'next'], rankp: ['worst', 'level', 'next'], compare: ['level', 'worst', 'next'] }[kind] || ['level', 'worst', 'next'];
   const fits = k => d.ids.length || d.hasMon || !['spots', 'count', 'yesterday', 'miss'].includes(k);
   const ks = order.filter(fits);
   if (CHANCE_CITY[d.id] && kind !== 'chance' && !ks.includes('chance')) ks.splice(1, 0, 'chance');
@@ -190,9 +286,23 @@ function nextQuestions(kind, d, day) {
   return ks.slice(0, 3).map(k => Q[k](d, day));
 }
 
+// Starter questions in three groups: the chosen day, periods and rankings, and what things mean.
+function starterGroups(d, day) {
+  const y = +day.slice(0, 4), m = +day.slice(5, 7), wy = Math.max(2018, m <= 2 ? y - 2 : y - 1); // the last complete winter
+  const other = isKarachi(d.id) ? { name: 'Lahore' } : { name: 'Karachi' };
+  return [
+    [t('ask.g.day', { day: dayName(day) }), starterQuestions(d, day).slice(0, 3)],
+    [t('ask.g.period'), [t('q.month', { d: d.name, month: monthName(day) }), t('q.winter', { y: wy }),
+      t('q.cmp', { d: d.name, o: other.name, month: monthName(day) })]],
+    [t('ask.g.learn'), [t('q.learn.pm'), t('q.learn.smogday'), t('q.learn.source')]],
+  ];
+}
+
 // getDistrict()/getDay(): the shared choice. pick(id) / pickDay(day) / pickMonitor(id): change it everywhere.
 export function setupAsk({ getDistrict, getDay, pick, pickDay, pickMonitor, mount }) {
-  let panel, thread, sel, daySel, input, welcome, welcomeChips, shown = '';
+  let panel, thread, sel, daySel, input, sendBtn, welcome, welcomeChips, aiBar, shown = '', busy = false, aiState = null;
+  // What the conversation is about, for follow-ups: the last question, its places, period and answer kind.
+  let convo = { question: null, places: [], provinces: [], period: null, kind: null, order: null };
   const current = async () => (await districts()).byId.get(getDistrict());
 
   async function build() {
@@ -208,15 +318,60 @@ export function setupAsk({ getDistrict, getDay, pick, pickDay, pickMonitor, moun
     thread = el('div', { className: 'thread', role: 'log', ariaLive: 'polite' });
     input = el('input', { placeholder: t('ask.ph'), maxLength: 200, autocomplete: 'off' });
     input.setAttribute('aria-label', t('ask.input'));
-    const form = el('form', {}, input, el('button', { type: 'submit', textContent: '↑', ariaLabel: t('ask.send') }));
-    form.onsubmit = e => { e.preventDefault(); const q = input.value.trim(); if (q) { input.value = ''; ask(q); } };
+    sendBtn = el('button', { type: 'submit', textContent: '↑', ariaLabel: t('ask.send') });
+    const form = el('form', {}, input, sendBtn);
+    form.onsubmit = e => { e.preventDefault(); const q = input.value.trim(); if (q && !busy) { input.value = ''; ask(q); } };
+    const newChat = el('button', { className: 'btn linkish newchat', type: 'button', textContent: t('ask.new'), onclick: reset });
     const ctx = el('div', { className: 'ctx' }, el('label', { htmlFor: 'askd', textContent: t('ask.label') }), sel,
-      el('label', { htmlFor: 'askday', textContent: t('ask.daylabel') }), daySel);
-    welcomeChips = el('div', { className: 'chips' });
-    welcome = el('div', { className: 'welcome' }, el('h2', { textContent: t('ask.title') }), el('p', { className: 'sub', textContent: t('ask.sub') }), welcomeChips);
-    thread.append(welcome);
-    panel = el('section', { className: 'ask inline', ariaLabel: t('ask.title') }, ctx, thread, form, el('p', { className: 'note', textContent: t('ask.note') }));
+      el('label', { htmlFor: 'askday', textContent: t('ask.daylabel') }), daySel, newChat);
+    aiBar = el('div', { className: 'aibar' });
+    panel = el('section', { className: 'ask inline', ariaLabel: t('ask.title') }, ctx, aiBar, thread, form, el('p', { className: 'note', textContent: t('ask.note') }));
     mount.replaceChildren(panel);
+    showWelcome();
+    ai.onLost(() => { aiState = 'lost'; drawAI(); });
+    drawAI();
+    if (ai.supported() && ai.wanted() && await ai.cached()) turnOnAI(); // chosen before and already saved here
+  }
+
+  function showWelcome() {
+    welcomeChips = el('div', { className: 'groups' });
+    welcome = el('div', { className: 'welcome' }, el('h2', { textContent: t('ask.title') }), el('p', { className: 'sub', textContent: t('ask.sub') }), welcomeChips);
+    thread.replaceChildren(welcome);
+  }
+  function reset() {
+    if (busy) return;
+    convo = { question: null, places: [], provinces: [], period: null, kind: null, order: null };
+    shown = ''; showWelcome(); refresh(); input.focus();
+  }
+
+  // ---------- The optional AI ----------
+  async function drawAI(state) {
+    const what = () => el('details', { className: 'aiwhat' }, el('summary', { textContent: t('ai.whatbtn') }), el('p', { textContent: t('ai.what', { mb: Math.round(ai.MODEL_MB / 100) / 10 }) }));
+    if (!ai.supported()) { aiBar.replaceChildren(el('span', { className: 'dot off' }), el('span', { className: 'small inline', textContent: t('ai.unsupported') })); return; }
+    if (ai.ready()) {
+      aiBar.replaceChildren(el('span', { className: 'dot on' }), el('span', { className: 'aion', textContent: t('ai.ready') }),
+        el('button', { className: 'btn linkish', type: 'button', textContent: t('ai.offbtn'), onclick: async () => { await ai.disable(); aiState = null; drawAI(); } }),
+        ...(LANG === 'ur' ? [el('p', { className: 'small', textContent: t('ai.ur') })] : []));
+      return;
+    }
+    if (state?.loading != null) {
+      aiBar.replaceChildren(el('span', { className: 'dot busy' }), el('span', { className: 'small inline', textContent: t('ai.loading', { p: Math.round(state.loading * 100) }) }),
+        el('progress', { max: 1, value: state.loading }));
+      return;
+    }
+    const saved = await ai.cached();
+    const msg = aiState === 'failed' ? t('ai.fail') : aiState === 'lost' ? t('ai.lost') : null;
+    aiBar.replaceChildren(
+      // After the GPU was lost, only a fresh page gets it back.
+      el('button', { className: 'btn aibtn', type: 'button', textContent: t(aiState ? 'ai.reload' : saved ? 'ai.on.saved' : 'ai.on'),
+        onclick: aiState ? () => location.reload() : turnOnAI }),
+      msg ? el('p', { className: 'small warn', textContent: msg }) : what());
+  }
+  async function turnOnAI() {
+    drawAI({ loading: 0 });
+    const ok = await ai.enable(f => drawAI({ loading: f }));
+    aiState = ok ? null : 'failed';
+    drawAI();
   }
 
   const chips = qs => el('div', { className: 'chips' },
@@ -229,36 +384,138 @@ export function setupAsk({ getDistrict, getDay, pick, pickDay, pickMonitor, moun
     sel.value = d.id; daySel.value = day;
     if (d.id + day === shown) return;
     shown = d.id + day;
-    if (welcome) { welcomeChips.replaceWith(welcomeChips = chips(starterQuestions(d, day))); return; }
+    if (welcome) {
+      welcomeChips.replaceChildren(...starterGroups(d, day).map(([title, qs]) => el('div', { className: 'group' }, el('h3', { textContent: title }), chips(qs))));
+      return;
+    }
     thread.append(el('div', { className: 'divider' }, note(t('ask.now', { d: d.name, day: dayName(day) })), chips(starterQuestions(d, day))));
     thread.lastChild.scrollIntoView({ block: 'end' });
   }
 
   async function ask(question) {
+    if (busy) return;
+    busy = true; panel.classList.add('busy'); sendBtn.disabled = true; thread.setAttribute('aria-busy', 'true');
+    try { await answer(question); } finally {
+      busy = false; panel.classList.remove('busy'); sendBtn.disabled = false; thread.removeAttribute('aria-busy');
+    }
+  }
+
+  async function answer(question) {
     const q0 = question.toLowerCase().replace(/[?!.؟۔]+$/, '').trim();
-    const { day: namedDay, rest: r1 } = await dayIn(q0, getDay());
-    const { id: named, rest } = await placeIn(r1, getDistrict());
+    // Places (all of them, and provinces) and the day or period named (easy-query.js).
+    let found = await placesIn(q0, getDistrict()), period = await periodIn(q0, getDay());
+    // A short follow-up ("and Multan?", "what about 2024?", "and the cleanest?") keeps what it does not name.
+    const follow = FOLLOW_UP.test(q0) && convo.kind && !['learn', 'none'].includes(convo.kind);
+    let inherited = false;
+    if (follow) {
+      if (!period.named && convo.period?.named) { period = convo.period; inherited = true; }
+      if (!found.ids.length && !found.provinces.length && (convo.places.length > 1 || convo.provinces.length)) {
+        found = { ...found, ids: convo.places, provinces: convo.provinces }; inherited = true;
+      }
+    }
+    const named = found.ids[0] || null, rest = found.rest;
+    const namedDay = period.named && period.from === period.to ? period.from : null;
     // The question already names them, so no "Now asking about" divider.
     if (named && named !== getDistrict()) { shown = named + (namedDay || getDay()); pick(named); }
     if (namedDay && namedDay !== getDay()) { shown = (named || getDistrict()) + namedDay; pickDay(namedDay); }
     const d = await current(), day = getDay();
-    const kind = intent(rest) || (named || namedDay ? 'level' : null);
     if (welcome) { welcome.remove(); welcome = null; }
     thread.append(el('div', { className: 'q', textContent: question }));
-    const box = el('div', { className: 'a' }, el('p', { className: 'loading', textContent: t('ask.looking') }));
+    const box = el('div', { className: 'a' }, el('p', { className: 'loading', textContent: t(ai.ready() ? 'ai.thinking' : 'ask.looking') }));
     thread.append(box); box.scrollIntoView({ block: 'end' });
-    let parts;
+
+    const facts = { places: found.ids, provinces: found.provinces, period };
+    let rule = intent(rest);
+    if (!rule && follow && convo.kind) { rule = ruleOf(convo.kind, convo.order); inherited = true; }
+    rule ||= named || namedDay ? 'level' : null;
+    // Notes: a "what does … mean / how does … work" question, or one the rules cannot place, may be answered by a note.
+    const learnish = LEARN_CUE.test(q0) || rule === 'why';
+    const hits = await search(question);
+    const strong = hits[0]?.score >= (learnish ? 2 : 4);
+    // A note wins over a reading only when nothing else was asked: no rule, a "why", or a "what does … mean"
+    // whose rule is just the generic one (words like "air", "AQI", "smog day").
+    // Or when it is a "how accurate / what … mean" question that one note matches very closely ("How accurate are the estimate maps?").
+    const noteFits = !rule || rule === 'why' || (learnish && (['level', 'chance', 'safe'].includes(rule) || hits[0]?.score >= 6));
+    let plan = null;
+    // Follow-ups are read by the rules, which carry over the last question's kind; the model tended to restart them.
+    if (ai.ready() && !follow && !hits.some(h => h.title.toLowerCase() === question.trim().toLowerCase())) plan = await ai.classify(question, await hintFor(found, period, day), convo.question);
+    if (plan?.type === 'none' && learnish && strong) plan = { ...plan, type: 'learn' };
+    // "and Multan?" with nothing before it is still about Multan, not off-topic.
+    if (plan?.type === 'none' && named && FOLLOW_UP.test(q0)) plan = null;
+    // A note's own title (from the "more notes" buttons) opens that note.
+    const exact = hits.find(h => h.title.toLowerCase() === question.trim().toLowerCase());
+    let kind = exact ? 'learn' : kindFromAI(plan, rule, facts);
+    const dataNamed = !!(named || period.named || found.provinces.length);
+    if (!kind) {
+      kind = strong && noteFits && (!dataNamed || rule === 'why') ? 'learn' : kindFromRules(rule, facts);
+    }
+    if (kind === 'why') kind = 'learn';
+    const order = plan?.order || (rule === 'cleanest' ? 'cleanest' : 'worst');
+
+    let res, ctx;
     try {
-      const ctx = {
+      ctx = {
         pick: async (id, k) => { const nd = (await districts()).byId.get(id); shown = id + day; pick(id); ask(Q[k || 'level'](nd, day)); },
         pickMonitor: id => pickMonitor(id),
+        period, places: found.ids, province: found.provinces[0] || null, order, dataNamed,
       };
-      parts = kind ? (await ANSWER[kind](d, day, ctx)).parts : [p(t('ask.sorry'))];
+      if (kind === 'learn') {
+        const cands = hits.length ? hits : await search(question);
+        // The model chooses only when the search is unsure (no clear winner); it can also say none fits.
+        const clear = cands[0]?.score >= 3 && cands[0].score >= 2 * (cands[1]?.score || 0);
+        if (exact) ctx.passageId = exact.id;
+        else if (rule === 'why') ctx.passageId = 'causes';
+        else if (clear) ctx.passageId = cands[0].id;
+        else if (ai.ready() && cands.length) ctx.passageId = await ai.pickPassage(question, cands); // may be "none of these"
+        else if (cands[0]?.score >= (learnish ? 2 : 3)) ctx.passageId = cands[0].id;
+        ctx.related = cands;
+      }
+      res = kind ? await ANSWER[kind](d, day, ctx) : { parts: [p(t('ask.sorry'))] };
     } catch (err) {
-      console.error(err); parts = [p(t('ask.err'))];
+      console.error(err); res = { parts: [p(t('ask.err'))] };
     }
-    box.replaceChildren(...parts, note(kind ? t('ask.next') : t('ask.try')), chips(kind ? nextQuestions(kind, d, day) : starterQuestions(d, day)));
+    convo = { question, places: found.ids, provinces: found.provinces, period: period.named ? period : convo.period, kind, order };
+
+    // Show the computed answer at once; the AI's sentence (if any) is added when it has passed the checks.
+    const { byId } = await districts();
+    const sumSlot = (plan || (follow && ai.ready())) && res.facts && LANG === 'en' ? el('p', { className: 'aisum pending', textContent: t('ai.writing') }) : null;
+    const understood = understoodLine(kind, d, day, ctx, found.ids.map(id => byId.get(id)?.name).filter(Boolean), plan || sumSlot, inherited, res);
+    const more = kind === 'learn' && res.related?.length
+      ? [note(t('a.learn.more')), chips(res.related.slice(0, 3).map(r => r.title))]
+      : [note(kind && kind !== 'none' ? t('ask.next') : t('ask.try')), chips(kind && kind !== 'none' ? nextQuestions(kind, d, day) : starterQuestions(d, day))];
+    box.replaceChildren(...[understood, sumSlot].filter(Boolean), ...res.parts, ...more);
     box.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    if (sumSlot) {
+      const summary = await ai.summarize(question, res.facts);
+      if (summary) { sumSlot.textContent = summary; sumSlot.classList.remove('pending'); } else sumSlot.remove();
+    }
+  }
+
+  // "Understood as: Lahore · 1 Dec 2025 to 31 Dec 2025 · a period" so a wrong reading is easy to spot.
+  function understoodLine(kind, d, day, ctx, names, plan, inherited, res) {
+    if (!kind || kind === 'none') return null;
+    const bits = [];
+    if (kind === 'learn' && res?.passage?.id === 'causes' && ctx?.dataNamed) bits.push(d.name, dayName(day), t('u.why'));
+    else if (kind === 'learn') bits.push(t('u.learn'));
+    else {
+      const per = ctx?.period?.named && ctx.period.from !== ctx.period.to ? periodLabel(ctx.period.from, ctx.period.to) : dayName(day);
+      const where = ['worst', 'cleanest', 'rankp'].includes(kind) ? (ctx?.province ? province(ctx.province) : t('u.all'))
+        : kind === 'compare' ? andList(names) : d.name;
+      if (where) bits.push(where);
+      bits.push(per);
+      bits.push(t('u.' + (kind === 'rankp' ? ctx.order : kind === 'mask' ? 'safe' : kind)));
+    }
+    const line = el('p', { className: 'understood' },
+      plan ? el('span', { className: 'aitag', textContent: t('ai.tag'), title: t('ai.tag.title') }) : null,
+      el('span', { textContent: t('u.as') + ' ' + bits.join(' · ') + (inherited ? ' ' + t('u.follow') : '') }));
+    return line;
+  }
+
+  async function hintFor(found, period, day) {
+    const { byId } = await districts();
+    const names = [...found.ids.map(id => byId.get(id)?.name), ...found.provinces.map(x => x + ' (province)')].filter(Boolean);
+    const when = !period.named ? `none named (the chosen day is ${day})` : period.from === period.to ? `one day, ${period.from}` : `a period, ${period.from} to ${period.to}`;
+    return `Places found: ${names.length ? names.join(', ') : 'none'}. Date found: ${when}.`;
   }
 
   return {
