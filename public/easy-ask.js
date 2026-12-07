@@ -30,7 +30,7 @@ function intent(q) {
   if (has(q, /\b(why|cause|caused|reason|because)\b/) || ur(q, 'why')) return 'why';
   if (q.includes('%') || has(q, /\b(chance|probability|likely|likelihood|odds|percent|percentage|smog day)\b/) || ur(q, 'chance')) return 'chance';
   if (has(q, /\b(miss|missed|wrong(est)?|error)\b/) || ur(q, 'miss')) return 'miss';
-  if (has(q, /forecast (was )?(right|correct|accurate|good)|how (accurate|good|reliable)|was (the|your) forecast|forecasts? (right|correct|accurate)/) || ur(q, 'yesterday')) return 'yesterday';
+  if (has(q, /forecast\b.{0,30}\b(right|correct|accurate|good|wrong)\b|how (accurate|good|reliable)|was (the|your) forecast/) || ur(q, 'yesterday')) return 'yesterday';
   if (has(q, /\b(cleanest|best|least (polluted|smoggy)|lowest|freshest)\b/) || ur(q, 'cleanest')) return 'cleanest';
   if ((has(q, /\b(spots?|areas?|parts?|neighbou?rhoods?|monitors?|stations?|sensors?|streets?)\b/) && has(q, /\b(worst|highest|most|dirtiest|smoggiest|bad)\b/))
     || has(q, /\b(which|what|list|show)\b.*\b(spots|monitors|stations|sensors)\b/)

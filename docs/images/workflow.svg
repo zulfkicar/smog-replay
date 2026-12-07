@@ -1,0 +1,219 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 760" width="1280" height="760" font-family="Segoe UI, Helvetica, Arial, Liberation Sans, Arimo, sans-serif">
+  <title>Smog Replay: how the data and models flow</title>
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#4b525b"/>
+    </marker>
+    <marker id="arb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#0f5c8c"/>
+    </marker>
+    <style>
+      .box { fill: #fff; stroke: #c9ced4; stroke-width: 1.5; }
+      .hd { font-size: 15px; font-weight: 700; fill: #16181b; }
+      .tx { font-size: 12.5px; fill: #4b525b; }
+      .sm { font-size: 11.5px; fill: #4b525b; }
+      .col { font-size: 13px; font-weight: 700; fill: #6b7280; letter-spacing: .08em; }
+      .ic { fill: none; stroke: #0f5c8c; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+      .icf { fill: #0f5c8c; }
+      .ln { fill: none; stroke: #4b525b; stroke-width: 1.6; marker-end: url(#ar); }
+      .lnb { fill: none; stroke: #0f5c8c; stroke-width: 1.6; stroke-dasharray: 5 4; marker-end: url(#arb); }
+      .chip { fill: #eef4f8; stroke: #9dbbd0; }
+      .ai { fill: #f3eefa; stroke: #b9a5d8; }
+    </style>
+  </defs>
+
+  <rect width="1280" height="760" rx="18" fill="#f4f5f7"/>
+  <text x="40" y="44" font-size="22" font-weight="700" fill="#16181b">Smog Replay: how the data and models flow</text>
+  <text x="40" y="68" class="tx">Daily PM2.5 for Pakistan's districts, 1 Jan 2018 to 7 Dec 2026. Every number on the site is computed from the archive; the optional AI never supplies one.</text>
+
+  <!-- column labels -->
+  <text x="40" y="104" class="col">1 · SOURCES</text>
+  <text x="330" y="104" class="col">2 · PIPELINE</text>
+  <text x="640" y="104" class="col">3 · ARCHIVE</text>
+  <text x="930" y="104" class="col">4 · SITE (IN THE BROWSER)</text>
+
+  <!-- ===== 1. Sources ===== -->
+  <g transform="translate(40,116)">
+    <rect class="box" width="250" height="70" rx="12"/>
+    <!-- tower icon -->
+    <g transform="translate(16,20)"><path class="ic" d="M15 30 L15 10 M9 30 L15 10 L21 30 M5 6 A13 13 0 0 1 25 6 M9 9 A8 8 0 0 1 21 9"/><circle class="icf" cx="15" cy="10" r="2.5"/></g>
+    <text x="58" y="30" class="hd">PAQI / Hawanama API</text>
+    <text x="58" y="50" class="tx">monitors and model maps</text>
+  </g>
+  <g transform="translate(40,198)">
+    <rect class="box" width="250" height="70" rx="12"/>
+    <!-- building icon -->
+    <g transform="translate(16,18)"><path class="ic" d="M4 32 L4 10 L26 10 L26 32 M2 32 L28 32 M15 10 L15 2 L24 4.5 L15 7"/><path class="ic" d="M9 16 h3 M18 16 h3 M9 22 h3 M18 22 h3 M13 32 v-5 h4 v5"/></g>
+    <text x="58" y="30" class="hd">US embassy monitors</text>
+    <text x="58" y="50" class="tx">AirNow / StateAir, 2019–2025</text>
+  </g>
+  <g transform="translate(40,280)">
+    <rect class="box" width="250" height="70" rx="12"/>
+    <!-- cloud icon -->
+    <g transform="translate(14,22)"><path class="ic" d="M9 26 H27 A7 7 0 0 0 26 12 A9 9 0 0 0 9 14 A6 6 0 0 0 9 26 Z"/><path class="ic" d="M18 18 v8 M14.5 22.5 L18 26 L21.5 22.5"/></g>
+    <text x="58" y="30" class="hd">OpenAQ archive (AWS)</text>
+    <text x="58" y="50" class="tx">open data, hour by hour</text>
+  </g>
+  <g transform="translate(40,362)">
+    <rect class="box" width="250" height="70" rx="12"/>
+    <!-- sensor icon -->
+    <g transform="translate(16,20)"><rect class="ic" x="4" y="8" width="16" height="22" rx="4"/><circle class="icf" cx="12" cy="16" r="2.5"/><path class="ic" d="M8 24 h8 M24 12 A6 6 0 0 1 24 22 M27 8 A11 11 0 0 1 27 26"/></g>
+    <text x="58" y="30" class="hd">91 low-cost sensors</text>
+    <text x="58" y="50" class="tx">AirGradient, Clarity (via OpenAQ)</text>
+  </g>
+
+  <!-- ===== 2. Pipeline ===== -->
+  <g transform="translate(330,116)">
+    <rect class="box" width="260" height="126" rx="12"/>
+    <!-- download-script icon -->
+    <g transform="translate(16,16)"><path class="ic" d="M6 2 H20 L26 8 V32 H6 Z M20 2 V8 H26"/><path class="ic" d="M16 13 v11 M11.5 19.5 L16 24 L20.5 19.5"/></g>
+    <text x="58" y="34" class="hd">Fetch (cached, polite)</text>
+    <text x="16" y="66" class="sm">fetch_paqi_api.py · estimation / history</text>
+    <text x="16" y="86" class="sm">fetch_openaq_archive.py · ~110,000 files</text>
+    <text x="16" y="108" class="sm">→ winter-cache/ (local, ~500 MB)</text>
+  </g>
+  <g transform="translate(330,262)">
+    <rect class="box" width="260" height="170" rx="12"/>
+    <!-- gear icon -->
+    <g transform="translate(16,16)"><circle cx="16" cy="16" r="10" fill="none" stroke="#0f5c8c" stroke-width="5" stroke-dasharray="4.2 3.6"/><circle class="ic" cx="16" cy="16" r="7.5"/><circle class="icf" cx="16" cy="16" r="3"/></g>
+    <text x="58" y="34" class="hd">build_archive.py</text>
+    <text x="16" y="66" class="sm">• a monitor-day needs 18 of 24 hours</text>
+    <text x="16" y="86" class="sm">• stuck 985 µg/m³ hours dropped</text>
+    <text x="16" y="106" class="sm">• PAQI QC: raw / ok readings only</text>
+    <text x="16" y="126" class="sm">• duplicate sensors skipped</text>
+    <text x="16" y="146" class="sm">• one value per district per day</text>
+  </g>
+
+  <!-- ===== 3. Archive ===== -->
+  <g transform="translate(640,116)">
+    <rect class="box" width="250" height="158" rx="12"/>
+    <!-- database icon -->
+    <g transform="translate(16,16)"><ellipse class="ic" cx="16" cy="7" rx="11" ry="4.5"/><path class="ic" d="M5 7 V27 A11 4.5 0 0 0 27 27 V7 M5 17 A11 4.5 0 0 0 27 17"/></g>
+    <text x="58" y="34" class="hd">public/full</text>
+    <text x="16" y="66" class="sm">archive.json + archive-2018 … 2026</text>
+    <text x="16" y="86" class="sm">157 districts · daily value + basis</text>
+    <text x="16" y="106" class="sm">measured · estimate · forecast · low-cost</text>
+    <text x="16" y="126" class="sm">424 monitors · smog-day chances</text>
+    <text x="16" y="146" class="sm">PAQI forecasts matched to monitors</text>
+  </g>
+  <g transform="translate(640,294)">
+    <rect class="box" width="250" height="70" rx="12"/>
+    <!-- table icon -->
+    <g transform="translate(16,18)"><rect class="ic" x="3" y="4" width="26" height="24" rx="3"/><path class="ic" d="M3 12 H29 M3 20 H29 M13 4 V28"/></g>
+    <text x="58" y="30" class="hd">public/downloads</text>
+    <text x="58" y="50" class="tx">everything as CSV and ZIP</text>
+  </g>
+  <g transform="translate(640,384)">
+    <rect class="box" width="250" height="48" rx="12"/>
+    <!-- chart icon -->
+    <g transform="translate(14,10)"><path class="ic" d="M4 26 H28 M8 26 V16 M15 26 V8 M22 26 V12"/></g>
+    <text x="54" y="22" class="sm" font-weight="700" fill="#16181b">model_scores.py</text><text x="54" y="38" class="sm">→ docs/model-scores.json</text>
+  </g>
+
+  <!-- ===== 4. Site ===== -->
+  <g transform="translate(930,116)">
+    <rect class="box" width="310" height="64" rx="12"/>
+    <!-- map icon -->
+    <g transform="translate(16,16)"><path class="ic" d="M2 8 L11 4 L21 8 L30 4 V26 L21 30 L11 26 L2 30 Z M11 4 V26 M21 8 V30"/></g>
+    <text x="58" y="30" class="hd">Districts</text>
+    <text x="58" y="49" class="tx">map of any day, monitors, smog-day chance</text>
+  </g>
+  <g transform="translate(930,192)">
+    <rect class="box" width="310" height="182" rx="12"/>
+    <!-- chat icon -->
+    <g transform="translate(16,14)"><path class="ic" d="M4 6 H28 V22 H14 L7 28 V22 H4 Z"/><path class="ic" d="M10 12 H22 M10 17 H18"/></g>
+    <text x="58" y="30" class="hd">Ask (English, Urdu)</text>
+    <rect class="chip" x="16" y="48" width="134" height="44" rx="8"/>
+    <text x="26" y="66" class="sm" font-weight="700" fill="#16181b">easy-query.js</text>
+    <text x="26" y="83" class="sm">places, dates, figures</text>
+    <rect class="chip" x="160" y="48" width="134" height="44" rx="8"/>
+    <text x="170" y="66" class="sm" font-weight="700" fill="#16181b">17 notes</text>
+    <text x="170" y="83" class="sm">BM25 search, as written</text>
+    <rect class="ai" x="16" y="102" width="278" height="66" rx="8"/>
+    <!-- chip (GPU) icon -->
+    <g transform="translate(24,112)"><rect x="6" y="6" width="16" height="16" rx="2" fill="none" stroke="#6b4fa0" stroke-width="2"/><path d="M10 2 V6 M18 2 V6 M10 22 V26 M18 22 V26 M2 10 H6 M2 18 H6 M22 10 H26 M22 18 H26" stroke="#6b4fa0" stroke-width="2" stroke-linecap="round"/></g>
+    <text x="60" y="122" class="sm" font-weight="700" fill="#16181b">Optional AI · Qwen3-1.7B on your GPU</text>
+    <text x="60" y="139" class="sm">WebLLM, ~1 GB once · reads the question</text>
+    <text x="60" y="156" class="sm">summary checked: new numbers rejected</text>
+  </g>
+  <g transform="translate(930,386)">
+    <rect class="box" width="310" height="46" rx="12"/>
+    <!-- download icon -->
+    <g transform="translate(16,8)"><path class="ic" d="M16 4 V20 M10 14 L16 20 L22 14 M5 22 V27 H27 V22"/></g>
+    <text x="58" y="28" class="hd">Data</text>
+    <text x="104" y="28" class="tx">every file as CSV / ZIP</text>
+  </g>
+
+  <!-- main arrows -->
+  <path class="ln" d="M290 151 H310 V180 H328"/>
+  <path class="ln" d="M290 233 H310 V200"/>
+  <path class="ln" d="M290 315 H310 V230"/>
+  <path class="ln" d="M290 397 H310 V350 H328"/>
+  <path class="ln" d="M460 242 V260"/>
+  <path class="ln" d="M590 330 H612 V195 H638"/>
+  <path class="ln" d="M612 329 H638"/>
+  <path class="ln" d="M890 148 H928"/>
+  <path class="ln" d="M890 240 H928"/>
+  <path class="ln" d="M890 329 H910 V409 H928"/>
+  <path class="ln" d="M765 274 V292" />
+
+  <!-- ===== Research lane ===== -->
+  <rect x="24" y="464" width="1232" height="272" rx="16" fill="#e9f0f5"/>
+  <text x="40" y="494" class="col" fill="#0f5c8c">RESEARCH · THE SMOG-DAY CHANCE (P[next day's mean &gt; 75 µg/m³], 24 h AND 72 h AHEAD)</text>
+
+  <g transform="translate(40,510)">
+    <rect class="box" width="270" height="96" rx="12"/>
+    <g transform="translate(16,16)"><path class="ic" d="M4 26 H28 M7 22 L13 14 L19 18 L27 6"/><circle class="icf" cx="27" cy="6" r="2.5"/></g>
+    <text x="58" y="34" class="hd">US reference monitors</text>
+    <text x="16" y="62" class="sm">Lahore, Karachi, Islamabad, Peshawar</text>
+    <text x="16" y="80" class="sm">hourly, 2019 until they stopped (2025–26)</text>
+  </g>
+  <g transform="translate(350,510)">
+    <rect class="box" width="330" height="96" rx="12"/>
+    <!-- paper icon -->
+    <g transform="translate(16,14)"><path class="ic" d="M6 2 H20 L26 8 V32 H6 Z M20 2 V8 H26 M10 14 H22 M10 19 H22 M10 24 H18"/></g>
+    <text x="58" y="34" class="hd">Paper: past-only replay, 2021–2025</text>
+    <text x="16" y="62" class="sm">13 probability models on identical forecasts</text>
+    <text x="16" y="80" class="sm">best 24 h Brier 0.0889 (hybrid ensemble)</text>
+  </g>
+  <g transform="translate(40,626)">
+    <rect class="box" width="270" height="96" rx="12"/>
+    <g transform="translate(16,16)"><rect class="ic" x="4" y="8" width="16" height="22" rx="4"/><circle class="icf" cx="12" cy="16" r="2.5"/><path class="ic" d="M24 12 A6 6 0 0 1 24 22"/></g>
+    <text x="58" y="34" class="hd">Corrected low-cost sensors</text>
+    <text x="16" y="62" class="sm">AirGradient, bridged to the embassy</text>
+    <text x="16" y="80" class="sm">monitor while both ran</text>
+  </g>
+  <g transform="translate(350,626)">
+    <rect class="box" width="330" height="96" rx="12"/>
+    <g transform="translate(16,16)"><path class="ic" d="M12 2 V12 L4 28 H28 L20 12 V2 M9 2 H23 M8 21 H24"/></g>
+    <text x="58" y="34" class="hd">Experimental 2026 model</text>
+    <text x="16" y="62" class="sm">the paper's code, retrained; Oct–Dec 2026</text>
+    <text x="16" y="80" class="sm">in-sample and labelled experimental</text>
+  </g>
+  <g transform="translate(730,560)">
+    <rect class="box" width="250" height="110" rx="12"/>
+    <!-- percent icon -->
+    <g transform="translate(16,16)"><circle class="ic" cx="9" cy="9" r="5"/><circle class="ic" cx="23" cy="23" r="5"/><path class="ic" d="M26 4 L6 28"/></g>
+    <text x="58" y="34" class="hd">Smog-day chance</text>
+    <text x="16" y="62" class="sm">issued 08:00 PKT, 24 h and 72 h</text>
+    <text x="16" y="80" class="sm">2021–2025: paper ensemble + update rule</text>
+    <text x="16" y="98" class="sm">Oct–Dec 2026: experimental model</text>
+  </g>
+  <g transform="translate(1020,560)">
+    <rect class="box" width="220" height="110" rx="12"/>
+    <g transform="translate(14,16)"><path class="ic" d="M4 26 H28 M8 26 V16 M15 26 V8 M22 26 V12"/></g>
+    <text x="54" y="34" class="hd">Scored</text>
+    <text x="16" y="62" class="sm">Brier, calibration, hits</text>
+    <text x="16" y="80" class="sm">and false alarms, against</text>
+    <text x="16" y="98" class="sm">simple baselines (README)</text>
+  </g>
+
+  <path class="ln" d="M310 558 H348"/>
+  <path class="ln" d="M310 674 H348"/>
+  <path class="ln" d="M680 558 H705 V600 H728"/>
+  <path class="ln" d="M680 674 H705 V632 H728"/>
+  <path class="ln" d="M980 615 H1018"/>
+  <!-- chances feed the archive -->
+  <path class="lnb" d="M855 560 V448 H908 V262 H892"/>
+  <text x="864" y="540" class="sm" fill="#0f5c8c">into the build</text>
+</svg>

@@ -23,7 +23,7 @@ PAUSE = 0.5                   # seconds between requests per worker; well under 
 
 def get_json(url):
     for i in range(4):
-        r = subprocess.run(['curl.exe', '-fsSL', '--compressed', '--max-time', '120', url], capture_output=True)
+        r = subprocess.run(['curl', '-fsSL', '--compressed', '--max-time', '120', url], capture_output=True)
         if r.returncode == 0:
             return json.loads(r.stdout)
         if r.returncode == 22 and b'404' in r.stderr:

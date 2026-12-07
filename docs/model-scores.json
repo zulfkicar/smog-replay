@@ -1,0 +1,1045 @@
+{
+ "about": "Scores computed by pipeline/model_scores.py from the files the site ships (public/full). Brier: mean squared error of a probability (0 is perfect). brier_event_rate: the Brier of always saying the in-sample smog-day rate. accuracy_at_50: share of days called right with a 50% cutoff.",
+ "smog_day_chance": [
+  {
+   "n": 64,
+   "smog_days": 15,
+   "smog_rate": 0.234,
+   "brier": 0.0544,
+   "brier_event_rate": 0.1794,
+   "brier_skill": 0.6966,
+   "accuracy_at_50": 0.938,
+   "accuracy_commoner_answer": 0.766,
+   "hit_rate": 0.867,
+   "false_alarm_share": 0.133,
+   "first": "2026-10-01",
+   "last": "2026-12-04",
+   "bands": [
+    {
+     "band": "under 20%",
+     "n": 47,
+     "mean_chance": 0.014,
+     "smog_share": 0.021
+    },
+    {
+     "band": "20-50%",
+     "n": 2,
+     "mean_chance": 0.379,
+     "smog_share": 0.5
+    },
+    {
+     "band": "50-80%",
+     "n": 3,
+     "mean_chance": 0.596,
+     "smog_share": 0.667
+    },
+    {
+     "band": "80% and over",
+     "n": 12,
+     "mean_chance": 0.961,
+     "smog_share": 0.917
+    }
+   ],
+   "source": "live",
+   "city": "Islamabad",
+   "horizon_h": 24
+  },
+  {
+   "n": 62,
+   "smog_days": 15,
+   "smog_rate": 0.242,
+   "brier": 0.0844,
+   "brier_event_rate": 0.1834,
+   "brier_skill": 0.5397,
+   "accuracy_at_50": 0.903,
+   "accuracy_commoner_answer": 0.758,
+   "hit_rate": 0.733,
+   "false_alarm_share": 0.154,
+   "first": "2026-10-01",
+   "last": "2026-12-02",
+   "bands": [
+    {
+     "band": "under 20%",
+     "n": 30,
+     "mean_chance": 0.021,
+     "smog_share": 0.0
+    },
+    {
+     "band": "20-50%",
+     "n": 19,
+     "mean_chance": 0.308,
+     "smog_share": 0.211
+    },
+    {
+     "band": "50-80%",
+     "n": 2,
+     "mean_chance": 0.755,
+     "smog_share": 1.0
+    },
+    {
+     "band": "80% and over",
+     "n": 11,
+     "mean_chance": 0.886,
+     "smog_share": 0.818
+    }
+   ],
+   "source": "live",
+   "city": "Islamabad",
+   "horizon_h": 72
+  },
+  {
+   "n": 64,
+   "smog_days": 6,
+   "smog_rate": 0.094,
+   "brier": 0.0827,
+   "brier_event_rate": 0.085,
+   "brier_skill": 0.0265,
+   "accuracy_at_50": 0.891,
+   "accuracy_commoner_answer": 0.906,
+   "hit_rate": 0.333,
+   "false_alarm_share": 0.6,
+   "first": "2026-10-01",
+   "last": "2026-12-05",
+   "bands": [
+    {
+     "band": "under 20%",
+     "n": 54,
+     "mean_chance": 0.024,
+     "smog_share": 0.056
+    },
+    {
+     "band": "20-50%",
+     "n": 5,
+     "mean_chance": 0.34,
+     "smog_share": 0.2
+    },
+    {
+     "band": "50-80%",
+     "n": 5,
+     "mean_chance": 0.66,
+     "smog_share": 0.4
+    }
+   ],
+   "source": "live",
+   "city": "Karachi",
+   "horizon_h": 24
+  },
+  {
+   "n": 62,
+   "smog_days": 6,
+   "smog_rate": 0.097,
+   "brier": 0.09,
+   "brier_event_rate": 0.0874,
+   "brier_skill": -0.0301,
+   "accuracy_at_50": 0.871,
+   "accuracy_commoner_answer": 0.903,
+   "hit_rate": 0.167,
+   "false_alarm_share": 0.75,
+   "first": "2026-10-01",
+   "last": "2026-12-03",
+   "bands": [
+    {
+     "band": "under 20%",
+     "n": 51,
+     "mean_chance": 0.009,
+     "smog_share": 0.059
+    },
+    {
+     "band": "20-50%",
+     "n": 7,
+     "mean_chance": 0.28,
+     "smog_share": 0.286
+    },
+    {
+     "band": "50-80%",
+     "n": 4,
+     "mean_chance": 0.559,
+     "smog_share": 0.25
+    }
+   ],
+   "source": "live",
+   "city": "Karachi",
+   "horizon_h": 72
+  },
+  {
+   "n": 64,
+   "smog_days": 47,
+   "smog_rate": 0.734,
+   "brier": 0.0286,
+   "brier_event_rate": 0.1951,
+   "brier_skill": 0.8533,
+   "accuracy_at_50": 0.969,
+   "accuracy_commoner_answer": 0.734,
+   "hit_rate": 0.979,
+   "false_alarm_share": 0.021,
+   "first": "2026-10-01",
+   "last": "2026-12-04",
+   "bands": [
+    {
+     "band": "under 20%",
+     "n": 14,
+     "mean_chance": 0.058,
+     "smog_share": 0.0
+    },
+    {
+     "band": "20-50%",
+     "n": 3,
+     "mean_chance": 0.297,
+     "smog_share": 0.333
+    },
+    {
+     "band": "50-80%",
+     "n": 3,
+     "mean_chance": 0.648,
+     "smog_share": 1.0
+    },
+    {
+     "band": "80% and over",
+     "n": 44,
+     "mean_chance": 0.965,
+     "smog_share": 0.977
+    }
+   ],
+   "source": "live",
+   "city": "Lahore",
+   "horizon_h": 24
+  },
+  {
+   "n": 62,
+   "smog_days": 47,
+   "smog_rate": 0.758,
+   "brier": 0.0733,
+   "brier_event_rate": 0.1834,
+   "brier_skill": 0.6002,
+   "accuracy_at_50": 0.919,
+   "accuracy_commoner_answer": 0.758,
+   "hit_rate": 0.915,
+   "false_alarm_share": 0.023,
+   "first": "2026-10-01",
+   "last": "2026-12-02",
+   "bands": [
+    {
+     "band": "under 20%",
+     "n": 7,
+     "mean_chance": 0.159,
+     "smog_share": 0.143
+    },
+    {
+     "band": "20-50%",
+     "n": 11,
+     "mean_chance": 0.354,
+     "smog_share": 0.273
+    },
+    {
+     "band": "50-80%",
+     "n": 1,
+     "mean_chance": 0.601,
+     "smog_share": 1.0
+    },
+    {
+     "band": "80% and over",
+     "n": 43,
+     "mean_chance": 0.948,
+     "smog_share": 0.977
+    }
+   ],
+   "source": "live",
+   "city": "Lahore",
+   "horizon_h": 72
+  },
+  {
+   "n": 61,
+   "smog_days": 37,
+   "smog_rate": 0.607,
+   "brier": 0.1103,
+   "brier_event_rate": 0.2386,
+   "brier_skill": 0.5377,
+   "accuracy_at_50": 0.869,
+   "accuracy_commoner_answer": 0.607,
+   "hit_rate": 1.0,
+   "false_alarm_share": 0.178,
+   "first": "2026-10-01",
+   "last": "2026-12-05",
+   "bands": [
+    {
+     "band": "under 20%",
+     "n": 12,
+     "mean_chance": 0.028,
+     "smog_share": 0.0
+    },
+    {
+     "band": "20-50%",
+     "n": 4,
+     "mean_chance": 0.348,
+     "smog_share": 0.0
+    },
+    {
+     "band": "50-80%",
+     "n": 8,
+     "mean_chance": 0.602,
+     "smog_share": 0.625
+    },
+    {
+     "band": "80% and over",
+     "n": 37,
+     "mean_chance": 0.968,
+     "smog_share": 0.865
+    }
+   ],
+   "source": "live",
+   "city": "Peshawar",
+   "horizon_h": 24
+  },
+  {
+   "n": 59,
+   "smog_days": 37,
+   "smog_rate": 0.627,
+   "brier": 0.2383,
+   "brier_event_rate": 0.2338,
+   "brier_skill": -0.019,
+   "accuracy_at_50": 0.729,
+   "accuracy_commoner_answer": 0.627,
+   "hit_rate": 0.811,
+   "false_alarm_share": 0.231,
+   "first": "2026-10-01",
+   "last": "2026-12-03",
+   "bands": [
+    {
+     "band": "under 20%",
+     "n": 16,
+     "mean_chance": 0.055,
+     "smog_share": 0.312
+    },
+    {
+     "band": "20-50%",
+     "n": 4,
+     "mean_chance": 0.417,
+     "smog_share": 0.5
+    },
+    {
+     "band": "50-80%",
+     "n": 4,
+     "mean_chance": 0.529,
+     "smog_share": 0.75
+    },
+    {
+     "band": "80% and over",
+     "n": 35,
+     "mean_chance": 0.965,
+     "smog_share": 0.771
+    }
+   ],
+   "source": "live",
+   "city": "Peshawar",
+   "horizon_h": 72
+  },
+  {
+   "n": 253,
+   "smog_days": 105,
+   "smog_rate": 0.415,
+   "brier": 0.0685,
+   "brier_event_rate": 0.2428,
+   "brier_skill": 0.7177,
+   "accuracy_at_50": 0.917,
+   "accuracy_commoner_answer": 0.585,
+   "hit_rate": 0.933,
+   "false_alarm_share": 0.125,
+   "first": "2026-10-01",
+   "last": "2026-12-05",
+   "bands": [
+    {
+     "band": "under 20%",
+     "n": 127,
+     "mean_chance": 0.024,
+     "smog_share": 0.031
+    },
+    {
+     "band": "20-50%",
+     "n": 14,
+     "mean_chance": 0.339,
+     "smog_share": 0.214
+    },
+    {
+     "band": "50-80%",
+     "n": 19,
+     "mean_chance": 0.624,
+     "smog_share": 0.632
+    },
+    {
+     "band": "80% and over",
+     "n": 93,
+     "mean_chance": 0.966,
+     "smog_share": 0.925
+    }
+   ],
+   "source": "live",
+   "city": "all four",
+   "horizon_h": 24
+  },
+  {
+   "n": 245,
+   "smog_days": 105,
+   "smog_rate": 0.429,
+   "brier": 0.1201,
+   "brier_event_rate": 0.2449,
+   "brier_skill": 0.5096,
+   "accuracy_at_50": 0.857,
+   "accuracy_commoner_answer": 0.571,
+   "hit_rate": 0.81,
+   "false_alarm_share": 0.15,
+   "first": "2026-10-01",
+   "last": "2026-12-03",
+   "bands": [
+    {
+     "band": "under 20%",
+     "n": 104,
+     "mean_chance": 0.029,
+     "smog_share": 0.087
+    },
+    {
+     "band": "20-50%",
+     "n": 41,
+     "mean_chance": 0.327,
+     "smog_share": 0.268
+    },
+    {
+     "band": "50-80%",
+     "n": 11,
+     "mean_chance": 0.588,
+     "smog_share": 0.636
+    },
+    {
+     "band": "80% and over",
+     "n": 89,
+     "mean_chance": 0.947,
+     "smog_share": 0.876
+    }
+   ],
+   "source": "live",
+   "city": "all four",
+   "horizon_h": 72
+  },
+  {
+   "n": 627,
+   "smog_days": 110,
+   "smog_rate": 0.175,
+   "brier": 0.0516,
+   "brier_event_rate": 0.1447,
+   "brier_skill": 0.6436,
+   "accuracy_at_50": 0.923,
+   "accuracy_commoner_answer": 0.825,
+   "hit_rate": 0.718,
+   "false_alarm_share": 0.177,
+   "first": "2021-01-06",
+   "last": "2025-12-30",
+   "bands": [
+    {
+     "band": "under 20%",
+     "n": 468,
+     "mean_chance": 0.017,
+     "smog_share": 0.013
+    },
+    {
+     "band": "20-50%",
+     "n": 63,
+     "mean_chance": 0.331,
+     "smog_share": 0.397
+    },
+    {
+     "band": "50-80%",
+     "n": 35,
+     "mean_chance": 0.645,
+     "smog_share": 0.629
+    },
+    {
+     "band": "80% and over",
+     "n": 61,
+     "mean_chance": 0.922,
+     "smog_share": 0.934
+    }
+   ],
+   "source": "paper",
+   "city": "Islamabad",
+   "horizon_h": 24
+  },
+  {
+   "n": 576,
+   "smog_days": 102,
+   "smog_rate": 0.177,
+   "brier": 0.0704,
+   "brier_event_rate": 0.1457,
+   "brier_skill": 0.5168,
+   "accuracy_at_50": 0.892,
+   "accuracy_commoner_answer": 0.823,
+   "hit_rate": 0.696,
+   "false_alarm_share": 0.304,
+   "first": "2021-01-01",
+   "last": "2025-12-28",
+   "bands": [
+    {
+     "band": "under 20%",
+     "n": 404,
+     "mean_chance": 0.009,
+     "smog_share": 0.012
+    },
+    {
+     "band": "20-50%",
+     "n": 70,
+     "mean_chance": 0.365,
+     "smog_share": 0.371
+    },
+    {
+     "band": "50-80%",
+     "n": 48,
+     "mean_chance": 0.643,
+     "smog_share": 0.542
+    },
+    {
+     "band": "80% and over",
+     "n": 54,
+     "mean_chance": 0.908,
+     "smog_share": 0.833
+    }
+   ],
+   "source": "paper",
+   "city": "Islamabad",
+   "horizon_h": 72
+  },
+  {
+   "n": 394,
+   "smog_days": 96,
+   "smog_rate": 0.244,
+   "brier": 0.0943,
+   "brier_event_rate": 0.1843,
+   "brier_skill": 0.4885,
+   "accuracy_at_50": 0.858,
+   "accuracy_commoner_answer": 0.756,
+   "hit_rate": 0.792,
+   "false_alarm_share": 0.321,
+   "first": "2021-01-06",
+   "last": "2025-02-10",
+   "bands": [
+    {
+     "band": "under 20%",
+     "n": 228,
+     "mean_chance": 0.021,
+     "smog_share": 0.013
+    },
+    {
+     "band": "20-50%",
+     "n": 54,
+     "mean_chance": 0.357,
+     "smog_share": 0.315
+    },
+    {
+     "band": "50-80%",
+     "n": 84,
+     "mean_chance": 0.661,
+     "smog_share": 0.643
+    },
+    {
+     "band": "80% and over",
+     "n": 28,
+     "mean_chance": 0.87,
+     "smog_share": 0.786
+    }
+   ],
+   "source": "paper",
+   "city": "Karachi",
+   "horizon_h": 24
+  },
+  {
+   "n": 338,
+   "smog_days": 87,
+   "smog_rate": 0.257,
+   "brier": 0.126,
+   "brier_event_rate": 0.1911,
+   "brier_skill": 0.3409,
+   "accuracy_at_50": 0.825,
+   "accuracy_commoner_answer": 0.743,
+   "hit_rate": 0.724,
+   "false_alarm_share": 0.357,
+   "first": "2021-01-01",
+   "last": "2025-02-08",
+   "bands": [
+    {
+     "band": "under 20%",
+     "n": 181,
+     "mean_chance": 0.02,
+     "smog_share": 0.028
+    },
+    {
+     "band": "20-50%",
+     "n": 59,
+     "mean_chance": 0.361,
+     "smog_share": 0.322
+    },
+    {
+     "band": "50-80%",
+     "n": 87,
+     "mean_chance": 0.649,
+     "smog_share": 0.69
+    },
+    {
+     "band": "80% and over",
+     "n": 11,
+     "mean_chance": 0.882,
+     "smog_share": 0.273
+    }
+   ],
+   "source": "paper",
+   "city": "Karachi",
+   "horizon_h": 72
+  },
+  {
+   "n": 511,
+   "smog_days": 340,
+   "smog_rate": 0.665,
+   "brier": 0.0711,
+   "brier_event_rate": 0.2227,
+   "brier_skill": 0.6804,
+   "accuracy_at_50": 0.894,
+   "accuracy_commoner_answer": 0.665,
+   "hit_rate": 0.932,
+   "false_alarm_share": 0.089,
+   "first": "2021-01-06",
+   "last": "2025-02-17",
+   "bands": [
+    {
+     "band": "under 20%",
+     "n": 103,
+     "mean_chance": 0.089,
+     "smog_share": 0.058
+    },
+    {
+     "band": "20-50%",
+     "n": 60,
+     "mean_chance": 0.314,
+     "smog_share": 0.283
+    },
+    {
+     "band": "50-80%",
+     "n": 46,
+     "mean_chance": 0.647,
+     "smog_share": 0.543
+    },
+    {
+     "band": "80% and over",
+     "n": 302,
+     "mean_chance": 0.96,
+     "smog_share": 0.967
+    }
+   ],
+   "source": "paper",
+   "city": "Lahore",
+   "horizon_h": 24
+  },
+  {
+   "n": 448,
+   "smog_days": 311,
+   "smog_rate": 0.694,
+   "brier": 0.0823,
+   "brier_event_rate": 0.2123,
+   "brier_skill": 0.6125,
+   "accuracy_at_50": 0.897,
+   "accuracy_commoner_answer": 0.694,
+   "hit_rate": 0.955,
+   "false_alarm_share": 0.097,
+   "first": "2021-01-01",
+   "last": "2025-02-15",
+   "bands": [
+    {
+     "band": "under 20%",
+     "n": 54,
+     "mean_chance": 0.138,
+     "smog_share": 0.056
+    },
+    {
+     "band": "20-50%",
+     "n": 65,
+     "mean_chance": 0.31,
+     "smog_share": 0.169
+    },
+    {
+     "band": "50-80%",
+     "n": 72,
+     "mean_chance": 0.662,
+     "smog_share": 0.667
+    },
+    {
+     "band": "80% and over",
+     "n": 257,
+     "mean_chance": 0.942,
+     "smog_share": 0.969
+    }
+   ],
+   "source": "paper",
+   "city": "Lahore",
+   "horizon_h": 72
+  },
+  {
+   "n": 564,
+   "smog_days": 209,
+   "smog_rate": 0.371,
+   "brier": 0.1057,
+   "brier_event_rate": 0.2332,
+   "brier_skill": 0.5469,
+   "accuracy_at_50": 0.846,
+   "accuracy_commoner_answer": 0.629,
+   "hit_rate": 0.866,
+   "false_alarm_share": 0.246,
+   "first": "2021-01-06",
+   "last": "2025-03-01",
+   "bands": [
+    {
+     "band": "under 20%",
+     "n": 246,
+     "mean_chance": 0.043,
+     "smog_share": 0.02
+    },
+    {
+     "band": "20-50%",
+     "n": 78,
+     "mean_chance": 0.338,
+     "smog_share": 0.295
+    },
+    {
+     "band": "50-80%",
+     "n": 109,
+     "mean_chance": 0.654,
+     "smog_share": 0.587
+    },
+    {
+     "band": "80% and over",
+     "n": 131,
+     "mean_chance": 0.918,
+     "smog_share": 0.893
+    }
+   ],
+   "source": "paper",
+   "city": "Peshawar",
+   "horizon_h": 24
+  },
+  {
+   "n": 485,
+   "smog_days": 183,
+   "smog_rate": 0.377,
+   "brier": 0.1203,
+   "brier_event_rate": 0.2349,
+   "brier_skill": 0.4881,
+   "accuracy_at_50": 0.825,
+   "accuracy_commoner_answer": 0.623,
+   "hit_rate": 0.88,
+   "false_alarm_share": 0.281,
+   "first": "2021-01-01",
+   "last": "2025-02-27",
+   "bands": [
+    {
+     "band": "under 20%",
+     "n": 181,
+     "mean_chance": 0.058,
+     "smog_share": 0.017
+    },
+    {
+     "band": "20-50%",
+     "n": 80,
+     "mean_chance": 0.34,
+     "smog_share": 0.237
+    },
+    {
+     "band": "50-80%",
+     "n": 108,
+     "mean_chance": 0.654,
+     "smog_share": 0.583
+    },
+    {
+     "band": "80% and over",
+     "n": 116,
+     "mean_chance": 0.905,
+     "smog_share": 0.845
+    }
+   ],
+   "source": "paper",
+   "city": "Peshawar",
+   "horizon_h": 72
+  },
+  {
+   "n": 2096,
+   "smog_days": 755,
+   "smog_rate": 0.36,
+   "brier": 0.0789,
+   "brier_event_rate": 0.2305,
+   "brier_skill": 0.6575,
+   "accuracy_at_50": 0.883,
+   "accuracy_commoner_answer": 0.64,
+   "hit_rate": 0.865,
+   "false_alarm_share": 0.18,
+   "first": "2021-01-06",
+   "last": "2025-12-30",
+   "bands": [
+    {
+     "band": "under 20%",
+     "n": 1045,
+     "mean_chance": 0.031,
+     "smog_share": 0.019
+    },
+    {
+     "band": "20-50%",
+     "n": 255,
+     "mean_chance": 0.335,
+     "smog_share": 0.322
+    },
+    {
+     "band": "50-80%",
+     "n": 274,
+     "mean_chance": 0.654,
+     "smog_share": 0.602
+    },
+    {
+     "band": "80% and over",
+     "n": 522,
+     "mean_chance": 0.94,
+     "smog_share": 0.935
+    }
+   ],
+   "source": "paper",
+   "city": "all four",
+   "horizon_h": 24
+  },
+  {
+   "n": 1847,
+   "smog_days": 683,
+   "smog_rate": 0.37,
+   "brier": 0.0966,
+   "brier_event_rate": 0.233,
+   "brier_skill": 0.5857,
+   "accuracy_at_50": 0.864,
+   "accuracy_commoner_answer": 0.63,
+   "hit_rate": 0.867,
+   "false_alarm_share": 0.214,
+   "first": "2021-01-01",
+   "last": "2025-12-28",
+   "bands": [
+    {
+     "band": "under 20%",
+     "n": 820,
+     "mean_chance": 0.031,
+     "smog_share": 0.02
+    },
+    {
+     "band": "20-50%",
+     "n": 274,
+     "mean_chance": 0.344,
+     "smog_share": 0.274
+    },
+    {
+     "band": "50-80%",
+     "n": 315,
+     "mean_chance": 0.653,
+     "smog_share": 0.625
+    },
+    {
+     "band": "80% and over",
+     "n": 438,
+     "mean_chance": 0.927,
+     "smog_share": 0.902
+    }
+   ],
+   "source": "paper",
+   "city": "all four",
+   "horizon_h": 72
+  }
+ ],
+ "paqi_maps_vs_measured": [
+  {
+   "map": "estimate",
+   "year": "2025",
+   "part": "all",
+   "n": 6250,
+   "mae": 20.9,
+   "bias": -0.2,
+   "rmse": 32.0,
+   "r": 0.84,
+   "same_level": 0.551,
+   "same_smog_call": 0.896,
+   "measured_mean": 71.3
+  },
+  {
+   "map": "estimate",
+   "year": "2025",
+   "part": "rest of year (Mar-Oct)",
+   "n": 4133,
+   "mae": 14.7,
+   "bias": -0.9,
+   "rmse": 23.1,
+   "r": 0.778,
+   "same_level": 0.521,
+   "same_smog_call": 0.917,
+   "measured_mean": 44.2
+  },
+  {
+   "map": "estimate",
+   "year": "2025",
+   "part": "smog season (Nov-Feb)",
+   "n": 2117,
+   "mae": 33.0,
+   "bias": 1.1,
+   "rmse": 44.5,
+   "r": 0.72,
+   "same_level": 0.607,
+   "same_smog_call": 0.854,
+   "measured_mean": 124.2
+  },
+  {
+   "map": "estimate",
+   "year": "2026",
+   "part": "all",
+   "n": 12453,
+   "mae": 19.1,
+   "bias": -3.7,
+   "rmse": 30.3,
+   "r": 0.839,
+   "same_level": 0.537,
+   "same_smog_call": 0.893,
+   "measured_mean": 60.8
+  },
+  {
+   "map": "estimate",
+   "year": "2026",
+   "part": "rest of year (Mar-Oct)",
+   "n": 9635,
+   "mae": 14.4,
+   "bias": 0.5,
+   "rmse": 20.5,
+   "r": 0.694,
+   "same_level": 0.536,
+   "same_smog_call": 0.908,
+   "measured_mean": 44.0
+  },
+  {
+   "map": "estimate",
+   "year": "2026",
+   "part": "smog season (Nov-Feb)",
+   "n": 2818,
+   "mae": 34.9,
+   "bias": -18.2,
+   "rmse": 51.3,
+   "r": 0.779,
+   "same_level": 0.538,
+   "same_smog_call": 0.842,
+   "measured_mean": 118.3
+  },
+  {
+   "map": "estimate",
+   "year": "all",
+   "part": "all",
+   "n": 18703,
+   "mae": 19.7,
+   "bias": -2.5,
+   "rmse": 30.9,
+   "r": 0.837,
+   "same_level": 0.541,
+   "same_smog_call": 0.894,
+   "measured_mean": 64.3
+  },
+  {
+   "map": "forecast",
+   "year": "2026",
+   "part": "all",
+   "n": 48,
+   "mae": 92.5,
+   "bias": -90.6,
+   "rmse": 115.8,
+   "r": 0.542,
+   "same_level": 0.292,
+   "same_smog_call": 0.875,
+   "measured_mean": 204.3
+  },
+  {
+   "map": "forecast",
+   "year": "2026",
+   "part": "smog season (Nov-Feb)",
+   "n": 48,
+   "mae": 92.5,
+   "bias": -90.6,
+   "rmse": 115.8,
+   "r": 0.542,
+   "same_level": 0.292,
+   "same_smog_call": 0.875,
+   "measured_mean": 204.3
+  },
+  {
+   "map": "forecast",
+   "year": "all",
+   "part": "all",
+   "n": 48,
+   "mae": 92.5,
+   "bias": -90.6,
+   "rmse": 115.8,
+   "r": 0.542,
+   "same_level": 0.292,
+   "same_smog_call": 0.875,
+   "measured_mean": 204.3
+  }
+ ],
+ "paqi_forecast_at_monitors": {
+  "first": "2026-11-11",
+  "last": "2026-12-04",
+  "leads": [
+   {
+    "lead_h": 3,
+    "n": 42822,
+    "mae": 61.3,
+    "bias": -27.6,
+    "n_with_persistence": 40119,
+    "mae_on_those": 61.1,
+    "mae_persistence": 40.1
+   },
+   {
+    "lead_h": 6,
+    "n": 42623,
+    "mae": 59.2,
+    "bias": -24.4,
+    "n_with_persistence": 39372,
+    "mae_on_those": 59.0,
+    "mae_persistence": 58.5
+   },
+   {
+    "lead_h": 12,
+    "n": 42225,
+    "mae": 57.1,
+    "bias": -21.4,
+    "n_with_persistence": 38159,
+    "mae_on_those": 56.7,
+    "mae_persistence": 67.8
+   },
+   {
+    "lead_h": 24,
+    "n": 41428,
+    "mae": 56.6,
+    "bias": -17.2,
+    "n_with_persistence": 37057,
+    "mae_on_those": 56.2,
+    "mae_persistence": 44.8
+   },
+   {
+    "lead_h": 48,
+    "n": 39712,
+    "mae": 57.4,
+    "bias": -26.4,
+    "n_with_persistence": 34391,
+    "mae_on_those": 56.9,
+    "mae_persistence": 50.6
+   },
+   {
+    "lead_h": 72,
+    "n": 38017,
+    "mae": 58.8,
+    "bias": -31.1,
+    "n_with_persistence": 32052,
+    "mae_on_those": 58.2,
+    "mae_persistence": 55.3
+   }
+  ]
+ }
+}
