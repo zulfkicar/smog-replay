@@ -78,7 +78,8 @@ def chance_scores(rows):
         if b:
             bands.append(dict(band=name, n=len(b), mean_chance=r(sum(p for p, _ in b) / len(b), 3),
                               smog_share=r(sum(y for _, y in b) / len(b), 3)))
-    return dict(n=n, smog_days=ev, smog_rate=r(rate, 3), brier=r(brier), brier_event_rate=r(brier_rate),
+    return dict(n=n, smog_days=ev, right=correct, wrong=n - correct, caught=hits, missed=misses,
+                false_alarms=false_alarms, commoner_right=max(ev, n - ev), smog_rate=r(rate, 3), brier=r(brier), brier_event_rate=r(brier_rate),
                 brier_skill=r(1 - brier / brier_rate) if brier_rate else None,
                 accuracy_at_50=r(correct / n, 3), accuracy_commoner_answer=r(max(rate, 1 - rate), 3),  # always 'yes' or always 'no', whichever is more often right
                 hit_rate=r(hits / (hits + misses), 3) if hits + misses else None,

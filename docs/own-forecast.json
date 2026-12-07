@@ -1,0 +1,1267 @@
+{
+ "about": "This project's own next-day forecast of each monitor's daily mean PM2.5, scored on years it was not trained on. Design fixed before scoring; see the docstring of pipeline/own_forecast.py.",
+ "folds": [
+  {
+   "model": "A",
+   "trained_to": "2024-12-31",
+   "train_rows": 20790,
+   "train_monitors": 51,
+   "tested": "2025-01-01 to 2025-12-31",
+   "test_rows": 15276,
+   "test_monitors": 154
+  },
+  {
+   "model": "B",
+   "trained_to": "2025-12-31",
+   "train_rows": 36066,
+   "train_monitors": 166,
+   "tested": "2026-01-01 to 2026-12-07",
+   "test_rows": 38065,
+   "test_monitors": 380
+  }
+ ],
+ "by_year_and_city": {
+  "2025": {
+   "All monitors": {
+    "n": 15276,
+    "monitors": 154,
+    "measured_mean": 80.6,
+    "ours": {
+     "mae": 15.86,
+     "rmse": 25.33,
+     "bias": -2.59,
+     "right": 14003,
+     "wrong": 1273,
+     "smog_days": 5803,
+     "caught": 4960,
+     "missed": 843,
+     "false_alarms": 430,
+     "commoner_right": 9473
+    },
+    "persistence": {
+     "mae": 15.87,
+     "rmse": 25.23,
+     "bias": -0.13,
+     "right": 13917,
+     "wrong": 1359,
+     "smog_days": 5803,
+     "caught": 5121,
+     "missed": 682,
+     "false_alarms": 677,
+     "commoner_right": 9473
+    },
+    "mean7": {
+     "mae": 18.91,
+     "rmse": 29.72,
+     "bias": -0.46,
+     "right": 13728,
+     "wrong": 1548,
+     "smog_days": 5803,
+     "caught": 4983,
+     "missed": 820,
+     "false_alarms": 728,
+     "commoner_right": 9473
+    }
+   },
+   "Lahore": {
+    "n": 7225,
+    "monitors": 48,
+    "measured_mean": 97.9,
+    "ours": {
+     "mae": 18.93,
+     "rmse": 29.07,
+     "bias": -3.79,
+     "right": 6527,
+     "wrong": 698,
+     "smog_days": 3409,
+     "caught": 2904,
+     "missed": 505,
+     "false_alarms": 193,
+     "commoner_right": 3816
+    },
+    "persistence": {
+     "mae": 19.13,
+     "rmse": 29.1,
+     "bias": -0.11,
+     "right": 6447,
+     "wrong": 778,
+     "smog_days": 3409,
+     "caught": 3024,
+     "missed": 385,
+     "false_alarms": 393,
+     "commoner_right": 3816
+    },
+    "mean7": {
+     "mae": 22.71,
+     "rmse": 34.53,
+     "bias": -0.62,
+     "right": 6390,
+     "wrong": 835,
+     "smog_days": 3409,
+     "caught": 2933,
+     "missed": 476,
+     "false_alarms": 359,
+     "commoner_right": 3816
+    }
+   },
+   "Islamabad": {
+    "n": 1354,
+    "monitors": 8,
+    "measured_mean": 52.5,
+    "ours": {
+     "mae": 10.89,
+     "rmse": 15.91,
+     "bias": -0.63,
+     "right": 1282,
+     "wrong": 72,
+     "smog_days": 290,
+     "caught": 250,
+     "missed": 40,
+     "false_alarms": 32,
+     "commoner_right": 1064
+    },
+    "persistence": {
+     "mae": 10.84,
+     "rmse": 16.06,
+     "bias": -0.32,
+     "right": 1287,
+     "wrong": 67,
+     "smog_days": 290,
+     "caught": 255,
+     "missed": 35,
+     "false_alarms": 32,
+     "commoner_right": 1064
+    },
+    "mean7": {
+     "mae": 14.31,
+     "rmse": 20.8,
+     "bias": -0.62,
+     "right": 1233,
+     "wrong": 121,
+     "smog_days": 290,
+     "caught": 234,
+     "missed": 56,
+     "false_alarms": 65,
+     "commoner_right": 1064
+    }
+   },
+   "Rawalpindi": {
+    "n": 700,
+    "monitors": 12,
+    "measured_mean": 56.0,
+    "ours": {
+     "mae": 10.47,
+     "rmse": 16.92,
+     "bias": 0.04,
+     "right": 673,
+     "wrong": 27,
+     "smog_days": 178,
+     "caught": 168,
+     "missed": 10,
+     "false_alarms": 17,
+     "commoner_right": 522
+    },
+    "persistence": {
+     "mae": 10.03,
+     "rmse": 15.46,
+     "bias": -0.17,
+     "right": 669,
+     "wrong": 31,
+     "smog_days": 178,
+     "caught": 161,
+     "missed": 17,
+     "false_alarms": 14,
+     "commoner_right": 522
+    },
+    "mean7": {
+     "mae": 13.35,
+     "rmse": 21.67,
+     "bias": -0.41,
+     "right": 656,
+     "wrong": 44,
+     "smog_days": 178,
+     "caught": 161,
+     "missed": 17,
+     "false_alarms": 27,
+     "commoner_right": 522
+    }
+   },
+   "Karachi": {
+    "n": 1576,
+    "monitors": 13,
+    "measured_mean": 43.5,
+    "ours": {
+     "mae": 8.17,
+     "rmse": 13.56,
+     "bias": -0.19,
+     "right": 1467,
+     "wrong": 109,
+     "smog_days": 277,
+     "caught": 214,
+     "missed": 63,
+     "false_alarms": 46,
+     "commoner_right": 1299
+    },
+    "persistence": {
+     "mae": 8.44,
+     "rmse": 14.4,
+     "bias": 0.01,
+     "right": 1464,
+     "wrong": 112,
+     "smog_days": 277,
+     "caught": 222,
+     "missed": 55,
+     "false_alarms": 57,
+     "commoner_right": 1299
+    },
+    "mean7": {
+     "mae": 9.44,
+     "rmse": 14.56,
+     "bias": 0.06,
+     "right": 1464,
+     "wrong": 112,
+     "smog_days": 277,
+     "caught": 225,
+     "missed": 52,
+     "false_alarms": 60,
+     "commoner_right": 1299
+    }
+   },
+   "Peshawar": {
+    "n": 675,
+    "monitors": 11,
+    "measured_mean": 79.3,
+    "ours": {
+     "mae": 17.11,
+     "rmse": 26.98,
+     "bias": -2.44,
+     "right": 628,
+     "wrong": 47,
+     "smog_days": 223,
+     "caught": 197,
+     "missed": 26,
+     "false_alarms": 21,
+     "commoner_right": 452
+    },
+    "persistence": {
+     "mae": 17.26,
+     "rmse": 28.21,
+     "bias": -0.12,
+     "right": 626,
+     "wrong": 49,
+     "smog_days": 223,
+     "caught": 199,
+     "missed": 24,
+     "false_alarms": 25,
+     "commoner_right": 452
+    },
+    "mean7": {
+     "mae": 21.04,
+     "rmse": 32.51,
+     "bias": -0.49,
+     "right": 614,
+     "wrong": 61,
+     "smog_days": 223,
+     "caught": 199,
+     "missed": 24,
+     "false_alarms": 37,
+     "commoner_right": 452
+    }
+   }
+  },
+  "2026": {
+   "All monitors": {
+    "n": 38065,
+    "monitors": 380,
+    "measured_mean": 70.5,
+    "ours": {
+     "mae": 15.4,
+     "rmse": 24.24,
+     "bias": -3.76,
+     "right": 34512,
+     "wrong": 3553,
+     "smog_days": 11378,
+     "caught": 9042,
+     "missed": 2336,
+     "false_alarms": 1217,
+     "commoner_right": 26687
+    },
+    "persistence": {
+     "mae": 15.61,
+     "rmse": 24.46,
+     "bias": -0.9,
+     "right": 34379,
+     "wrong": 3686,
+     "smog_days": 11378,
+     "caught": 9468,
+     "missed": 1910,
+     "false_alarms": 1776,
+     "commoner_right": 26687
+    },
+    "mean7": {
+     "mae": 18.62,
+     "rmse": 28.64,
+     "bias": -2.41,
+     "right": 33830,
+     "wrong": 4235,
+     "smog_days": 11378,
+     "caught": 8851,
+     "missed": 2527,
+     "false_alarms": 1708,
+     "commoner_right": 26687
+    }
+   },
+   "Lahore": {
+    "n": 12842,
+    "monitors": 75,
+    "measured_mean": 87.1,
+    "ours": {
+     "mae": 19.84,
+     "rmse": 29.33,
+     "bias": -5.88,
+     "right": 11310,
+     "wrong": 1532,
+     "smog_days": 5249,
+     "caught": 4222,
+     "missed": 1027,
+     "false_alarms": 505,
+     "commoner_right": 7593
+    },
+    "persistence": {
+     "mae": 20.21,
+     "rmse": 29.23,
+     "bias": -0.94,
+     "right": 11227,
+     "wrong": 1615,
+     "smog_days": 5249,
+     "caught": 4434,
+     "missed": 815,
+     "false_alarms": 800,
+     "commoner_right": 7593
+    },
+    "mean7": {
+     "mae": 23.36,
+     "rmse": 33.78,
+     "bias": -2.12,
+     "right": 11119,
+     "wrong": 1723,
+     "smog_days": 5249,
+     "caught": 4271,
+     "missed": 978,
+     "false_alarms": 745,
+     "commoner_right": 7593
+    }
+   },
+   "Islamabad": {
+    "n": 2561,
+    "monitors": 29,
+    "measured_mean": 50.7,
+    "ours": {
+     "mae": 9.54,
+     "rmse": 14.04,
+     "bias": -0.74,
+     "right": 2408,
+     "wrong": 153,
+     "smog_days": 490,
+     "caught": 384,
+     "missed": 106,
+     "false_alarms": 47,
+     "commoner_right": 2071
+    },
+    "persistence": {
+     "mae": 9.6,
+     "rmse": 14.27,
+     "bias": -0.43,
+     "right": 2393,
+     "wrong": 168,
+     "smog_days": 490,
+     "caught": 395,
+     "missed": 95,
+     "false_alarms": 73,
+     "commoner_right": 2071
+    },
+    "mean7": {
+     "mae": 13.25,
+     "rmse": 18.57,
+     "bias": -2.14,
+     "right": 2328,
+     "wrong": 233,
+     "smog_days": 490,
+     "caught": 321,
+     "missed": 169,
+     "false_alarms": 64,
+     "commoner_right": 2071
+    }
+   },
+   "Rawalpindi": {
+    "n": 2042,
+    "monitors": 18,
+    "measured_mean": 50.1,
+    "ours": {
+     "mae": 9.7,
+     "rmse": 13.76,
+     "bias": -0.86,
+     "right": 1923,
+     "wrong": 119,
+     "smog_days": 377,
+     "caught": 314,
+     "missed": 63,
+     "false_alarms": 56,
+     "commoner_right": 1665
+    },
+    "persistence": {
+     "mae": 9.74,
+     "rmse": 13.94,
+     "bias": -0.24,
+     "right": 1924,
+     "wrong": 118,
+     "smog_days": 377,
+     "caught": 313,
+     "missed": 64,
+     "false_alarms": 54,
+     "commoner_right": 1665
+    },
+    "mean7": {
+     "mae": 11.99,
+     "rmse": 16.71,
+     "bias": -1.18,
+     "right": 1901,
+     "wrong": 141,
+     "smog_days": 377,
+     "caught": 293,
+     "missed": 84,
+     "false_alarms": 57,
+     "commoner_right": 1665
+    }
+   },
+   "Karachi": {
+    "n": 3001,
+    "monitors": 24,
+    "measured_mean": 37.1,
+    "ours": {
+     "mae": 6.29,
+     "rmse": 10.46,
+     "bias": 0.01,
+     "right": 2833,
+     "wrong": 168,
+     "smog_days": 277,
+     "caught": 189,
+     "missed": 88,
+     "false_alarms": 80,
+     "commoner_right": 2724
+    },
+    "persistence": {
+     "mae": 6.24,
+     "rmse": 10.88,
+     "bias": -0.21,
+     "right": 2835,
+     "wrong": 166,
+     "smog_days": 277,
+     "caught": 192,
+     "missed": 85,
+     "false_alarms": 81,
+     "commoner_right": 2724
+    },
+    "mean7": {
+     "mae": 8.37,
+     "rmse": 13.31,
+     "bias": -0.64,
+     "right": 2777,
+     "wrong": 224,
+     "smog_days": 277,
+     "caught": 141,
+     "missed": 136,
+     "false_alarms": 88,
+     "commoner_right": 2724
+    }
+   },
+   "Peshawar": {
+    "n": 903,
+    "monitors": 13,
+    "measured_mean": 85.0,
+    "ours": {
+     "mae": 18.19,
+     "rmse": 27.05,
+     "bias": -4.41,
+     "right": 791,
+     "wrong": 112,
+     "smog_days": 392,
+     "caught": 334,
+     "missed": 58,
+     "false_alarms": 54,
+     "commoner_right": 511
+    },
+    "persistence": {
+     "mae": 18.71,
+     "rmse": 27.63,
+     "bias": -1.85,
+     "right": 792,
+     "wrong": 111,
+     "smog_days": 392,
+     "caught": 335,
+     "missed": 57,
+     "false_alarms": 54,
+     "commoner_right": 511
+    },
+    "mean7": {
+     "mae": 23.93,
+     "rmse": 35.65,
+     "bias": -5.02,
+     "right": 760,
+     "wrong": 143,
+     "smog_days": 392,
+     "caught": 327,
+     "missed": 65,
+     "false_alarms": 78,
+     "commoner_right": 511
+    }
+   }
+  },
+  "smog season": {
+   "All monitors": {
+    "n": 14281,
+    "monitors": 347,
+    "measured_mean": 138.1,
+    "ours": {
+     "mae": 26.44,
+     "rmse": 37.73,
+     "bias": -7.04,
+     "right": 12947,
+     "wrong": 1334,
+     "smog_days": 11023,
+     "caught": 10377,
+     "missed": 646,
+     "false_alarms": 688,
+     "commoner_right": 11023
+    },
+    "persistence": {
+     "mae": 25.57,
+     "rmse": 36.65,
+     "bias": -1.39,
+     "right": 12887,
+     "wrong": 1394,
+     "smog_days": 11023,
+     "caught": 10314,
+     "missed": 709,
+     "false_alarms": 685,
+     "commoner_right": 11023
+    },
+    "mean7": {
+     "mae": 32.77,
+     "rmse": 45.56,
+     "bias": -3.95,
+     "right": 12653,
+     "wrong": 1628,
+     "smog_days": 11023,
+     "caught": 10387,
+     "missed": 636,
+     "false_alarms": 992,
+     "commoner_right": 11023
+    }
+   },
+   "Lahore": {
+    "n": 5751,
+    "monitors": 74,
+    "measured_mean": 168.0,
+    "ours": {
+     "mae": 31.72,
+     "rmse": 43.47,
+     "bias": -9.34,
+     "right": 5414,
+     "wrong": 337,
+     "smog_days": 5428,
+     "caught": 5297,
+     "missed": 131,
+     "false_alarms": 206,
+     "commoner_right": 5428
+    },
+    "persistence": {
+     "mae": 30.54,
+     "rmse": 41.59,
+     "bias": -1.09,
+     "right": 5362,
+     "wrong": 389,
+     "smog_days": 5428,
+     "caught": 5241,
+     "missed": 187,
+     "false_alarms": 202,
+     "commoner_right": 5428
+    },
+    "mean7": {
+     "mae": 38.84,
+     "rmse": 52.15,
+     "bias": -2.92,
+     "right": 5420,
+     "wrong": 331,
+     "smog_days": 5428,
+     "caught": 5389,
+     "missed": 39,
+     "false_alarms": 292,
+     "commoner_right": 5428
+    }
+   },
+   "Islamabad": {
+    "n": 1322,
+    "monitors": 27,
+    "measured_mean": 87.7,
+    "ours": {
+     "mae": 14.7,
+     "rmse": 20.57,
+     "bias": -1.62,
+     "right": 1144,
+     "wrong": 178,
+     "smog_days": 720,
+     "caught": 605,
+     "missed": 115,
+     "false_alarms": 63,
+     "commoner_right": 720
+    },
+    "persistence": {
+     "mae": 14.49,
+     "rmse": 20.56,
+     "bias": -0.44,
+     "right": 1148,
+     "wrong": 174,
+     "smog_days": 720,
+     "caught": 621,
+     "missed": 99,
+     "false_alarms": 75,
+     "commoner_right": 720
+    },
+    "mean7": {
+     "mae": 21.58,
+     "rmse": 27.97,
+     "bias": -3.76,
+     "right": 1023,
+     "wrong": 299,
+     "smog_days": 720,
+     "caught": 539,
+     "missed": 181,
+     "false_alarms": 118,
+     "commoner_right": 720
+    }
+   },
+   "Rawalpindi": {
+    "n": 737,
+    "monitors": 18,
+    "measured_mean": 103.0,
+    "ours": {
+     "mae": 16.44,
+     "rmse": 22.67,
+     "bias": -2.49,
+     "right": 635,
+     "wrong": 102,
+     "smog_days": 505,
+     "caught": 461,
+     "missed": 44,
+     "false_alarms": 58,
+     "commoner_right": 505
+    },
+    "persistence": {
+     "mae": 15.74,
+     "rmse": 21.61,
+     "bias": -0.72,
+     "right": 635,
+     "wrong": 102,
+     "smog_days": 505,
+     "caught": 450,
+     "missed": 55,
+     "false_alarms": 47,
+     "commoner_right": 505
+    },
+    "mean7": {
+     "mae": 21.17,
+     "rmse": 28.55,
+     "bias": -3.44,
+     "right": 603,
+     "wrong": 134,
+     "smog_days": 505,
+     "caught": 444,
+     "missed": 61,
+     "false_alarms": 73,
+     "commoner_right": 505
+    }
+   },
+   "Karachi": {
+    "n": 1032,
+    "monitors": 22,
+    "measured_mean": 72.2,
+    "ours": {
+     "mae": 15.57,
+     "rmse": 20.66,
+     "bias": -0.26,
+     "right": 809,
+     "wrong": 223,
+     "smog_days": 461,
+     "caught": 347,
+     "missed": 114,
+     "false_alarms": 109,
+     "commoner_right": 571
+    },
+    "persistence": {
+     "mae": 16.03,
+     "rmse": 21.82,
+     "bias": 0.21,
+     "right": 805,
+     "wrong": 227,
+     "smog_days": 461,
+     "caught": 351,
+     "missed": 110,
+     "false_alarms": 117,
+     "commoner_right": 571
+    },
+    "mean7": {
+     "mae": 18.25,
+     "rmse": 23.25,
+     "bias": 0.21,
+     "right": 760,
+     "wrong": 272,
+     "smog_days": 461,
+     "caught": 331,
+     "missed": 130,
+     "false_alarms": 142,
+     "commoner_right": 571
+    }
+   },
+   "Peshawar": {
+    "n": 568,
+    "monitors": 13,
+    "measured_mean": 135.3,
+    "ours": {
+     "mae": 30.0,
+     "rmse": 40.25,
+     "bias": -6.49,
+     "right": 477,
+     "wrong": 91,
+     "smog_days": 449,
+     "caught": 414,
+     "missed": 35,
+     "false_alarms": 56,
+     "commoner_right": 449
+    },
+    "persistence": {
+     "mae": 30.22,
+     "rmse": 41.39,
+     "bias": -1.73,
+     "right": 477,
+     "wrong": 91,
+     "smog_days": 449,
+     "caught": 405,
+     "missed": 44,
+     "false_alarms": 47,
+     "commoner_right": 449
+    },
+    "mean7": {
+     "mae": 38.86,
+     "rmse": 51.5,
+     "bias": -4.22,
+     "right": 454,
+     "wrong": 114,
+     "smog_days": 449,
+     "caught": 426,
+     "missed": 23,
+     "false_alarms": 91,
+     "commoner_right": 449
+    }
+   }
+  }
+ },
+ "against_paqi": {
+  "first": "2026-11-14",
+  "last": "2026-12-04",
+  "days": 21,
+  "days_ours_better": 21,
+  "by_city": {
+   "All monitors": {
+    "n": 3622,
+    "monitors": 295,
+    "measured_mean": 156.3,
+    "ours": {
+     "mae": 28.57,
+     "rmse": 40.19,
+     "bias": -13.13,
+     "right": 3374,
+     "wrong": 248,
+     "smog_days": 2896,
+     "caught": 2756,
+     "missed": 140,
+     "false_alarms": 108,
+     "commoner_right": 2896
+    },
+    "persistence": {
+     "mae": 26.79,
+     "rmse": 38.21,
+     "bias": -5.48,
+     "right": 3365,
+     "wrong": 257,
+     "smog_days": 2896,
+     "caught": 2739,
+     "missed": 157,
+     "false_alarms": 100,
+     "commoner_right": 2896
+    },
+    "mean7": {
+     "mae": 37.1,
+     "rmse": 49.01,
+     "bias": -14.49,
+     "right": 3296,
+     "wrong": 326,
+     "smog_days": 2896,
+     "caught": 2683,
+     "missed": 213,
+     "false_alarms": 113,
+     "commoner_right": 2896
+    },
+    "paqi": {
+     "mae": 45.21,
+     "rmse": 64.79,
+     "bias": -15.58,
+     "right": 3190,
+     "wrong": 432,
+     "smog_days": 2896,
+     "caught": 2758,
+     "missed": 138,
+     "false_alarms": 294,
+     "commoner_right": 2896
+    }
+   },
+   "Lahore": {
+    "n": 947,
+    "monitors": 63,
+    "measured_mean": 210.0,
+    "ours": {
+     "mae": 37.89,
+     "rmse": 49.8,
+     "bias": -22.34,
+     "right": 940,
+     "wrong": 7,
+     "smog_days": 941,
+     "caught": 937,
+     "missed": 4,
+     "false_alarms": 3,
+     "commoner_right": 941
+    },
+    "persistence": {
+     "mae": 33.62,
+     "rmse": 44.33,
+     "bias": -10.3,
+     "right": 938,
+     "wrong": 9,
+     "smog_days": 941,
+     "caught": 933,
+     "missed": 8,
+     "false_alarms": 1,
+     "commoner_right": 941
+    },
+    "mean7": {
+     "mae": 46.95,
+     "rmse": 58.23,
+     "bias": -21.47,
+     "right": 940,
+     "wrong": 7,
+     "smog_days": 941,
+     "caught": 940,
+     "missed": 1,
+     "false_alarms": 6,
+     "commoner_right": 941
+    },
+    "paqi": {
+     "mae": 58.39,
+     "rmse": 80.2,
+     "bias": -21.05,
+     "right": 941,
+     "wrong": 6,
+     "smog_days": 941,
+     "caught": 941,
+     "missed": 0,
+     "false_alarms": 6,
+     "commoner_right": 941
+    }
+   },
+   "Islamabad": {
+    "n": 443,
+    "monitors": 24,
+    "measured_mean": 97.6,
+    "ours": {
+     "mae": 14.53,
+     "rmse": 20.34,
+     "bias": -3.68,
+     "right": 393,
+     "wrong": 50,
+     "smog_days": 284,
+     "caught": 247,
+     "missed": 37,
+     "false_alarms": 13,
+     "commoner_right": 284
+    },
+    "persistence": {
+     "mae": 13.2,
+     "rmse": 19.76,
+     "bias": -1.07,
+     "right": 396,
+     "wrong": 47,
+     "smog_days": 284,
+     "caught": 254,
+     "missed": 30,
+     "false_alarms": 17,
+     "commoner_right": 284
+    },
+    "mean7": {
+     "mae": 23.12,
+     "rmse": 26.99,
+     "bias": -11.05,
+     "right": 355,
+     "wrong": 88,
+     "smog_days": 284,
+     "caught": 211,
+     "missed": 73,
+     "false_alarms": 15,
+     "commoner_right": 284
+    },
+    "paqi": {
+     "mae": 20.99,
+     "rmse": 27.09,
+     "bias": 5.13,
+     "right": 362,
+     "wrong": 81,
+     "smog_days": 284,
+     "caught": 265,
+     "missed": 19,
+     "false_alarms": 62,
+     "commoner_right": 284
+    }
+   },
+   "Rawalpindi": {
+    "n": 214,
+    "monitors": 17,
+    "measured_mean": 119.0,
+    "ours": {
+     "mae": 16.24,
+     "rmse": 21.16,
+     "bias": -4.73,
+     "right": 190,
+     "wrong": 24,
+     "smog_days": 189,
+     "caught": 179,
+     "missed": 10,
+     "false_alarms": 14,
+     "commoner_right": 189
+    },
+    "persistence": {
+     "mae": 16.3,
+     "rmse": 21.91,
+     "bias": -2.04,
+     "right": 190,
+     "wrong": 24,
+     "smog_days": 189,
+     "caught": 174,
+     "missed": 15,
+     "false_alarms": 9,
+     "commoner_right": 189
+    },
+    "mean7": {
+     "mae": 19.64,
+     "rmse": 23.7,
+     "bias": -12.48,
+     "right": 189,
+     "wrong": 25,
+     "smog_days": 189,
+     "caught": 174,
+     "missed": 15,
+     "false_alarms": 10,
+     "commoner_right": 189
+    },
+    "paqi": {
+     "mae": 32.1,
+     "rmse": 40.71,
+     "bias": 19.33,
+     "right": 192,
+     "wrong": 22,
+     "smog_days": 189,
+     "caught": 178,
+     "missed": 11,
+     "false_alarms": 11,
+     "commoner_right": 189
+    }
+   },
+   "Karachi": {
+    "n": 298,
+    "monitors": 18,
+    "measured_mean": 76.5,
+    "ours": {
+     "mae": 15.39,
+     "rmse": 19.81,
+     "bias": -4.81,
+     "right": 225,
+     "wrong": 73,
+     "smog_days": 152,
+     "caught": 114,
+     "missed": 38,
+     "false_alarms": 35,
+     "commoner_right": 152
+    },
+    "persistence": {
+     "mae": 15.2,
+     "rmse": 20.25,
+     "bias": -3.13,
+     "right": 230,
+     "wrong": 68,
+     "smog_days": 152,
+     "caught": 114,
+     "missed": 38,
+     "false_alarms": 30,
+     "commoner_right": 152
+    },
+    "mean7": {
+     "mae": 20.65,
+     "rmse": 26.07,
+     "bias": -9.85,
+     "right": 194,
+     "wrong": 104,
+     "smog_days": 152,
+     "caught": 85,
+     "missed": 67,
+     "false_alarms": 37,
+     "commoner_right": 152
+    },
+    "paqi": {
+     "mae": 19.91,
+     "rmse": 24.92,
+     "bias": -0.15,
+     "right": 173,
+     "wrong": 125,
+     "smog_days": 152,
+     "caught": 98,
+     "missed": 54,
+     "false_alarms": 71,
+     "commoner_right": 152
+    }
+   },
+   "Peshawar": {
+    "n": 143,
+    "monitors": 10,
+    "measured_mean": 156.1,
+    "ours": {
+     "mae": 33.87,
+     "rmse": 42.93,
+     "bias": -13.88,
+     "right": 125,
+     "wrong": 18,
+     "smog_days": 123,
+     "caught": 117,
+     "missed": 6,
+     "false_alarms": 12,
+     "commoner_right": 123
+    },
+    "persistence": {
+     "mae": 34.71,
+     "rmse": 44.1,
+     "bias": -6.53,
+     "right": 120,
+     "wrong": 23,
+     "smog_days": 123,
+     "caught": 111,
+     "missed": 12,
+     "false_alarms": 11,
+     "commoner_right": 123
+    },
+    "mean7": {
+     "mae": 45.22,
+     "rmse": 56.24,
+     "bias": -22.07,
+     "right": 122,
+     "wrong": 21,
+     "smog_days": 123,
+     "caught": 118,
+     "missed": 5,
+     "false_alarms": 16,
+     "commoner_right": 123
+    },
+    "paqi": {
+     "mae": 40.87,
+     "rmse": 54.65,
+     "bias": -0.52,
+     "right": 128,
+     "wrong": 15,
+     "smog_days": 123,
+     "caught": 120,
+     "missed": 3,
+     "false_alarms": 12,
+     "commoner_right": 123
+    }
+   }
+  }
+ },
+ "literature_window": {
+  "test": "2022-06-01 to 2023-05-31",
+  "trained_to": "2022-05-31",
+  "train_rows": 10516,
+  "train_monitors": 23,
+  "by_city": {
+   "Islamabad": {
+    "n": 226,
+    "monitors": 1,
+    "measured_mean": 49.8,
+    "ours": {
+     "mae": 10.45,
+     "rmse": 16.69,
+     "bias": -0.5,
+     "right": 210,
+     "wrong": 16,
+     "smog_days": 41,
+     "caught": 33,
+     "missed": 8,
+     "false_alarms": 8,
+     "commoner_right": 185
+    },
+    "persistence": {
+     "mae": 10.09,
+     "rmse": 15.51,
+     "bias": 0.42,
+     "right": 215,
+     "wrong": 11,
+     "smog_days": 41,
+     "caught": 36,
+     "missed": 5,
+     "false_alarms": 6,
+     "commoner_right": 185
+    },
+    "mean7": {
+     "mae": 13.17,
+     "rmse": 20.02,
+     "bias": -0.3,
+     "right": 210,
+     "wrong": 16,
+     "smog_days": 41,
+     "caught": 37,
+     "missed": 4,
+     "false_alarms": 12,
+     "commoner_right": 185
+    }
+   },
+   "Lahore": {
+    "n": 96,
+    "monitors": 1,
+    "measured_mean": 75.8,
+    "ours": {
+     "mae": 22.66,
+     "rmse": 32.78,
+     "bias": -7.27,
+     "right": 74,
+     "wrong": 22,
+     "smog_days": 34,
+     "caught": 20,
+     "missed": 14,
+     "false_alarms": 8,
+     "commoner_right": 62
+    },
+    "persistence": {
+     "mae": 24.51,
+     "rmse": 35.99,
+     "bias": 0.04,
+     "right": 73,
+     "wrong": 23,
+     "smog_days": 34,
+     "caught": 23,
+     "missed": 11,
+     "false_alarms": 12,
+     "commoner_right": 62
+    },
+    "mean7": {
+     "mae": 25.71,
+     "rmse": 33.95,
+     "bias": 2.71,
+     "right": 61,
+     "wrong": 35,
+     "smog_days": 34,
+     "caught": 21,
+     "missed": 13,
+     "false_alarms": 22,
+     "commoner_right": 62
+    }
+   },
+   "Karachi": {
+    "n": 130,
+    "monitors": 1,
+    "measured_mean": 23.5,
+    "ours": {
+     "mae": 4.9,
+     "rmse": 6.82,
+     "bias": 0.3,
+     "right": 130,
+     "wrong": 0,
+     "smog_days": 0,
+     "caught": 0,
+     "missed": 0,
+     "false_alarms": 0,
+     "commoner_right": 130
+    },
+    "persistence": {
+     "mae": 4.79,
+     "rmse": 6.65,
+     "bias": -0.17,
+     "right": 130,
+     "wrong": 0,
+     "smog_days": 0,
+     "caught": 0,
+     "missed": 0,
+     "false_alarms": 0,
+     "commoner_right": 130
+    },
+    "mean7": {
+     "mae": 6.13,
+     "rmse": 9.14,
+     "bias": 0.14,
+     "right": 129,
+     "wrong": 1,
+     "smog_days": 0,
+     "caught": 0,
+     "missed": 0,
+     "false_alarms": 1,
+     "commoner_right": 130
+    }
+   },
+   "Peshawar": {
+    "n": 213,
+    "monitors": 1,
+    "measured_mean": 83.7,
+    "ours": {
+     "mae": 24.73,
+     "rmse": 45.17,
+     "bias": -3.86,
+     "right": 187,
+     "wrong": 26,
+     "smog_days": 84,
+     "caught": 70,
+     "missed": 14,
+     "false_alarms": 12,
+     "commoner_right": 129
+    },
+    "persistence": {
+     "mae": 25.06,
+     "rmse": 49.32,
+     "bias": -0.44,
+     "right": 182,
+     "wrong": 31,
+     "smog_days": 84,
+     "caught": 68,
+     "missed": 16,
+     "false_alarms": 15,
+     "commoner_right": 129
+    },
+    "mean7": {
+     "mae": 29.11,
+     "rmse": 51.22,
+     "bias": 0.35,
+     "right": 189,
+     "wrong": 24,
+     "smog_days": 84,
+     "caught": 79,
+     "missed": 5,
+     "false_alarms": 19,
+     "commoner_right": 129
+    }
+   }
+  }
+ }
+}
