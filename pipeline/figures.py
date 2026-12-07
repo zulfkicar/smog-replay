@@ -605,8 +605,62 @@ def fig_results():
     save(fig, 'fig3-results', svg=False)
 
 
+
+# ---------------------------------------------------------------- figure 4: conformal intervals
+CONFORMAL_METHODS = [  # (key, label, conformal?)
+    ('split', 'Split conformal', True),
+    ('cqr', 'Conformalized quantile regression', True),
+    ('aci_g0.01', 'Adaptive conformal (ACI)', True),
+    ('ewa_aci', 'ACI, ensemble of step sizes', True),
+    ('normalized', 'Normalized by recent volatility', True),
+    ('mondrian', 'Mondrian: calibrated per season', True),
+    ('gaussian', 'Gaussian errors (not conformal)', False),
+]
+
+
+def fig_conformal():
+    """90% intervals for hourly PM2.5, 24 h ahead: coverage and width, smog season against the rest of the year.
+
+    Reads docs/conformal-intervals.csv, the pooled scores copied from the research repository's
+    results/interval_metrics_pooled.csv and results/mondrian_metrics.csv.
+    """
+    import csv
+    rows = list(csv.DictReader(open(ROOT / 'docs' / 'conformal-intervals.csv', encoding='utf-8')))
+    get = {(r['method'], int(r['horizon']), r['regime']): r for r in rows}
+    fig, axs = plt.subplots(1, 2, figsize=(10, 3.1), gridspec_kw=dict(width_ratios=[1.25, 1]))
+    fig.subplots_adjust(left=.25, right=.98, bottom=.2, top=.82, wspace=.08)
+    for k, (a, t) in enumerate(zip(axs, ['Coverage of a 90% interval, 24 h ahead', 'Mean interval width'])):
+        x0 = .008 if k == 0 else a.get_position().x0 - .02
+        fig.text(x0, .94, 'ab'[k], fontsize=11, fontweight='bold', va='center')
+        fig.text(x0 + .02, .94, t, fontsize=9, va='center')
+        for sp in ['top', 'right']:
+            a.spines[sp].set_visible(False)
+        a.tick_params(labelsize=7.5)
+    ys = np.arange(len(CONFORMAL_METHODS))[::-1]
+    for (key, lab, conf), y in zip(CONFORMAL_METHODS, ys):
+        c = UPDATE if conf else '#9aa3ad'
+        o, sm = get[key, 24, 'other'], get[key, 24, 'smog']
+        for a, f in [(axs[0], 'coverage'), (axs[1], 'mean_width_ugm3')]:
+            v0, v1 = float(o[f]), float(sm[f])
+            a.plot([v0, v1], [y, y], color=LINE, lw=1.2, zorder=1)
+            a.scatter([v0], [y], s=26, fc='white', ec=c, lw=1.2, zorder=3)
+            a.scatter([v1], [y], s=26, color=LEVEL_RGB[3] if conf else '#9aa3ad', zorder=3)
+    axs[0].axvline(.9, color=INK, lw=.8, ls=(0, (2, 2)))
+    axs[0].text(.902, ys[0] + .55, 'promised 90%', fontsize=7, color=MUTED, va='bottom')
+    axs[0].set_xlim(.7, .95); axs[0].set_xlabel('share of outcomes inside the interval', fontsize=8)
+    axs[0].set_yticks(ys); axs[0].set_yticklabels([m[1] for m in CONFORMAL_METHODS], fontsize=7.5)
+    axs[0].set_ylim(-.6, len(ys) - .2)
+    axs[1].set_yticks([]); axs[1].spines['left'].set_visible(False); axs[1].set_ylim(-.6, len(ys) - .2)
+    axs[1].set_xlim(80, 330); axs[1].set_xlabel('µg/m³ (narrower is more useful)', fontsize=8)
+    axs[1].scatter([], [], s=26, fc='white', ec=UPDATE, lw=1.2, label='rest of year, Feb–Oct')
+    axs[1].scatter([], [], s=26, color=LEVEL_RGB[3], label='smog season, Nov–Jan')
+    axs[1].legend(fontsize=7, frameon=False, loc='lower right', handletextpad=.2, borderaxespad=0)
+    save(fig, 'fig4-conformal', svg=False)
+
+
 if __name__ == '__main__':
     OUT.mkdir(parents=True, exist_ok=True)
     fig_overview()
     fig_model()
     fig_results()
+    fig_conformal()

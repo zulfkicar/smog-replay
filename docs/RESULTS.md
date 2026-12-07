@@ -287,3 +287,33 @@ Sources: Iftikhar, H. et al. (2024) [Short-term PM2.5 forecasting using a unique
 ## Not used
 
 The Copernicus CAMS global model was tried as a filler for districts with no sensor. It put Lahore's winter days at about half the measured level and matched the AQI level on only 35% of days.
+
+## 7. Conformal prediction intervals
+
+90% intervals for hourly PM2.5 at the US monitors in Lahore, Karachi and Islamabad, monthly test blocks 2021–2025, pooled over the cities. Coverage is the share of outcomes inside the interval (the promise is 90%); width is the mean interval width in µg/m³. "Smog season" is November to January; "rest" is February to October. Copied from the research repository's `results/interval_metrics_pooled.csv` and `results/mondrian_metrics.csv` into `docs/conformal-intervals.csv`; they are cited, not recomputed here.
+
+| Method | Horizon | Coverage, rest | Coverage, smog season | Width, rest | Width, smog season |
+|---|---|---:|---:|---:|---:|
+| Split conformal | 1 h | 90.0% | 73.6% | 79 | 126 |
+| Conformalized quantile regression | 1 h | 91.5% | 86.3% | 61 | 151 |
+| Adaptive conformal (ACI, step 0.01) | 1 h | 91.2% | 89.4% | 68 | 179 |
+| ACI, ensemble of step sizes | 1 h | 90.7% | 89.2% | 65 | 171 |
+| Normalized by recent volatility | 1 h | 89.8% | 88.7% | 67 | 179 |
+| Mondrian (calibrated per season) | 1 h | 92.1% | 90.2% | 80 | 189 |
+| Gaussian errors (not conformal) | 1 h | 92.9% | 77.5% | 94 | 136 |
+| Split conformal | 24 h | 88.6% | 73.9% | 114 | 206 |
+| Conformalized quantile regression | 24 h | 91.3% | 85.0% | 92 | 224 |
+| Adaptive conformal (ACI, step 0.01) | 24 h | 90.0% | 87.4% | 106 | 278 |
+| ACI, ensemble of step sizes | 24 h | 88.9% | 85.8% | 104 | 275 |
+| Normalized by recent volatility | 24 h | 88.2% | 89.7% | 100 | 309 |
+| Mondrian (calibrated per season) | 24 h | 91.8% | 90.2% | 117 | 302 |
+| Gaussian errors (not conformal) | 24 h | 90.6% | 74.9% | 126 | 206 |
+| Split conformal | 72 h | 86.6% | 75.6% | 119 | 231 |
+| Conformalized quantile regression | 72 h | 90.8% | 84.8% | 103 | 244 |
+| Adaptive conformal (ACI, step 0.01) | 72 h | 88.5% | 84.8% | 121 | 300 |
+| ACI, ensemble of step sizes | 72 h | 87.0% | 83.1% | 122 | 313 |
+| Normalized by recent volatility | 72 h | 87.4% | 89.2% | 109 | 341 |
+| Mondrian (calibrated per season) | 72 h | 91.9% | 90.1% | 132 | 335 |
+| Gaussian errors (not conformal) | 72 h | 88.8% | 75.6% | 130 | 230 |
+
+Online methods (ACI and its ensemble) learn only from outcomes that would already have been known: a 24-hour forecast's outcome arrives 24 hours later. Mondrian uses only earlier forecasts from the same season whose outcomes were known by the start of the test month.
