@@ -3,15 +3,15 @@
 Reads the location list in winter-cache/openaq-pk.json.gz and saves each location-day file as published,
 under winter-cache/openaq-s3/<location id>/. Resumable: files already saved are skipped.
 
-    python fetch_openaq_archive.py                         # Hawanama, then Clarity, then AirGradient
-    python fetch_openaq_archive.py Hawanama                # one provider
+    python pipeline/fetch_openaq_archive.py                         # Hawanama, then Clarity, then AirGradient
+    python pipeline/fetch_openaq_archive.py Hawanama                # one provider
 """
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
 import gzip, json, os, re, sys, threading, time
 import requests
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parent.parent  # the repository root
 OUT = ROOT / 'winter-cache' / 'openaq-s3'
 BUCKET = 'https://openaq-data-archive.s3.amazonaws.com'
 LAST_DAY = '20261207'

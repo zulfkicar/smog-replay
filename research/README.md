@@ -1,8 +1,10 @@
 # Pakistan Smog Replay
 
+> **Archived.** These are the project's earlier station studies, kept as a record. When this was written they sat at the repository root, with their pages in `public/`. Those pages are now in [legacy-site/](legacy-site/) and are no longer served, and the scripts still assume the old layout. To run them, check out the first commit (`613d8ad`). The current site and its pipeline are described in the [main README](../README.md).
+
 **Local repository:** source, documentation, the small [standalone demo](demo/README.md) and the historical alert explorer are versioned. Raw provider downloads, model binaries, forecast ledgers, full map/station bundles, research pair exports and generated ZIPs stay on disk outside Git. A fresh checkout does not include those full-data views or live reports.
 
-[Explore the historical alert archive](http://127.0.0.1:8796/benchmark.html#alert-replay) · [Forecast series and provenance](public/full/alert-library/index.json) · [Featured Lahore example](public/full/alert-replay.json)
+[Explore the historical alert archive](http://127.0.0.1:8796/benchmark.html#alert-replay) · [Forecast series and provenance](../public/full/alert-library/index.json) · [Featured Lahore example](../public/full/alert-replay.json)
 
 Choose a city and how far ahead to look. Move the warning cutoff from 0–100% (default 50%), then click **Events caught**, **Events missed** or **False alarms** to replay those dates. Only the decision changes: the saved probability stays fixed and the event is always a 24-hour mean strictly above 75 µg/m³. Of 5,242 saved probabilities, 3,943 have fully observed outcomes and are shown by default. The other 1,299 can be included under “About these warnings”. Earlier reliability counts remain separate by city, horizon and feed. Regenerate with `python build_alert_library.py` in the research environment.
 
@@ -26,7 +28,7 @@ Each point is the mean across that date’s **matched** stations; the reporting 
 
 ### Can we anticipate a sharp rise or fall?
 
-![Day-to-day changes in Karachi and Rawalpindi: measured changes, frozen temperature, the evening challenger and the zero-change persistence baseline](public/change-panel.png)
+![Day-to-day changes in Karachi and Rawalpindi: measured changes, frozen temperature, the evening challenger and the zero-change persistence baseline](legacy-site/change-panel.png)
 
 For each station, subtract **yesterday’s measurement** from both today’s measurement and today’s forecast. The plot averages these paired changes by city; it does not shift the forecast curve. The new challenger uses yesterday’s final six hours to distinguish days that ended above or below their daily mean.
 

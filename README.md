@@ -42,27 +42,44 @@ The paper and its full reproduction steps live in a separate research repository
 
 The paper's reference monitors no longer report: the US diplomatic-post records for Lahore, Karachi, Islamabad and Peshawar (StateAir/AirNow via OpenAQ) end in March 2025, and the Islamabad AirNow record ends on 16 February 2026. On the site, the chances for 2021 to 2025 are the paper's own held-out replay (the ensemble described above), checked against the US monitor. The chances for October to December 2026 come from a separate model that uses the paper's code but is retrained on corrected low-cost AirGradient sensors (via OpenAQ). It was tuned on issues from October to December 2026, so the chances shown for the archive days are in-sample and labelled experimental. For Islamabad, a check against the embassy monitor's last winter (October 2025 to February 2026) failed its preregistered calibration rule. Details are in the research repository's `live/README.md` and `live/TUNING_LOG.md`. The daily runs were stopped on 6 December 2026, when the site became a fixed archive.
 
+## Repository layout
+
+```
+README.md            this file
+serve.py             serves the site in public/ on http://127.0.0.1:8796
+public/              the Smog Replay site: index.html, easy-*.js, easy.css
+  full/              the archive the site reads (archive*.json, districts-lite.json, series/, observations/)
+  downloads/         the CSV and ZIP files offered on the Data page
+  places.json        district boundaries (an input to the build)
+pipeline/            downloads and the build that turns them into public/full and public/downloads
+docs/                images and screenshots used here, and the wireframes
+research/            the earlier station studies, protocols and pages, kept as a record (see research/README.md)
+winter-cache/        local downloads, about 500 MB (not in Git)
+```
+
 ## Run locally
 
 ```powershell
-python serve.py          # serves public/ at http://127.0.0.1:8796
-python fetch_paqi_api.py estimation  # PAQI's daily estimate maps, from 1 Jan 2025 (about 700 requests)
-python fetch_paqi_api.py history     # every PAQI monitor's hourly readings, 2018 on (about 2,800 requests, ~1 hour)
-python fetch_openaq_archive.py  # one-off download of the OpenAQ archive (about 110,000 small files)
-python build_archive.py  # rebuilds public/full/archive*.json and public/downloads/ from the local mirror
+python serve.py                                # the site, at http://127.0.0.1:8796
+python pipeline/fetch_paqi_api.py estimation   # PAQI's daily estimate maps, from 1 Jan 2025 (about 700 requests)
+python pipeline/fetch_paqi_api.py history      # every PAQI monitor's hourly readings, 2018 on (about 2,800 requests, ~1 hour)
+python pipeline/fetch_openaq_archive.py        # the OpenAQ archive (about 110,000 small files)
+python pipeline/build_archive.py               # rebuilds public/full/archive*.json and public/downloads/
 ```
 
-`fetch_paqi_api.py` calls PAQI's API one or two requests at a time, well under its stated limit of about 120 a minute, and caches every answer in `winter-cache/`, so a re-run fetches only what is missing. `fetch_openaq_archive.py` downloads the OpenAQ archive files (AWS open data, no key needed) for Pakistan's PAQI, AirGradient and Clarity locations into `winter-cache/openaq-s3/`; it can be stopped and resumed. `build_archive.py` reads only local files: the hourly PAQI history and the OpenAQ files in `winter-cache/`, the 3-hourly readings, model surfaces and district boundaries in `public/full/`, the US monitor record in `public/full/long-record.json`, the paper's past chances in `public/full/alert-library/`, and the 2026 chances in the research repository at `..\..\..\Research\pm25-conformal\live` (optional; the site works without them). It writes an index (`archive.json`) and one file per year (`archive-YYYY.json`), so the browser loads only the years it shows.
+The site needs only `serve.py` and `public/`, both in Git, so a fresh checkout works as it is. Rebuilding needs the downloads in `winter-cache/` and the model maps in `public/full/` (estimates, grids, catalog), which stay out of Git because of their size.
+
+`fetch_paqi_api.py` calls PAQI's API one or two requests at a time, well under its stated limit of about 120 a minute, and caches every answer in `winter-cache/`, so a re-run fetches only what is missing. `fetch_openaq_archive.py` downloads the OpenAQ archive files (AWS open data, no key needed) for Pakistan's PAQI, AirGradient and Clarity locations into `winter-cache/openaq-s3/`; it can be stopped and resumed. `build_archive.py` reads only local files: the hourly PAQI history and the OpenAQ files in `winter-cache/`, the 3-hourly readings, model surfaces and monitor list in `public/full/`, the district boundaries in `public/places.json`, the US monitor record in `public/full/long-record.json`, the paper's past chances in `public/full/alert-library/`, and the 2026 chances in the research repository at `..\..\..\Research\pm25-conformal\live` (optional; the build works without them). It writes an index (`archive.json`) and one file per year (`archive-YYYY.json`), so the browser loads only the years it shows.
 
 ## Data sources
 
 - **PAQI / Hawanama** (Pakistan Air Quality Initiative, hawanama.org): monitor readings, daily estimate maps from 1 January 2025, and gridded forecasts, from its API; licensed CC BY 4.0.
 - **US Department of State AirNow and StateAir** (via OpenAQ): the embassy and consulate monitors, US public domain.
 - **OpenAQ archive** (openaq-data-archive on AWS): PAQI readings from November 2025 (CC BY 4.0, credit PAQI), and low-cost sensors from AirGradient (CC BY 4.0) and Clarity (CC0). AirGradient sensors are also the inputs and outcomes for the 2026 smog-day chance.
+- **NASA POWER**: meteorology (earlier studies).
 
 Not included: the Copernicus CAMS global model, tried as a filler for districts with no sensor, put Lahore's winter days at about half the measured level and matched the AQI level on only 35% of days.
-- **NASA POWER**: meteorology.
 
 ## More
 
-The previous, much longer README, with the station studies, benchmarks and design notes, is kept in [docs/PROJECT_NOTES.md](docs/PROJECT_NOTES.md).
+The earlier station studies, benchmarks, protocols and design notes are kept, unchanged, in [research/](research/README.md). They are a record: their scripts and pages still assume the old layout, which is in the first commit (`613d8ad`).

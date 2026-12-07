@@ -1,18 +1,21 @@
 """Download PAQI's history from its API, politely (one or two requests at a time), resumably.
 
-    python fetch_paqi_api.py estimation   # daily estimate maps, every day the open API has (from 1 Jan 2025)
-    python fetch_paqi_api.py history      # hourly readings for every PAQI monitor, 2018 to 10 Nov 2026
+    python pipeline/fetch_paqi_api.py estimation   # daily estimate maps, every day the open API has (from 1 Jan 2025)
+    python pipeline/fetch_paqi_api.py history      # hourly readings for every PAQI monitor, 2018 to 10 Nov 2026
 
 Estimates go to winter-cache/paqi-estimation/<day>.json.gz in the grid format build_archive.py reads.
-History goes through screen_history.history(), which caches each request as winter-cache/hist-*.json.gz:
-batches of 25 monitors, one calendar month per request (the endpoint's limits), newest month first.
+History caches each request as winter-cache/hist-<sha256 of the URL, 18 hex>.json.gz (the name the earlier
+research scripts used, so their downloads are reused): batches of 25 monitors, one calendar month per request
+(the endpoint's limits), newest month first.
 """
-import gzip, json, re, subprocess, sys, time
+import gzip, hashlib, json, re, subprocess, sys, time
+from urllib.parse import urlencode
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent
-EST = ROOT / 'winter-cache' / 'paqi-estimation'
+ROOT = Path(__file__).resolve().parent.parent  # the repository root
+CACHE = ROOT / 'winter-cache'
+EST = CACHE / 'paqi-estimation'
 OPEN = 'https://hawanama.org/api/v1/open'
 LAST_HIST_MONTH = '2026-11'   # the detailed period (from 11 Nov 2026) is already on disk
 PAUSE = 0.5                   # seconds between requests per worker; well under the stated 120 a minute
@@ -50,8 +53,20 @@ def estimation():
     print('estimation done', flush=True)
 
 
+def hist(ids, a, b):
+    url = 'https://hawanama.org/api/v1/reports/stations/history?' + urlencode(dict(
+        station_ids=','.join(ids), start=a, end=b, parameters='pm25', include_punjab='true'))
+    p = CACHE / ('hist-' + hashlib.sha256(url.encode()).hexdigest()[:18] + '.json.gz')
+    if p.exists():
+        return json.loads(gzip.decompress(p.read_bytes()))
+    r = get_json(url)
+    assert not r['meta']['truncated'] and r['meta']['units']['pm25'] == 'µg/m³'
+    p.write_bytes(gzip.compress(json.dumps(r, separators=(',', ':')).encode(), mtime=0))
+    return r
+
+
 def history():
-    from screen_history import history as hist, meta
+    meta = json.loads((ROOT / 'public' / 'full' / 'stations.json').read_bytes())['meta']
     ids = sorted(k for k in meta if re.fullmatch('[0-9a-f]{16}', k))
     months = []
     y, m = 2018, 1

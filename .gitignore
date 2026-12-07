@@ -17,20 +17,26 @@ receipts/
 *.joblib
 *.pkl
 
-# Generated archive mirrors / live reports. Keep only curated portable data.
+# Site data: track what the Smog Replay site reads; the model maps and other inputs stay local
 /public/full/*
+!/public/full/archive*.json
+!/public/full/districts-lite.json
+!/public/full/series/
+!/public/full/observations/
 !/public/full/alert-library/
 !/public/full/alert-replay.json
 !/public/full/seasonal-v1.json
-/public/holdout-data/
-/public/station-data/
-/public/*.json
-!/public/change-study.json
-/public/*-source.geojson
-/docs/research/*-pairs.csv
-/*.zip
-/station-explorer-offline.html
-/*.png
+
+# Earlier studies (research/): keep large generated files and receipts out, as before the move
+/research/legacy-site/*.json
+!/research/legacy-site/change-study.json
+/research/legacy-site/*-source.geojson
+/research/legacy-site/holdout-data/
+/research/legacy-site/station-data/
+/research/docs/research/*-pairs.csv
+/research/*.zip
+/research/station-explorer-offline.html
+/research/screens/
 
 # Credentials, editor state and machine-specific config
 .env

@@ -7,7 +7,7 @@ below 0 or above 1500 µg/m³ are dropped. A parsed copy is cached next to the f
 from pathlib import Path
 import csv, datetime as dt, gzip, io, json, math
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parent.parent  # the repository root
 S3 = ROOT / 'winter-cache' / 'openaq-s3'
 LOCS = ROOT / 'winter-cache' / 'openaq-pk.json.gz'
 MAX_PM25 = 1500

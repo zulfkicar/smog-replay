@@ -22,7 +22,7 @@ One daily value per district and day, used everywhere (map, card, chat, CSV):
   18 of 24 hourly readings, or 6 of 8 three-hourly readings in the detailed period.
   Otherwise the model: the daily estimate map ("estimate", from 1 Jan 2025), else in the last days the forecast.
   Otherwise, the mean of the district's low-cost sensors, uncorrected ("l").
-Run:  python build_archive.py
+Run:  python pipeline/build_archive.py   (from the repository root or anywhere)
 """
 import csv
 import datetime as dt
@@ -34,7 +34,7 @@ import zipfile
 import openaq_archive
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parent.parent  # the repository root
 PUB = ROOT / 'public'
 FULL = PUB / 'full'
 DL = PUB / 'downloads'

@@ -1,12 +1,62 @@
 <!doctype html>
-<html lang="en"><script>if(location.pathname.endsWith("/")){if(new URLSearchParams(location.hash.slice(1)).get("product")==="station"||new URLSearchParams(location.search).has("record"))location.replace("stations.html"+location.search+location.hash);else if(!location.hash)location.replace("home.html"+location.search)}</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pakistan Smog Replay · Airfield Notes</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="research.css"><link rel="stylesheet" href="atlas-ui.css"><body>
-<header><div class="wrap mast"><b>◉ Smog Replay</b><nav aria-label="Primary"><a href="home.html">← Main site</a><a href="stations.html" >Station forecasts</a><a href="index.html" aria-current="page">Station replay</a><a href="districts.html" >Districts</a><a href="benchmark.html" >Benchmark</a></nav><small>PAKISTAN · LOCAL ARCHIVE</small></div></header>
-<main class="wrap"><div class="eyebrow">FIELD ATLAS &nbsp; / &nbsp; STUDY 01</div><h1>Station replay</h1><p class="intro">What did the forecast see coming? Replay a day at a reference station, then compare the warning with what the monitor recorded.</p>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Smog Replay</title>
+<meta name="description" content="Smog levels in Pakistan, 2018 to 2026, by district and monitor: a research archive with the data to download.">
+<link rel="stylesheet" href="easy.css">
+</head>
+<body class="app">
+<div class="shell">
+  <nav class="side" aria-label="Main" data-t-label="nav.label">
+    <a class="brand" href="#districts"><i></i>Smog Replay</a>
+    <a class="nav" href="#districts" data-view="districts"><span aria-hidden="true">▦</span><span data-t="nav.districts">Districts</span></a>
+    <a class="nav" href="#ask" data-view="ask"><span aria-hidden="true">✦</span><span data-t="nav.ask">Ask</span></a>
+    <a class="nav" href="#data" data-view="data"><span aria-hidden="true">⤓</span><span data-t="nav.data">Data</span></a>
+    <button class="nav langbtn" type="button" data-lang><span aria-hidden="true">ع</span><span class="lt">اردو</span></button>
+    <p class="sidefoot" data-t="sidefoot">Data: PAQI / Hawanama (CC BY 4.0), US embassy monitors (public domain) and low-cost sensors via OpenAQ</p>
+  </nav>
 
-<div id="status" role="status">Loading local archive…</div>
-<section id="app" hidden>
-<div class="toolbar"><label>Reference station <select id="city"></select></label><label>Window ending · 08:00 PKT <select id="date"></select></label><fieldset><legend>Forecast lead</legend><button id="h24">24 hours</button><button id="h72">72 hours</button></fieldset><button class="reveal" id="reveal">Reveal measurements</button></div>
-<div class="spread"><article class="mapbox"><div class="cap">01 / Station atlas <span>PAKISTAN</span></div><svg id="map" viewBox="0 0 560 410" aria-label="Geographic locations of four monitored stations"></svg><div class="mapnote"><b>◉ Station locations</b> · Date held fixed when switching city. No spatial interpolation.</div></article>
-<article class="detail" aria-live="polite"><div class="cap">02 / Forecast desk <span id="id"></span></div><h2 id="place"></h2><p id="window"></p><div id="result"></div><div id="measured"></div></article></div>
-<article class="ledger"><div class="cap">03 / Evidence ledger <span>µg/m³ unless noted</span></div><div id="table"></div><div id="trace"></div></article>
-<details><summary>About this replay &amp; its sources</summary><p>Retrospective LightGBM daily-mean forecasts and empirical residual probabilities, not live alerts or the study’s hybrid ensemble. “Chance” is the probability of a daily mean above 75 µg/m³. Baseline is a calibration-period event rate. Each daily target covers the 24 hourly timestamp slots ending at 08:00 Pakistan time. Monitor records: frozen OpenAQ snapshots. Gap-filled study targets are flagged; missing measurements are never treated as zero. Map: simplified geographic outline from johan/world.geo.json, for orientation only.</p></details></section><section id="longRecord" class="historyCard"></section></main><footer class="wrap">AIRFIELD NOTES &nbsp; / &nbsp; HISTORICAL STATION REPLAY</footer><script type="module" src="long-record.js"></script><script type="module" src="app.js"></script></body></html>
+  <div class="mainwrap">
+    <header class="bar">
+      <h1 id="viewtitle">Districts</h1>
+      <span class="snap" id="snapshot"></span>
+    </header>
+
+    <main>
+      <section id="v-districts" aria-labelledby="viewtitle">
+        <div class="dgrid">
+          <div class="panel">
+            <form class="find" role="search" id="find">
+              <label class="sr" for="dq" data-t="search.label">Find a district</label>
+              <input id="dq" placeholder="Search district" data-t-ph="search.ph" autocomplete="off">
+              <button class="btn" type="button" data-near title="Use my location" data-t="near" data-t-title="near.title">◎ Near me</button>
+            </form>
+            <div class="filters" id="filters" hidden>
+              <label><span data-t="f.city">City</span> <select id="fcity"></select></label>
+              <label><span data-t="f.monitor">Monitor</span> <select id="fmon"></select></label>
+            </div>
+            <section class="card dcard" id="dcard" aria-live="polite"><p class="loading" data-t="loading">Loading…</p></section>
+          </div>
+          <div class="card mapcard">
+            <div class="daybar" role="group" aria-label="Day" data-t-label="day.label">
+              <button class="btn icon" type="button" id="dprev" data-t-label="day.prev" aria-label="Previous day">‹</button>
+              <input type="date" id="dsel" aria-label="Day" data-t-label="day.label">
+              <button class="btn icon" type="button" id="dnext" data-t-label="day.next" aria-label="Next day">›</button>
+            </div>
+            <div id="dmap" class="map"><p class="loading" data-t="loading.map">Loading map…</p></div>
+            <div class="legend" id="legend"></div>
+            <p class="small legendnote" data-t="legend.note"></p>
+          </div>
+        </div>
+      </section>
+
+      <section id="v-ask" hidden></section>
+      <section id="v-data" hidden></section>
+    </main>
+  </div>
+</div>
+<script type="module" src="easy-home.js"></script>
+</body>
+</html>
