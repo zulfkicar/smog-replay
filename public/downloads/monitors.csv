@@ -1,0 +1,516 @@
+monitor_id,monitor,network,city,district_id,district,lat,lon,first_day,last_day,days
+e91b585ad970c5a3,Abbottabad A Mangal,paqi,Abbottabad,005,Abbottabad,34.2608,73.2343,2025-11-10,2026-12-04,358
+01158ee1c18b5916,Abbottabad Thanda Chowa A,paqi,Abbottabad,005,Abbottabad,34.1732,73.2498,2025-11-10,2026-11-04,150
+424d510ba1968ea2,Frontier Medical & Dental College,paqi,Abbottabad,005,Abbottabad,34.227,73.2459,2026-10-28,2026-12-04,37
+6e1ac0bb6b2f6c63,THQ Alipur,paqi,Alipur,031,Muzaffargarh,29.388,70.9157,2026-11-26,2026-12-04,9
+38b3d397130802ec,Arifwala B,paqi,Arifwala,056,Pakpattan,30.2582,73.0581,2026-04-13,2026-12-04,206
+4d873e2557c64097,Attok Station,paqi,Attock City,051,Attock,33.7667,72.3667,2026-07-17,2026-12-04,92
+a8a79c3cf8206dec,"Hazara University, Mansehra",paqi,Baffa,009,Mansehra,34.4213,73.2532,2026-12-01,2026-12-03,3
+0bd9ce5023d669ab,Mansehra Dhodial A,paqi,Baffa,009,Mansehra,34.4203,73.2469,2025-11-10,2026-12-04,337
+9122e124034cfa2c,Bahawalpur B,paqi,Bahawalpur,027,Bahawalpur,29.3592,71.6952,2026-04-13,2026-12-04,204
+8fc1d6e5e0a8ecd6,Commissioner Office,paqi,Bahawalpur,027,Bahawalpur,29.3923,71.6913,2025-08-21,2026-11-29,65
+986cf858365a818d,DD office of Forest Department,paqi,Bahawalpur,027,Bahawalpur,29.4052,71.68,2025-08-10,2026-12-04,56
+05ff80c410258a9b,District council Office,paqi,Bahawalpur,027,Bahawalpur,29.3969,71.6602,2025-07-05,2026-08-07,28
+1e00a1cd074a49a2,Excise and Taxation Office,paqi,Bahawalpur,027,Bahawalpur,29.3904,71.6864,2025-07-11,2026-12-04,87
+99dba62e1ed76855,IUB (Baghdad Campus) Bahawalpur,paqi,Bahawalpur,027,Bahawalpur,29.3768,71.7627,2026-03-03,2026-12-04,237
+4fc9ae9e7ad9755e,IUB (Khawaja Fareed Campus) Bahawalpur,paqi,Bahawalpur,027,Bahawalpur,29.3977,71.6916,2026-03-03,2026-12-04,236
+d426e23c04f4cb55,"Naqash febrics, Melaad Chock",paqi,Bahawalpur,027,Bahawalpur,29.3932,71.6689,2025-07-18,2026-12-04,38
+a4defe055d1b6fd7,Public health engineering department,paqi,Bahawalpur,027,Bahawalpur,29.3871,71.687,2025-07-05,2026-12-04,164
+e7466540f6a0b2f2,Punjab Small Industries Corporation,paqi,Bahawalpur,027,Bahawalpur,29.4262,71.6636,2025-07-09,2026-12-01,136
+16bc4eb2f9dee236,Quaid-e-Azam Solar Power 100MWp,paqi,Bahawalpur,027,Bahawalpur,29.3151,71.8303,2024-11-26,2026-12-04,698
+5c5b86d928963977,Bhakkar Station,paqi,Bhakkar,058,Bhakkar,31.6167,71.0833,2026-07-17,2026-12-04,92
+506f6b6d78b1c1de,FDA-02,paqi,Chak Jhumra,034,Faisalabad,31.5089,73.0746,2025-07-04,2026-11-30,98
+d75f5a2ff3673f9f,PS Harappa,paqi,Chichawatni,057,Sahiwal,30.6259,72.8719,2026-11-26,2026-12-03,8
+786fdd3c667fe755,Chiniot Station,paqi,Chiniot,033,Chiniot,31.7167,72.9833,2026-07-17,2026-10-20,39
+c10016f2553b0713,AC Office Choa Saidan Shah,paqi,Choa Saidan Shah,052,Chakwal,32.7187,72.9705,2026-11-26,2026-12-04,9
+325e8cdc0c3646a4,Govt. High School Dajal,paqi,Darya Khan,058,Bhakkar,31.7399,71.0036,2026-11-26,2026-12-04,9
+1cf03c67d6f61e21,DC Office DG Khan,paqi,Dera Ghazi Khan,029,Dera Ghazi Khan,30.0518,70.6297,2026-03-03,2026-12-04,235
+4f59ca7d3d565a1f,Dera Ghazi Khan Civil Lines B,paqi,Dera Ghazi Khan,029,Dera Ghazi Khan,30.0411,70.6244,2026-04-15,2026-12-04,161
+8bb4d221cb246bad,Dera Ghazi Khan Jampur Rd B,paqi,Dera Ghazi Khan,029,Dera Ghazi Khan,30.0177,70.6434,2026-04-13,2026-11-25,143
+ce2b2c6c0c01aeb5,"Divisional Public School and College, DG Khan",paqi,Dera Ghazi Khan,029,Dera Ghazi Khan,30.0419,70.6287,2025-12-05,2026-11-23,10
+39fc6886a92cbb55,IAS Grw,paqi,Eminabad,037,Gujranwala,32.1016,74.2026,2025-07-16,2026-12-04,65
+c680a795a429bac5,Ayub Agriculture Research Institute,paqi,Faisalabad,034,Faisalabad,31.4065,73.0546,2025-07-17,2026-12-03,63
+5814a3c3712c304d,DC Office Faisalabad,paqi,Faisalabad,034,Faisalabad,31.4254,73.0812,2026-03-03,2026-12-03,229
+39af9a1588be55ec,FDA-01,paqi,Faisalabad,034,Faisalabad,31.4195,73.0936,2025-07-12,2026-11-30,53
+5381d739f2a65418,GCU Faisalabad,paqi,Faisalabad,034,Faisalabad,31.4162,73.07,2026-03-03,2026-12-04,237
+063d74168cef388e,GC university,paqi,Faisalabad,034,Faisalabad,31.4162,73.068,2025-07-04,2026-11-28,91
+76d2e73e7b5d1153,K-Block Gulistan colony,paqi,Faisalabad,034,Faisalabad,31.4374,73.1068,2025-07-05,2026-12-04,137
+9f95a0cc00f63ff9,NTU Faisalabad,paqi,Faisalabad,034,Faisalabad,31.4621,73.1485,2026-03-03,2026-12-04,234
+8d7ebbb0977e638a,"people Colony, Small d Ground",paqi,Faisalabad,034,Faisalabad,31.4148,73.1041,2025-07-16,2026-12-04,130
+ef2cfca6681b878b,Punjab Food Authority,paqi,Faisalabad,034,Faisalabad,31.4367,73.0355,2025-10-10,2026-11-28,70
+e728e9c551f4ab0b,University of Agriculture,paqi,Faisalabad,034,Faisalabad,31.4345,73.0707,2025-10-12,2026-11-27,63
+c7313ab5e91c4b6d,University of Education,paqi,Faisalabad,034,Faisalabad,31.3964,73.0687,2025-10-01,2026-12-03,19
+f58a31b6f4e3741a,University Town,paqi,Faisalabad,034,Faisalabad,31.4979,73.0832,2025-07-04,2026-12-04,79
+357685819f3cf6d4,WWF-01 PU EpicAir,paqi,Faisalabad,034,Faisalabad,31.4431,73.1282,2025-12-03,2026-12-03,110
+427cfca00099d7e5,WWF-10 PU EpicAir,paqi,Faisalabad,034,Faisalabad,31.4187,73.0843,2025-12-06,2026-12-04,90
+728a24dd1e9f6b74,Napura Baseen Gilgit,paqi,Gilgit,134,Gilgit,35.9188,74.2581,2026-05-19,2026-12-04,65
+0932480f515b2861,Gujar Khan,paqi,Gujar Khan,054,Rawalpindi,33.2589,73.3048,2026-11-26,2026-12-04,9
+eb99d6e121050370,Allama Iqbal Open University Grw,paqi,Gujranwala,037,Gujranwala,32.1353,74.2061,2025-07-16,2026-12-04,177
+20d0ece4c2273d64,"Bureau Of Statistics, Punjab",paqi,Gujranwala,037,Gujranwala,32.1729,74.1882,2025-07-04,2026-12-04,73
+836d58c8f7666e4c,Commisioner Office,paqi,Gujranwala,037,Gujranwala,32.1746,74.1951,2025-07-04,2026-12-04,63
+f4c9d35b3e9e3b51,Dc Office,paqi,Gujranwala,037,Gujranwala,32.1666,74.1946,2025-10-08,2026-12-04,52
+d69be5c894f50bfa,DC Office Gujranwala,paqi,Gujranwala,037,Gujranwala,32.1747,74.1951,2026-03-03,2026-12-04,236
+80aa36c2a555a39a,Elite college management science satellite town,paqi,Gujranwala,037,Gujranwala,32.167,74.2021,2026-09-15,2026-11-25,50
+08b12cd467826bcd,GCW Gujranwala,paqi,Gujranwala,037,Gujranwala,32.2559,74.1595,2026-03-03,2026-12-04,229
+44adc33b90d970e4,Gift University,paqi,Gujranwala,037,Gujranwala,32.2058,74.1927,2025-07-05,2026-11-29,139
+19efea5abc1168db,Gujranwala B,paqi,Gujranwala,037,Gujranwala,32.2038,74.1889,2026-05-13,2026-12-04,170
+305e0ea290786cc3,Gujranwala SFL,paqi,Gujranwala,037,Gujranwala,32.137,74.1781,2025-07-26,2026-12-04,428
+87a5742c3bde5de8,WASA Head Office Grw,paqi,Gujranwala,037,Gujranwala,32.1353,74.2074,2026-07-27,2026-12-04,41
+0cc4ede605095bca,Wasa office Model Town,paqi,Gujranwala,037,Gujranwala,32.1705,74.178,2025-10-02,2026-12-04,27
+e632f7c91dc44220,DC Office Gujrat,paqi,Gujrat,038,Gujrat,32.5739,74.0776,2026-02-23,2026-12-04,91
+2edb5b118a3798a8,Gujrat GT Road B,paqi,Gujrat,038,Gujrat,32.5149,74.0946,2026-02-22,2026-12-04,243
+d85f50027eac7352,Gujrat Model Town B,paqi,Gujrat,038,Gujrat,32.6174,74.0784,2026-04-17,2026-11-30,82
+ae5a18a2d65678c1,"Deputy Commissioner Office, Gwadar",paqi,Gwadar,092,Gwadar,25.1609,62.3157,2026-02-26,2026-12-02,43
+cbdb79db33df697a,"Suchetgarh, RS Pura",paqi,Hadali,000,Disputed Territory,32.5721,74.6686,2026-11-03,2026-12-03,24
+615958b10517696f,DC Office Hafizabad,paqi,Hafizabad,039,Hafizabad,32.0679,73.685,2026-02-23,2026-12-04,155
+0fe2f13e39a4bff1,GHSS Kolo Tarar,paqi,Hafizabad,039,Hafizabad,32.1292,73.5379,2026-11-26,2026-12-03,8
+9603b3cb46bb8d28,THQ Haroonabad,paqi,Haru Zbad,026,Bahawalnagar,29.6119,73.1424,2026-11-26,2026-12-04,7
+1e097b1795c5a592,Farhan Shah Labs,paqi,Hundal,042,Sialkot,32.4243,74.5289,2025-02-06,2026-12-04,331
+46598b8f53eaee11,Sialkot Medical College,paqi,Hundal,042,Sialkot,32.4297,74.4767,2025-07-12,2026-12-01,119
+c96db865f54f7d0d,Dawlance Factory (URIL) Hyderabad,paqi,Hyderabad,064,Hyderabad,25.3748,68.3858,2025-07-01,2026-12-04,508
+d5017c3c0d3a5d96,Air Quality F-11 Islamabad,paqi,Islamabad,128,Islamabad,33.6806,72.9849,2026-06-09,2026-12-04,168
+eb49791f252e7f8c,AirVisual Outdoor - F8-1,paqi,Islamabad,128,Islamabad,33.709,73.0332,2026-05-10,2026-12-04,205
+a8288c662ed8892d,Bahria Enclave B2,paqi,Islamabad,128,Islamabad,33.6975,73.2173,2026-11-03,2026-12-04,31
+f44bbbcaf729d9db,Bani Gala,paqi,Islamabad,128,Islamabad,33.701,73.1561,2026-11-03,2026-12-04,31
+d431aa97484c00f2,DC Office Sialkot,paqi,Islamabad,054,Rawalpindi,33.6434,73.0683,2025-12-05,2026-12-04,97
+0348211ddab60cd8,E -11/3 Markaz,paqi,Islamabad,128,Islamabad,33.7043,72.9798,2026-11-05,2026-12-04,29
+46ecf1c779d8a421,E11/4 Sector Islamabad,paqi,Islamabad,128,Islamabad,33.699,72.9819,2026-02-24,2026-12-04,137
+c049081b1ce83f6f,E - 7 Islamabad,paqi,Islamabad,128,Islamabad,33.7294,73.0535,2026-11-13,2026-12-04,22
+1d34a007af9fe41b,F-6/3 Islamabad,paqi,Islamabad,128,Islamabad,33.7409,73.0802,2026-11-13,2026-12-04,22
+dd66c48f89e81f49,"F-7, Islamabad",paqi,Islamabad,128,Islamabad,33.7213,73.0561,2026-09-16,2026-12-03,65
+e724907d00ac05f2,F-8/3 Islamabad,paqi,Islamabad,128,Islamabad,33.7187,73.0382,2026-11-05,2026-12-04,29
+f45d9c3857b20350,G-6/3 Islamabad,paqi,Islamabad,128,Islamabad,33.7216,73.0879,2026-11-03,2026-12-04,31
+b4ca1cf2749db1a0,House#8 maain khayaban-E-Iqbal F-6/3,paqi,Islamabad,128,Islamabad,33.7453,73.0788,2026-07-22,2026-12-04,103
+794c407d1677dc5f,Islamabad H11 A,paqi,Islamabad,128,Islamabad,33.6457,73.005,2025-11-10,2026-12-04,388
+bbee051434926ca6,Isloo f6/4,paqi,Islamabad,128,Islamabad,33.7296,73.0804,2026-02-22,2026-12-04,284
+6a9b7fdd98ee6e6a,"Mughal Village, Islamabad (Zone 5)",paqi,Islamabad,128,Islamabad,33.5555,73.2535,2024-05-28,2026-12-04,438
+996d165d01dcff5e,Park Road F-8/1 Sector Islamabad,paqi,Islamabad,128,Islamabad,33.7103,73.0313,2026-02-24,2026-10-28,98
+938ca7834e7f5684,Rawalpindi Women University,paqi,Islamabad,054,Rawalpindi,33.6452,73.0646,2025-06-15,2026-12-04,215
+36e2939a54db42bd,Sector I - 9,paqi,Islamabad,128,Islamabad,33.6576,73.0482,2026-11-03,2026-12-04,31
+8196daf79f17abf3,"Street # 1, F-6/3",paqi,Islamabad,128,Islamabad,33.7306,73.0812,2023-12-12,2026-12-04,824
+31dd9a87e9e458e5,"Street 8, Sector F-7/3, Islamabad",paqi,Islamabad,128,Islamabad,33.7233,73.0637,2023-12-14,2026-12-04,1068
+8e7f157c0cda8a7a,Tamair Village Barakahu,paqi,Islamabad,128,Islamabad,33.6737,73.2841,2026-11-05,2026-12-04,28
+c9043876ec33077b,"UNODC, Country Office Pakistan",paqi,Islamabad,128,Islamabad,33.734,73.1308,2026-10-01,2026-12-04,64
+603239943a6ae735,"Wasa 3, OHR Office",paqi,Islamabad,054,Rawalpindi,33.651,73.0789,2025-10-10,2026-12-04,43
+c4b439f846d1a224,Westridge 1,paqi,Islamabad,054,Rawalpindi,33.6102,73.0166,2026-11-13,2026-12-04,22
+eac2e1541d794c31,Maryam Nawaz Clinic DG Khan,paqi,Jampur,029,Dera Ghazi Khan,29.846,70.4926,2026-11-26,2026-12-04,9
+66ae81afcb7e7343,Jauharabad B,paqi,Jauharabad,059,Khushab,32.2888,72.2747,2026-05-13,2026-12-04,189
+bdcc8fb2e04c64de,Jhang Station,paqi,Jhang Sadr,035,Jhang,31.2709,72.3241,2026-06-06,2026-12-04,121
+a01e1314b6a62ad9,TCS Jhang Senior Campus,paqi,Jhang Sadr,035,Jhang,31.2412,72.3276,2026-05-07,2026-12-04,185
+0cdcfa8e30033019,Jhelum B,paqi,Jhelum,053,Jhelum,32.9691,73.6913,2026-08-14,2026-11-22,8
+d12c624bc31e86e3,Jhelum Station,paqi,Jhelum,053,Jhelum,32.9474,73.7164,2026-05-16,2026-10-24,86
+7c58332b82ed0928,Mirza Hospital Jhelum,paqi,Jhelum,053,Jhelum,32.9289,73.7311,2025-11-19,2026-12-04,329
+a166fd469337ee9d,PTC Jhelum GT Rd,paqi,Jhelum,053,Jhelum,32.98,73.6858,2025-11-19,2026-12-04,352
+fc52c88785be9926,College Road,paqi,Kahna Nau,044,Lahore,31.4218,74.2748,2026-11-12,2026-11-21,10
+36c46380c9cf231e,Kahna Hospital,paqi,Kahna Nau,044,Lahore,31.371,74.3649,2025-11-25,2026-11-16,69
+53b92c07c5c5ac64,Kahna Nau,paqi,Kahna Nau,044,Lahore,31.371,74.3651,2026-02-23,2026-12-04,220
+3b83b3edeb8f7a5f,Pak Arab,paqi,Kahna Nau,044,Lahore,31.4184,74.3453,2026-02-24,2026-12-03,70
+5e536bed0e92d6dd,Govt Higher Secondary School Karore Kotli Sattian,paqi,Kamra,054,Rawalpindi,33.7477,73.4074,2026-02-24,2026-12-03,64
+8f8837e19b81d73f,"DC Office, Kasur",paqi,Kasur,043,Kasur,31.1155,74.4676,2025-07-17,2026-12-03,49
+76467191ad5322a8,Kasur B,paqi,Kasur,043,Kasur,31.1216,74.472,2026-04-22,2026-12-04,117
+d4d12383b650ba6a,Kasur Station,paqi,Kasur,043,Kasur,31.1156,74.4466,2025-12-11,2026-12-04,142
+c37ba9ef816fdd36,PS Ganda Singh Wala,paqi,Kasur,043,Kasur,31.0419,74.5169,2026-11-26,2026-12-04,9
+653199f76b0884ee,DC Office Khanewal,paqi,Khanewal,047,Khanewal,30.3,71.9333,2026-02-23,2026-12-04,92
+c7740bdc4c341a0f,Kharian Cantt B (GT Rd),paqi,Kharian,038,Gujrat,32.7696,73.8976,2026-02-24,2026-12-04,225
+085fd58e3ea47017,Khushab Station,paqi,Khushab,059,Khushab,32.3,72.35,2026-07-17,2026-12-04,95
+96ba7adb11755587,"Deputy Commissioner Office, Loralai",paqi,Khuzdar,088,Khuzdar,27.8055,66.6013,2026-03-13,2026-12-03,59
+8338ab638cbf64d7,Kot Adu KAPCO B,paqi,Kot Addu,031,Muzaffargarh,30.4412,70.9791,2026-04-13,2026-12-04,221
+774a228df6319a99,Divisional Forest office Kotli Araian,paqi,Kotli Loharan,042,Sialkot,32.5994,74.4796,2025-07-04,2026-11-29,112
+26a188da9fe33568,EPA OFFICE,paqi,Kot Malik Barkhurdar,103,Quetta,30.218,66.9777,2025-07-26,2026-12-04,134
+23e333e98da182d7,"G3 Engineering Consultancy, Quetta",paqi,Kot Malik Barkhurdar,103,Quetta,30.2494,66.9784,2026-09-16,2026-12-04,46
+c54e55efe683597e,Institute of Public Health,paqi,Kot Malik Barkhurdar,103,Quetta,30.1933,66.9552,2025-07-26,2026-10-21,57
+8bb33b97c6c55235,Jinnah Town Quetta,paqi,Kot Malik Barkhurdar,103,Quetta,30.2089,67.0024,2026-09-16,2026-12-04,70
+d47c02c5503da1f4,Govt Girls College Ladhewala,paqi,Ladhewala Waraich,037,Gujranwala,32.1575,74.1208,2026-11-26,2026-12-04,9
+14e13564dccf4712,university of punjab grw,paqi,Ladhewala Waraich,037,Gujranwala,32.191,74.1527,2025-08-07,2026-11-25,45
+10904b39b73ecb27,"A Block, Model Town",paqi,Lahore,044,Lahore,31.4853,74.334,2026-02-22,2026-12-04,279
+1702d7411ac2d310,Aga Khan University City Campus,paqi,Lahore,044,Lahore,31.57,74.3287,2026-12-03,2026-12-03,1
+5959c66df747390f,AirWatchPakistan - RG,paqi,Lahore,044,Lahore,31.4551,74.437,2025-11-19,2026-12-04,352
+c8cc69fb28624319,Allama Iqbal Town B LHE,paqi,Lahore,044,Lahore,31.5169,74.2849,2025-11-10,2026-12-04,337
+17955971f9c77073,"ARC, Lahore",paqi,Lahore,044,Lahore,31.5221,74.3149,2026-02-24,2026-12-04,73
+a8013ce16abcd3f6,arkStation1,paqi,Lahore,044,Lahore,31.4802,74.3899,2026-11-19,2026-12-04,16
+a7befc939aefa7bc,ARM,paqi,Lahore,044,Lahore,31.526,74.3674,2026-10-31,2026-12-04,34
+35fac158af0af89d,Askari 10,paqi,Lahore,044,Lahore,31.5353,74.4172,2019-12-14,2026-12-04,1359
+57adc452bd10dbdc,"Barki, Lahore",paqi,Lahore,044,Lahore,31.4592,74.5396,2025-06-13,2026-12-04,125
+8a7f15aed21ff810,Barki Road,paqi,Lahore,044,Lahore,31.5359,74.4352,2026-02-22,2026-12-04,201
+181108be164cedd4,"B Block, Phase 5, DHA",paqi,Lahore,044,Lahore,31.4646,74.4204,2025-10-28,2026-12-04,324
+e4c826d6aa908abc,Bedian Rd A LHE,paqi,Lahore,044,Lahore,31.4325,74.4641,2025-12-02,2026-12-04,101
+0e787a4bf6cdaf47,Bedian Thethar Rd LHE,paqi,Lahore,044,Lahore,31.4139,74.4581,2025-11-10,2026-12-04,357
+11996bf11c468bcd,Burki Rd Paragon B LHE,paqi,Lahore,044,Lahore,31.5332,74.4504,2026-03-10,2026-12-04,240
+617644b232bef687,Cantonment,paqi,Lahore,044,Lahore,31.5394,74.4138,2026-11-12,2026-11-21,8
+d123034f4eedf727,CERP Office,paqi,Lahore,044,Lahore,31.5236,74.3524,2022-04-12,2026-12-04,1073
+8ad165b9d60cdb3d,Civil Secretariat,paqi,Lahore,044,Lahore,31.5659,74.2994,2026-02-24,2026-12-04,86
+3b61cbfbf8c18f35,DHA Phase 6,paqi,Lahore,044,Lahore,31.4559,74.4638,2026-02-22,2026-12-04,232
+aab7f80a9fc84210,Diamond Paint industries PVT LTD.,paqi,Lahore,044,Lahore,31.4598,74.329,2025-01-18,2026-12-04,679
+5c264c43f2a95e31,Egerton Road,paqi,Lahore,044,Lahore,31.5609,74.3308,2026-03-03,2026-12-04,232
+6a9103245e5ea261,Ferozepur Rd A LHE,paqi,Lahore,044,Lahore,31.4766,74.344,2025-11-10,2026-12-04,344
+da846b97f8abc160,FOOT & MOUTH DISEASE RESEARCH CENTRE,paqi,Lahore,044,Lahore,31.5357,74.4354,2025-11-30,2026-12-03,75
+54445595a30dd488,GENERATION Pvt ltd,paqi,Lahore,044,Lahore,31.4081,74.3584,2022-12-27,2026-12-04,1128
+45f8deb2fc305733,Ghazi Road Interchange,paqi,Lahore,044,Lahore,31.4894,74.4177,2024-10-30,2026-12-04,729
+5eb1cfcc40e6c378,GT Road,paqi,Lahore,044,Lahore,31.5798,74.355,2025-12-05,2026-12-04,234
+ce2aadef615d4fa5,Gulberg III,paqi,Lahore,044,Lahore,31.5081,74.3375,2025-12-05,2026-11-25,138
+f85510a25c3ebc75,"Gulberg III, Lahore",paqi,Lahore,044,Lahore,31.5072,74.3385,2026-11-26,2026-12-04,9
+5bb959d241332344,Gurumangat Rd B LHE,paqi,Lahore,044,Lahore,31.5047,74.358,2025-11-10,2026-11-29,301
+3f032a44e290cb2d,"HBFC Society, DHA Phase 5 (Hussainy House)",paqi,Lahore,044,Lahore,31.4572,74.4107,2026-09-16,2026-12-04,52
+a8550e2261139eaf,HC - Askari 10,paqi,Lahore,044,Lahore,31.5307,74.4115,2025-09-28,2026-12-04,388
+ae299b641395f0c6,Hiking & Mountaineering Club GCU Lahore,paqi,Lahore,044,Lahore,31.5741,74.308,2024-12-04,2026-12-04,643
+6d8c9c24d3d40c4b,Honda Gateway,paqi,Lahore,044,Lahore,31.4515,74.2098,2024-12-04,2026-12-04,681
+c2072b3839f4a4d6,Icchra Maqbool Rd LHE,paqi,Lahore,044,Lahore,31.5274,74.3113,2026-05-05,2026-12-04,140
+f47630d1787fdf79,"IEEE, Punjab University, LHR",paqi,Lahore,044,Lahore,31.4953,74.2951,2025-07-05,2026-12-04,128
+218294709939d0a9,Johar Town A LHE,paqi,Lahore,044,Lahore,31.4544,74.2825,2025-12-07,2026-12-04,149
+f906b5a06747fc83,Johar Town B LHE,paqi,Lahore,044,Lahore,31.47,74.2611,2025-11-10,2026-12-04,358
+9aa596b036b8be0a,Kickstart MM Alam,paqi,Lahore,044,Lahore,31.5051,74.3486,2024-11-20,2026-12-01,320
+a2796d80e7ac344e,Lake City Meadows,paqi,Lahore,044,Lahore,31.4496,74.3988,2025-11-19,2026-12-04,221
+6e6d87e598d5f1b3,LAS Lahore,paqi,Lahore,044,Lahore,31.5466,74.3538,2024-02-18,2026-12-04,968
+e774018766d64245,Learning Alliance Intl. DHA,paqi,Lahore,044,Lahore,31.5256,74.4361,2025-12-03,2026-12-04,106
+54042139917a1eda,Model Town A LHE,paqi,Lahore,044,Lahore,31.4784,74.3238,2025-11-10,2026-12-04,361
+01cb11a02fbad27d,Model Town B LHE,paqi,Lahore,044,Lahore,31.4824,74.308,2025-11-10,2026-12-03,281
+c2aec78a010011fc,"Model Town, CD Ground",paqi,Lahore,044,Lahore,31.4917,74.3133,2025-07-10,2026-12-04,164
+497da9bfc67512e5,Model Town Link Rd B LHE,paqi,Lahore,044,Lahore,31.4638,74.3154,2025-11-17,2026-12-04,244
+b4e49ca5f648129f,Muslim Town LHE B,paqi,Lahore,044,Lahore,31.5123,74.3074,2026-04-21,2026-12-01,116
+f0f5790c9357aaff,"Near Ada Plot, Raiwind Road",paqi,Lahore,044,Lahore,31.3766,74.2379,2024-12-17,2026-12-04,677
+1f5984bcb31adfa3,Pakistan Engineering Services (Pvt) Ltd.,paqi,Lahore,044,Lahore,31.4671,74.4169,2022-02-08,2026-12-04,1416
+8369431e245c60ef,Punjab University,paqi,Lahore,044,Lahore,31.4797,74.2661,2026-02-24,2026-12-04,230
+42964cb6b04b62ab,QIE EMERGENCY SERVICE CENTER,paqi,Lahore,044,Lahore,31.4409,74.3225,2026-11-03,2026-11-25,14
+9bf19112156424c1,Ravi Road,paqi,Lahore,044,Lahore,31.6029,74.3009,2026-02-25,2026-11-24,84
+5368f47df5c9a581,Revenue Employees Coop Housing Society,paqi,Lahore,044,Lahore,31.4485,74.288,2023-12-28,2026-12-04,1034
+4853e1f14556d87f,Safari Park,paqi,Lahore,044,Lahore,31.3823,74.2182,2026-02-22,2026-12-04,204
+a6536d88258d6bda,Samanabad,paqi,Lahore,044,Lahore,31.542,74.2981,2025-07-04,2026-11-23,117
+94889ef0a04371b9,Sandha Road,paqi,Lahore,044,Lahore,31.5623,74.3027,2026-02-26,2026-12-04,95
+3c60cc1e5e53e71c,Scarsdale International School,paqi,Lahore,044,Lahore,31.4637,74.3749,2024-12-26,2026-12-04,658
+60b141be1a707d5c,Shadman Market B LHE,paqi,Lahore,044,Lahore,31.5406,74.331,2025-11-10,2026-12-04,377
+9e11ad776c4033e7,Shahdara,paqi,Lahore,044,Lahore,31.6381,74.2852,2026-02-23,2026-12-04,221
+40b6982bc2c8e239,Shalimar Town,paqi,Lahore,044,Lahore,31.5743,74.4479,2026-09-23,2026-11-10,8
+833a5d15fda8218f,Syed Maratib Ali Road,paqi,Lahore,044,Lahore,31.5288,74.3454,2022-05-11,2026-12-04,1371
+b5ad25b44220eece,The University of Lahore,paqi,Lahore,044,Lahore,31.3912,74.2414,2025-07-29,2026-11-30,354
+79a353032fdf6af5,Trinity School Lahore,paqi,Lahore,044,Lahore,31.4746,74.2786,2024-11-28,2026-12-04,500
+8cbd041d727fdc5e,Tufail Road near Rahat Bakery,paqi,Lahore,044,Lahore,31.5298,74.3776,2024-12-07,2026-12-04,545
+6f9f62e033857447,University of Central Punjab,paqi,Lahore,044,Lahore,31.4469,74.2677,2024-11-28,2026-12-04,732
+f9b64d9661c2470a,University of Management and Technology,paqi,Lahore,044,Lahore,31.4515,74.2943,2023-11-18,2026-12-04,702
+a29309634d48a19b,Upper Mall Road LHE,paqi,Lahore,044,Lahore,31.5418,74.3541,2026-04-24,2026-12-04,222
+546e85738630ee3d,Valancia Town Lahore,paqi,Lahore,044,Lahore,31.4096,74.2617,2024-11-16,2026-12-04,475
+be7042ef277b5be0,VTS,paqi,Lahore,044,Lahore,31.5083,74.321,2024-11-13,2026-12-04,745
+74bb40a8126a4d1a,Wagha Border,paqi,Lahore,044,Lahore,31.6022,74.5449,2026-03-03,2026-12-04,235
+bb5256cb24faf141,W.R,paqi,Lahore,044,Lahore,31.4761,74.405,2025-04-04,2026-12-04,373
+4b3f1fb60e87a621,WWF-PAKISTAN,paqi,Lahore,044,Lahore,31.4853,74.3415,2023-11-04,2026-12-04,685
+25462c2d711aa44c,Yani Home,paqi,Lahore,044,Lahore,31.4788,74.4726,2025-03-08,2026-11-23,611
+6d1b6423af685215,DC Office Layyah,paqi,Layyah,030,Layyah,30.9839,70.9641,2026-11-26,2026-12-04,9
+1dec46bf0c0bf927,Ali Tareen Farms,paqi,Lodhran,048,Lodhran,29.6799,71.5608,2024-11-13,2026-12-04,615
+5bcd4ebe82ec84d3,Gymkhana Lodhran,paqi,Lodhran,048,Lodhran,29.5373,71.6271,2026-11-29,2026-12-04,6
+b0e4117733776eb9,Aman Khan kaka khail,paqi,Malir Cantonment,149,Karachi Central,24.9532,67.0637,2025-07-04,2026-12-01,115
+c1c40e1cf035a44e,Asif Gulistan-e-Johar,paqi,Malir Cantonment,146,Karachi East,24.9162,67.1315,2025-07-04,2026-12-04,158
+63b04c83b0cbe194,"Engr Muzaffar Malir Cantonment, Askari 5",paqi,Malir Cantonment,148,Malir,24.9396,67.181,2026-03-02,2026-12-04,66
+802256e961daca0c,HANDS Gadap Town KHI,paqi,Malir Cantonment,148,Malir,24.989,67.2134,2025-12-03,2026-11-30,141
+12aa5fb765c71a67,NED Main Campus,paqi,Malir Cantonment,146,Karachi East,24.9338,67.1135,2025-07-05,2026-12-04,125
+ff3bf74ab35cc0fe,Mandi Bahauddin Station,paqi,Mandi Bahauddin,040,Mandi Bahauddin,32.543,73.4805,2026-05-16,2026-12-04,118
+23d38c3a55b6f08c,Govt Girls College Mian Channu,paqi,Mian Channun,047,Khanewal,30.4503,72.3548,2026-11-26,2026-12-04,9
+2db49a57eaca2632,Mianwali Station,paqi,Mianwali,060,Mianwali,32.5833,71.55,2026-07-17,2026-12-04,89
+f3569f11bb6de867,"St.Michael's Church, Tando Adam Road",paqi,Mirpur Khas,076,Mirpur Khas,25.5297,69.0069,2021-12-22,2026-11-15,1121
+c33dbb7c4ab3fb3c,Govt Boys College Quaidabad,paqi,Mitha Tiwana,059,Khushab,32.3393,71.8796,2026-11-26,2026-12-04,9
+f1d57ce662230f34,BZU Multan,paqi,Multan,049,Multan,30.2623,71.5125,2026-03-03,2026-12-04,240
+16afd4fad432ce98,Cantt Public School & College,paqi,Multan,049,Multan,30.1827,71.4362,2025-07-04,2026-12-04,115
+d5ec69143679c143,District officer Industries / Registrar of Firms,paqi,Multan,049,Multan,30.2078,71.4399,2026-08-13,2026-12-04,37
+93cdd440bca16b43,Metropolitan corporation office,paqi,Multan,049,Multan,30.1763,71.4886,2025-10-06,2026-12-04,84
+3b0885ec2e6cdf9a,M. Nawaz Sharif University of Engineering & Technology Multan,paqi,Multan,049,Multan,30.0291,71.5415,2026-03-03,2026-12-04,229
+8bc6579e846ac484,Muhammad Nawaz Sharif University of  Agriculture,paqi,Multan,049,Multan,30.1477,71.4433,2025-07-04,2026-12-04,111
+cffdd760b8c7d12d,Multan Cantonment,paqi,Multan,049,Multan,30.1775,71.4196,2023-11-24,2026-12-04,877
+42794ec488ea3a5f,Multan Industrial Estate,paqi,Multan,049,Multan,30.1271,71.3815,2025-09-26,2026-12-04,53
+c3b42d69b2c559f1,Multan Industrial Estate A,paqi,Multan,049,Multan,30.1351,71.3995,2026-04-13,2026-12-04,224
+3cc3fa1132247f70,Multan Northern Bypass B,paqi,Multan,049,Multan,30.2426,71.534,2026-04-13,2026-12-02,121
+13520423baca3ea0,NFC IET Multan,paqi,Multan,049,Multan,30.2238,71.5361,2025-10-01,2026-11-23,39
+b9697fdefc1e6d09,Lathepur,paqi,Muridke,046,Sheikhupura,31.7176,74.3895,2026-03-03,2026-12-04,234
+497679ec82620088,Alpine Nathaigali,paqi,Murree,005,Abbottabad,34.0748,73.3839,2026-11-13,2026-12-04,22
+89d2cf167cba093e,"Deputy Commissioner Office, Murree",paqi,Murree,054,Rawalpindi,33.9045,73.4021,2025-12-03,2026-12-03,60
+6cb61679019f01f1,Govt Boys High School Rawat Murree,paqi,Murree,054,Rawalpindi,33.959,73.4567,2026-02-24,2026-12-03,88
+7d2c79c4ba95a13d,"Govt Girls High School, Murree City",paqi,Murree,054,Rawalpindi,33.9075,73.3923,2026-04-06,2026-12-03,41
+cbc67bc7a2aa2f34,Govt Girls High School Samli Tajjal Murree,paqi,Murree,054,Rawalpindi,33.8526,73.3205,2026-04-22,2026-12-03,51
+016cf629618c5579,Murree Station,paqi,Murree,054,Rawalpindi,33.9142,73.4038,2026-07-17,2026-12-04,90
+905e97811e678aa6,"DG Health adjacent Govt Girls High School Narrul, Muzaffarbad",paqi,Muzaffarabad,140,Muzaffarabad,34.3543,73.4764,2026-02-26,2026-11-09,11
+aa8f11d2d8d00316,Muzaffarabad Eid Gah Rd Makri A,paqi,Muzaffarabad,140,Muzaffarabad,34.3835,73.4767,2026-02-26,2026-11-12,127
+09e719082d1baf59,DC Office Muzaffargarh,paqi,Muzaffargarh,031,Muzaffargarh,30.0703,71.1933,2026-02-23,2026-12-04,21
+64f7010f5c575801,Kot Addu Station,paqi,Muzaffargarh,031,Muzaffargarh,30.1833,70.9667,2026-07-17,2026-11-30,95
+111cf77cc226d5b2,Kot Adu PARCO B,paqi,Muzaffargarh,031,Muzaffargarh,30.1717,70.9502,2026-04-13,2026-12-04,182
+5acfff9ae81e87f9,GANGA PUR,paqi,Nankana Sahib,034,Faisalabad,31.4505,73.5639,2026-11-26,2026-12-03,8
+a5c1b00cd5b14eda,Nankana Sahib Station,paqi,Nankana Sahib,045,Nankana Sahib,31.4486,73.6981,2026-06-06,2026-12-03,89
+e7b646a44c05fd63,BHU Jandiala Kalsan,paqi,Narang Mandi,046,Sheikhupura,31.8487,74.5148,2026-03-03,2026-12-04,233
+7fa220c1ba7d13d1,Narang Mandi,paqi,Narang Mandi,046,Sheikhupura,31.9058,74.4994,2026-11-27,2026-12-04,8
+4f7a6ee396ae87ae,DC Office Narowal,paqi,Narowal,041,Narowal,32.1019,74.8733,2026-02-25,2026-12-04,137
+0b4ed6c8505b5b66,"Govt Boys High School, Narowal",paqi,Narowal,041,Narowal,32.0932,74.8717,2026-02-22,2026-11-25,50
+b397411f82aa726f,Okara Canal View B,paqi,Okara,055,Okara,30.8267,73.4366,2026-04-14,2026-12-04,182
+7be90b2e0123917d,Okara Station,paqi,Okara,055,Okara,30.8004,73.425,2026-06-08,2026-12-04,119
+a83888157277e0e7,Pakpattan Station,paqi,Pakpattan,056,Pakpattan,30.3624,73.3818,2026-05-16,2026-12-04,110
+b976c2e5c3bc01ed,Mc Office Pasrur,paqi,Pasrur,042,Sialkot,32.2652,74.655,2026-02-04,2026-12-04,47
+328b790d1e52a2e8,NPPMCL-BALLOKI,paqi,Pattoki,043,Kasur,31.039,73.9297,2025-01-24,2026-12-02,631
+297dd7fc71ae64d8,Abasyn University,paqi,Peshawar,025,Peshawar,34.0322,71.5864,2025-06-20,2026-12-04,173
+c8b9a03eb86abf31,Ashrafia Colony,paqi,Peshawar,025,Peshawar,34.0269,71.5773,2025-06-14,2026-11-27,83
+32fbd8eda31614b9,Directorate General Local Gov,paqi,Peshawar,025,Peshawar,33.9917,71.4351,2026-08-25,2026-12-04,56
+ae0a51345d226336,Gandhara University,paqi,Peshawar,025,Peshawar,33.9927,71.4809,2025-07-16,2026-11-26,142
+b4bed8fb8aa8217b,IMSciences Institute Peshwar,paqi,Peshawar,116,Khyber,33.9582,71.3344,2025-06-13,2026-12-04,151
+961403b36a531da2,Peshawar A Hayatabad,paqi,Peshawar,025,Peshawar,33.993,71.4419,2025-11-10,2026-12-02,351
+c29820871c474712,Small industrial development board(SIDB),paqi,Peshawar,025,Peshawar,33.9818,71.5568,2025-07-05,2026-12-04,136
+0bd60e92843aadcf,Urban Policy Unit,paqi,Peshawar,025,Peshawar,33.9899,71.4991,2025-06-21,2026-12-04,113
+18302d59b3dcedfd,WWF Office,paqi,Peshawar,025,Peshawar,33.9906,71.4996,2025-10-02,2026-12-04,134
+3764691961ffe5dd,WWF-Pakistan Peshawar Regional Office,paqi,Peshawar,025,Peshawar,34.0241,71.4905,2024-06-25,2026-12-04,870
+4eee91e3b81b6f01,AC Office Pind Dadan Khan,paqi,Pind Dadan Khan,053,Jhelum,32.5937,73.0551,2026-11-28,2026-12-04,7
+ccfbc8b75e99be98,women university,paqi,Qadirpur Ran,049,Multan,30.2515,71.5729,2025-07-11,2026-12-02,135
+1ec2690d09a5877f,Industries and Commerce,paqi,Quetta,103,Quetta,30.1772,67.0082,2026-02-24,2026-11-29,50
+71b6e2181167ba7a,Quetta Commissioner Office,paqi,Quetta,103,Quetta,30.1976,67.0101,2025-11-04,2026-11-27,42
+e29575bff38059ba,"Simongli Town, Quetta",paqi,Quetta,103,Quetta,30.0829,66.9617,2026-10-14,2026-12-04,44
+5e2414310cb27131,University of Balochistan,paqi,Quetta,103,Quetta,30.1621,66.9898,2025-07-05,2026-12-04,136
+d11dca2403216208,DC Office Rahim Yar Khan,paqi,Rahim Yar Khan,028,Rahim Yar Khan,28.4212,70.2989,2026-02-23,2026-12-04,102
+123a33cc209b2239,"Government Boys Colony School, Rahim Yar Khan",paqi,Rahim Yar Khan,028,Rahim Yar Khan,28.4242,70.3098,2025-12-03,2026-12-03,55
+7db60a1dea163aab,Rahim Yar Khan Canal Rd B,paqi,Rahim Yar Khan,028,Rahim Yar Khan,28.4129,70.3317,2026-04-13,2026-12-03,101
+1251d218976223e7,WWF-Pakistan Rahim Yar Khan Office,paqi,Rahim Yar Khan,028,Rahim Yar Khan,28.4006,70.3268,2024-07-16,2026-12-04,738
+6f3a381dc7759e8f,Bahria Town,paqi,Raiwind,044,Lahore,31.3785,74.1839,2026-02-24,2026-12-03,60
+cd1dd2a904e00adc,Bahria Town B LHE,paqi,Raiwind,044,Lahore,31.37,74.1702,2026-05-07,2026-12-04,180
+8229d26a45c84243,"Pajian, Raiwind",paqi,Raiwind,044,Lahore,31.2997,74.225,2026-07-26,2026-11-20,28
+a428444ac795538f,Rajanpur Station,paqi,Rajanpur,032,Rajanpur,29.1063,70.3271,2026-05-16,2026-12-04,119
+8c38e7c4714f1f41,JDW Unit 1,paqi,Rojhan,028,Rahim Yar Khan,28.5237,70.0764,2024-11-05,2026-12-04,642
+7b0afe37f5a355a8,Sahiwal Arra Tulla Rd B,paqi,Sahiwal,057,Sahiwal,30.6846,73.086,2026-04-13,2026-12-04,78
+6eed2e1b3a06ef6a,Sahiwal Station,paqi,Sahiwal,057,Sahiwal,30.6663,73.0958,2026-06-08,2026-12-04,101
+7e7bd50fcd6c1a89,AC  Sambrial,paqi,Sambrial,042,Sialkot,32.4779,74.3374,2025-07-09,2026-12-04,91
+6816369f9ad67e32,Suthra Punjab Office Fateh Jang,paqi,Sanjwal,051,Attock,33.5637,72.6496,2026-11-26,2026-12-04,9
+6171a54d49e0919d,BISE Sargodha,paqi,Sargodha,061,Sargodha,32.0356,72.7006,2026-03-03,2026-12-04,237
+6b531943d944dd15,DC Office Sargodha,paqi,Sargodha,061,Sargodha,32.0716,72.6728,2026-03-03,2026-12-04,237
+46113127236d948d,Sargodha Defence View Society A,paqi,Sargodha,061,Sargodha,32.033,72.6979,2026-02-22,2026-12-02,208
+79b6b19e01cb0437,Sargodha Queen’s Rd B,paqi,Sargodha,061,Sargodha,32.0576,72.6901,2026-07-03,2026-12-04,85
+40117edac7f60f7f,Sargodha Umer Park B,paqi,Sargodha,061,Sargodha,32.0552,72.6911,2026-05-13,2026-11-27,80
+c4fab83d3b9c8827,Kot Naina Shakargarh,paqi,Shakargarh,041,Narowal,32.1855,75.2523,2026-11-26,2026-12-04,9
+8b01aa65eee92423,AC Office Sharaqpur,paqi,Sharqpur Sharif,046,Sheikhupura,31.4545,74.0725,2026-11-26,2026-12-04,8
+f2489fadb7f4dd52,Multan Road,paqi,Sharqpur Sharif,044,Lahore,31.4638,74.2259,2026-02-22,2026-12-04,223
+258a03d1711e9440,DHQ Sheikhupura,paqi,Sheikhupura,046,Sheikhupura,31.7119,73.9789,2026-02-24,2026-12-04,217
+9e7b2e644f96b4c8,Mahar Street Feroze Wattwan,paqi,Sheikhupura,046,Sheikhupura,31.5891,73.8118,2024-11-25,2026-12-04,624
+09bfbe1b7bfa16dd,Hatim's AirVisual AQI Moniter - Chitti Sheikhan,paqi,Sialkot,042,Sialkot,32.5385,74.4842,2025-09-26,2026-12-04,396
+8c6a5c44d601ea8e,"PHA, Sialkot",paqi,Sialkot,042,Sialkot,32.5056,74.5361,2025-11-25,2026-12-04,65
+16a94328ace72feb,Regional Ombudsman Office,paqi,Sialkot,042,Sialkot,32.4821,74.5266,2025-07-04,2026-12-04,111
+993e8401c8370685,SCCI,paqi,Sialkot,042,Sialkot,32.5079,74.538,2025-10-12,2026-07-29,17
+254cd424764cefd4,Sialkot Aziz Garden B,paqi,Sialkot,042,Sialkot,32.558,74.5516,2026-02-23,2026-12-04,108
+5870bfcdc4343145,Social Walfare Sialkot,paqi,Sialkot,042,Sialkot,32.4937,74.5322,2025-10-10,2026-12-04,49
+891f53e4d66188c5,SWMC,paqi,Sialkot,042,Sialkot,32.5165,74.5107,2025-08-07,2026-12-04,106
+8f89c06f2af2ba35,Eid Gah Skardu,paqi,Skardu,129,Skardu,35.3035,75.6232,2026-05-18,2026-11-24,66
+27580ac4a974b3d1,K2 Paradise Skardu,paqi,Skardu,129,Skardu,35.2864,75.6628,2026-05-21,2026-11-13,22
+7d11a0b95413a4c9,Lavender Cottage Skardu,paqi,Skardu,129,Skardu,35.2874,75.6409,2026-05-16,2026-11-26,69
+6e90ae561f416619,Shangrila Resort Skardu,paqi,Skardu,129,Skardu,35.4277,75.4558,2026-05-20,2026-11-26,175
+980d9f56742ec7d0,Skardu City,paqi,Skardu,129,Skardu,35.3022,75.6369,2026-07-27,2026-07-30,2
+e57fc411089235ec,Virsa Skardu,paqi,Skardu,129,Skardu,35.296,75.5709,2026-05-16,2026-11-26,63
+b7b65dfdae519057,Talagang Station,paqi,Talagang,052,Chakwal,32.9167,72.4167,2026-07-17,2026-12-04,91
+9d96d886a98df32c,AC Office Taunsa,paqi,Taunsa,029,Dera Ghazi Khan,30.7018,70.6512,2026-11-26,2026-12-04,9
+be19d12ea5ba6d6c,DC Office Toba Tek Singh,paqi,Toba Tek Singh,036,Toba Tek Singh,30.9658,72.4861,2026-11-26,2026-12-04,9
+28a65f8911ebba32,Vehari B,paqi,Vihari,050,Vehari,30.042,72.3367,2026-04-13,2026-11-22,80
+55b8221f5e3cc1f3,Vehari Station,paqi,Vihari,050,Vehari,30.0499,72.3573,2026-06-06,2026-12-04,116
+bae85973c9531cd3,Wazirabad Station,paqi,Wazirabad,037,Gujranwala,32.442,74.1181,2026-05-16,2026-12-02,99
+5d1568e80c79e0b8,"Govt Boys High School, Zafarwal",paqi,Zafarwal,041,Narowal,32.3424,74.9058,2025-11-28,2026-11-28,48
+b098d61bbf3f35ea,ARID University Rawalpindi,paqi,Rawalpindi,054,Rawalpindi,33.6506,73.0807,2026-03-03,2026-12-04,233
+440b727059f48013,Bahria Town Phase 2,paqi,Rawalpindi,128,Islamabad,33.5541,73.1214,2018-08-28,2026-12-04,1944
+5a238a3ce8b9cd83,"Chakbeli Khan, Rawalpindi",paqi,,054,Rawalpindi,33.2361,72.9137,2025-11-19,2026-11-21,286
+24f05685bdd2f02e,"Conservator of Forest, North zone",paqi,Rawalpindi,128,Islamabad,33.5406,73.1169,2025-12-05,2026-12-04,102
+c45237af23ba3b01,DC Office Rawalpindi,paqi,Rawalpindi,054,Rawalpindi,33.5846,73.0689,2026-02-22,2026-12-04,238
+36ba08bb4090e390,"Dr Abuzar - Bahria Town, Phase 5",paqi,Rawalpindi,128,Islamabad,33.5613,73.1308,2025-09-26,2026-12-04,430
+7ad31e1730d0c06a,Drug Testing Laboratory Rawalpindi,paqi,Rawalpindi,054,Rawalpindi,33.5423,73.0139,2026-03-03,2026-12-04,237
+63c5e1f831d19ddd,"Govt. Graduate College, Asghar Mall,",paqi,Rawalpindi,054,Rawalpindi,33.6291,73.0559,2025-07-16,2026-12-04,120
+9a6f999466068228,Mall Rd Saddar,paqi,Rawalpindi,054,Rawalpindi,33.5881,73.0621,2026-11-13,2026-12-04,22
+787d8004c5f37626,NASTP,paqi,Rawalpindi,054,Rawalpindi,33.6079,73.0975,2025-07-16,2026-11-30,163
+b0369041a826d043,New Lalazar Adiyala Rd,paqi,Rawalpindi,054,Rawalpindi,33.5641,73.0693,2026-11-13,2026-12-04,22
+8639b4c7331db6b1,PHA Head Office,paqi,Rawalpindi,054,Rawalpindi,33.6055,73.0611,2025-06-13,2026-12-04,128
+5ec88aaede97ca23,Public Health Engineering,paqi,Rawalpindi,054,Rawalpindi,33.6336,73.0614,2025-06-13,2026-12-04,180
+c56ace7d9faab268,Punjab Food Authority,paqi,Rawalpindi,054,Rawalpindi,33.6305,73.073,2025-06-20,2026-12-04,172
+c7def5483f121d71,Rawalpindi A GT Road,paqi,Rawalpindi,128,Islamabad,33.5482,73.1017,2025-11-10,2026-12-04,386
+a136d4768cf7d983,Social Welfare Department,paqi,Rawalpindi,054,Rawalpindi,33.6279,73.0925,2025-06-20,2026-12-04,169
+ec1ad06a78c1e6c0,WASA 2 (Sufaid tanki),paqi,Rawalpindi,054,Rawalpindi,33.6386,73.0694,2025-07-17,2026-12-04,159
+09abf48fad151b7d,WASA Head Office 1,paqi,Rawalpindi,054,Rawalpindi,33.6023,73.056,2025-06-14,2026-12-03,169
+f93d32ccf2546dce,Agha Khan University IED,paqi,Karachi,146,Karachi East,24.8921,67.0709,2025-11-28,2026-12-04,31
+be7784d8f3fdae0c,Clifton Block 1 C KHI,paqi,Karachi,150,Karachi South,24.8157,67.0058,2026-04-24,2026-12-04,209
+7acf642a024d3ff3,Climate Action Center,paqi,Karachi,146,Karachi East,24.8638,67.0566,2025-07-16,2026-12-04,179
+5548f350a81869f6,Dawlance Pvt Ltd,paqi,Karachi,148,Malir,24.8543,67.2237,2025-02-12,2026-12-04,634
+7f5f6ca4991dc987,Faisal Cantonment A KHI,paqi,Karachi,148,Malir,24.8909,67.1748,2026-05-05,2026-12-04,207
+23e1e43ffc8ddee4,G3 Engineering Consultants karachi,paqi,Karachi,150,Karachi South,24.807,67.0332,2025-08-01,2026-12-04,134
+1de88db948a4346c,Gulshan-e-Iqbal,paqi,Karachi,146,Karachi East,24.8761,67.0231,2025-07-09,2026-12-04,54
+b9e2dcc15ae718b0,Jamkanda,paqi,Karachi,148,Malir,24.8846,67.2651,2025-02-21,2026-12-04,524
+e99939621477c9f9,Johar Road C KHI,paqi,Karachi,146,Karachi East,24.9208,67.1254,2026-08-21,2026-12-04,105
+b79e97010a43090d,KLN Freight Pak (Pvt) Ltd,paqi,Karachi,146,Karachi East,24.8865,67.0875,2026-02-22,2026-12-04,259
+445be36a99f5083c,Korangi Sector 15,paqi,Karachi,154,Korangi,24.8353,67.102,2018-01-01,2026-12-04,1821
+73a51d1f13e5c3ff,Maqsood Memon Clifton,paqi,Karachi,150,Karachi South,24.8103,67.0321,2026-10-15,2026-12-04,49
+b4d3ddba95f1d321,Old Clifton Seven Towers,paqi,Karachi,150,Karachi South,24.8158,67.0306,2026-04-28,2026-12-04,170
+82c629ac2a882572,Orangi Pilot Project,paqi,Karachi,147,Karachi West,24.9373,67.019,2025-07-04,2026-11-18,68
+5dfa470adf7e4c9b,RT2-2304,paqi,Karachi,,,24.7545,67.0724,2026-04-15,2026-12-04,224
+642b8a430f83f341,Tariq Road C KHI,paqi,Karachi,146,Karachi East,24.8686,67.0596,2026-04-24,2026-12-04,206
+418085c7e812033a,TDF MagnifiScience Centre,paqi,Karachi,166,Keamari,24.8466,67.003,2022-07-01,2026-12-04,1230
+69eb7d74d10a5c7e,TIP City Office - LIH,paqi,Karachi,150,Karachi South,24.8181,67.0529,2026-03-09,2026-12-04,223
+db71750593479a54,Urban Resource Center,paqi,Karachi,146,Karachi East,24.868,67.0818,2025-07-07,2026-12-04,146
+2dfc2c7939f4ba1d,Urban Unit Karachi,paqi,Karachi,146,Karachi East,24.8641,67.0709,2025-07-04,2026-12-04,58
+2eec61fbcc564cb2,WWF-Pakistan Karachi Office,paqi,Karachi,146,Karachi East,24.8654,67.0745,2024-09-05,2026-12-04,744
+34853636be4dbbb1,Zafar Memon DHA,paqi,Karachi,150,Karachi South,24.8147,67.0671,2025-07-05,2026-12-04,166
+5a443850a604ed17,BBUSTECH - Air Quality Monitoring Station,paqi,Khairpur Mir's,081,Khairpur,27.5295,68.7592,2025-09-26,2026-12-04,371
+fc116f1068f643b3,dha phase 5,paqi,Karachi,150,Karachi South,,,2018-01-01,2023-03-10,1475
+8461c694542143c5,ayesha manzil,paqi,Karachi,149,Karachi Central,,,2020-06-06,2023-11-27,1054
+b1855e24e6bb49d0,Quaidabad,paqi,Karachi,148,Malir,,,2018-01-16,2022-05-04,741
+1e48c2bc3d5d4b77,"cp & berar society, shaheed-e-millat road",paqi,Karachi,146,Karachi East,,,2020-05-15,2022-03-20,631
+5bae3de5ea11466b,Central Rawalpindi,paqi,Rawalpindi,054,Rawalpindi,,,2019-11-21,2022-10-01,918
+52e7c00fed5b4653,Kachnar Park,paqi,Islamabad,128,Islamabad,,,2018-04-17,2022-05-18,564
+23f4ac47431744ec,Bread & Beyond Islamabad,paqi,Islamabad,128,Islamabad,,,2019-11-26,2021-12-19,421
+eea288b3c4d7418e,Lahore American School,paqi,Lahore,044,Lahore,,,2019-11-15,2024-01-30,864
+2216975f45524fde,Model Town,paqi,Lahore,044,Lahore,,,2020-12-20,2022-04-29,456
+1024c906582e42cc,LUMS,paqi,Lahore,044,Lahore,,,2020-01-18,2022-03-05,434
+6a53bbe36400484c,Arbisoft - Thokar Niaz Baig,paqi,Lahore,044,Lahore,,,2021-11-04,2022-10-23,160
+e0decb7284e949f2,Buch International Hospital,paqi,Multan,049,Multan,,,2020-02-28,2021-12-11,286
+us-lahore,US Consulate Lahore,us,Lahore,044,Lahore,31.5601,74.3359,2019-05-23,2025-02-17,1506
+us-karachi,US Consulate Karachi,us,Karachi,166,Keamari,24.8415,67.0091,2019-05-23,2025-03-03,1454
+us-islamabad,US Embassy Islamabad,us,Islamabad,128,Islamabad,33.7235,73.1182,2019-06-04,2026-02-16,2029
+us-peshawar,US Consulate Peshawar,us,Peshawar,025,Peshawar,34.0059,71.5378,2019-06-16,2025-03-24,1612
+00316628064aa997,DCL Hattar,paqi,Haripur,007,Haripur,33.8564,72.8622,2025-11-19,2026-07-11,136
+oaq-6135286,Malam Jabba Chairlift,paqi,Shangla,018,Shangla,34.7982,72.5697,2025-11-19,2026-11-10,259
+11ee979335c22a4c,Bahuman-Pindi Bhattian,paqi,Hafizabad,039,Hafizabad,31.8779,73.3771,2025-11-22,2026-05-15,11
+oaq-6135296,Sufi City,paqi,Mandi Bahauddin,040,Mandi Bahauddin,32.5889,73.5123,2025-11-19,2026-11-10,309
+oaq-6135298,Kerry Freight Pakistan Pvt Ltd,paqi,Karachi,146,Karachi East,24.8896,67.0806,2025-11-19,2025-12-11,23
+oaq-6135300,Dewan Cement Hattar 2,paqi,Haripur,007,Haripur,33.856,72.8621,2025-11-19,2026-02-03,60
+oaq-6135301,Grand Charter School,paqi,Lahore,044,Lahore,31.4721,74.3192,2025-11-19,2026-07-24,226
+oaq-6135315,WWF-Pakistan Sialkot,paqi,Sialkot,042,Sialkot,32.4644,74.5132,2025-11-19,2026-03-15,70
+48686fef420dd9ea,FF Pakistan,paqi,Lahore,044,Lahore,31.4714,74.2879,2026-02-27,2026-03-04,6
+oaq-6135317,Dewan Cement Hattar,paqi,Haripur,007,Haripur,33.856,72.8621,2025-11-19,2026-02-02,69
+61792f2950a66f95,WWF-Pakistan Abbotabad,paqi,Abbottabad,005,Abbottabad,34.152,73.2121,2025-11-26,2025-12-01,3
+oaq-6135331,GT Road Peshawar,paqi,Peshawar,025,Peshawar,34.0174,71.583,2025-11-19,2026-03-26,101
+oaq-6135334,WWF-Pakistan Quetta Office,paqi,Quetta,103,Quetta,30.1709,66.9842,2025-11-19,2026-02-07,28
+oaq-6135337,Yousaf Garden near Qatalmara Road,paqi,Bahawalpur,027,Bahawalpur,29.3623,71.6415,2026-03-21,2026-11-10,41
+oaq-6135338,"F7-2, Street 20",paqi,Islamabad,128,Islamabad,33.7168,73.0441,2025-11-19,2026-04-16,124
+oaq-6135341,Dewan Cement Hattar 3,paqi,Haripur,007,Haripur,33.856,72.8621,2025-11-19,2026-02-04,61
+oaq-6135343,Powerzone head office,paqi,Lahore,044,Lahore,31.393,74.2408,2025-11-19,2026-04-23,110
+oaq-6135345,house street22 e7,paqi,Islamabad,128,Islamabad,33.7318,73.0481,2025-11-19,2026-07-10,228
+oaq-6135347,TPL Insurance,paqi,Karachi,146,Karachi East,24.8577,67.0541,2025-11-22,2026-08-30,184
+oaq-6135350,NPPMCL,paqi,Lahore,044,Lahore,31.5182,74.3508,2025-11-19,2026-10-14,319
+oaq-6135352,Westridge1,paqi,Rawalpindi,054,Rawalpindi,33.611,73.0269,2025-11-19,2026-04-15,114
+oaq-6135355,Chak No. 108/15-L,paqi,Khanewal,047,Khanewal,30.3482,72.2335,2025-11-19,2026-11-10,223
+oaq-6135358,Dewan Cement Hattar 5,paqi,Haripur,007,Haripur,33.8561,72.8622,2025-11-19,2026-02-04,64
+oaq-6135362,Dewan Cement Hattar 4,paqi,Haripur,007,Haripur,33.856,72.8621,2025-11-19,2026-02-04,77
+oaq-6135365,Khanewal Road near Shamsabad Colony,paqi,Multan,049,Multan,30.2093,71.4758,2025-11-19,2026-10-13,313
+oaq-6135366,Phase8-DHA,paqi,Lahore,044,Lahore,31.529,74.4381,2025-11-19,2026-08-07,202
+oaq-6135367,WWF-Pakistan Multan Office,paqi,Multan,049,Multan,30.2366,71.4832,2025-11-26,2026-03-29,18
+oaq-6135369,WWF-Pakistan Sukkur Office,paqi,Sukkur,084,Sukkur,27.7119,68.8312,2025-11-20,2026-05-14,169
+ece2a90ada1861f8,Dalazak Road Peshawar,paqi,Peshawar,025,Peshawar,33.9943,71.5365,2025-12-07,2026-03-26,9
+oaq-6135373,Climate Finance Pakistan (PakAirQuality),paqi,Lahore,044,Lahore,31.5378,74.3441,2025-11-19,2025-12-08,18
+oaq-6135375,Northwest Hospital Phase V Hayatabad Peshawar,paqi,Peshawar,025,Peshawar,33.9787,71.4537,2025-11-19,2025-11-26,8
+oaq-6135378,Abbotabad Mansehra Road,paqi,Abbottabad,005,Abbottabad,34.142,73.2161,2025-11-19,2026-03-26,125
+oaq-6135426,Aga khan University Main Campus,paqi,Karachi,146,Karachi East,24.8924,67.0747,2026-03-01,2026-10-14,68
+oaq-6135427,"Talpur House, Latifabad, Hyderabad",paqi,Hyderabad,064,Hyderabad,25.3673,68.3379,2026-03-04,2026-11-08,59
+oaq-6135429,WWF-05 PU EpicAir,paqi,Faisalabad,034,Faisalabad,31.4473,73.094,2026-03-01,2026-11-09,36
+oaq-6135432,Shaheed Benazir Women University,paqi,Peshawar,025,Peshawar,34.056,71.5646,2026-02-25,2026-10-22,35
+oaq-6135434,Khakwani colony near Darbar Mahel,paqi,Bahawalpur,027,Bahawalpur,29.3989,71.6984,2026-03-12,2026-05-06,19
+oaq-6135446,University Of Sialkot,paqi,Sialkot,042,Sialkot,32.4648,74.5141,2026-02-04,2026-05-09,23
+oaq-6135455,Ugoki Union Council,paqi,Sialkot,042,Sialkot,32.4801,74.4513,2026-10-09,2026-10-29,16
+oaq-6135456,Riphah International University,paqi,Faisalabad,034,Faisalabad,31.3813,73.1278,2026-02-06,2026-11-06,65
+oaq-6135463,DG House DHA 5,paqi,Karachi,150,Karachi South,24.7956,67.0481,2026-02-04,2026-02-09,4
+oaq-6135471,Ac Office Daska,paqi,Sialkot,042,Sialkot,32.3318,74.3505,2026-03-21,2026-05-06,13
+6a98cf2c1fc341da,"House#E/21 B,Khayaban Ali Housing scheme",paqi,Bahawalpur,027,Bahawalpur,29.3513,71.6925,2026-02-25,2026-05-06,7
+a7ed7ba1ce81de11,WWF-Pakistan Nathiagali,paqi,Abbottabad,005,Abbottabad,34.0233,73.2595,2025-11-29,2026-06-14,24
+oaq-6135513,Allama iqbal hospital,paqi,Sialkot,042,Sialkot,32.5037,74.5474,2026-02-04,2026-02-09,3
+d26460cf7eec5394,Fair Finance Pakistan Islamabad,paqi,Islamabad,128,Islamabad,33.6347,73.0169,2025-11-19,2026-04-14,52
+oaq-6135521,Agriculture  Office Emnabad Road,paqi,Sialkot,042,Sialkot,32.4656,74.524,2026-02-05,2026-02-10,3
+0030709c385d4c66,Walled cities Authority office,paqi,Multan,049,Multan,30.1988,71.4682,2026-07-29,2026-07-29,1
+66f181d2282c958b,WWF,paqi,Sialkot,042,Sialkot,32.4599,74.5131,2026-03-11,2026-03-26,3
+oaq-6318817,DHA Phase 6 B LHE,paqi,Lahore,044,Lahore,31.4698,74.4471,2026-05-03,2026-08-18,3
+1cdb62af79510146,Bahawalpur Sadiq Colony B,paqi,Bahawalpur,027,Bahawalpur,29.3855,71.6684,2026-04-26,2026-07-31,72
+2c610495a93a39b7,Faisalabad People’s Colony B,paqi,Faisalabad,034,Faisalabad,31.4109,73.1039,2026-04-24,2026-06-11,40
+oaq-6318823,Faisalabad Gatwala Canal Rd A,paqi,Faisalabad,034,Faisalabad,31.4624,73.1797,2026-04-24,2026-11-09,87
+3ece0aa2622a209b,HHS IMC Jamshed Campus,paqi,Karachi,146,Karachi East,24.8809,67.0466,2026-04-24,2026-05-05,11
+oaq-6318830,Burewala Nehar Bunglow Rd B,paqi,Vehari,050,Vehari,30.1751,72.6966,2026-04-24,2026-10-28,131
+oaq-6318835,Sialkot A,paqi,Sialkot,042,Sialkot,32.548,74.422,2026-04-24,2026-11-01,111
+abbe7548237f4f49,Sialkot Cantt B,paqi,Sialkot,042,Sialkot,32.5126,74.5587,2026-04-24,2026-06-17,40
+oaq-6318843,Gujranwala Cantt B,paqi,Gujranwala,037,Gujranwala,32.2451,74.1572,2026-04-24,2026-10-30,179
+oaq-6318847,Khanewal B,paqi,Khanewal,047,Khanewal,30.3119,71.9493,2026-04-24,2026-11-10,98
+dfad83f506123b3b,Rawalakot A,paqi,Poonch,144,Poonch,33.857,73.7874,2026-04-24,2026-06-05,42
+oaq-6318850,Faisalabad Raza Garden B,paqi,Faisalabad,034,Faisalabad,31.4539,73.1599,2026-05-13,2026-11-04,21
+oaq-6346769,TCS Jhang Jr. Branch,paqi,Jhang,035,Jhang,31.2649,72.3223,2026-05-13,2026-11-10,117
+83b5659e22ac6768,Mashahoor Chowk Gilgit,paqi,Gilgit,134,Gilgit,35.9106,74.399,2026-05-13,2026-07-02,20
+oaq-6346777,Faisalabad Civil Lines B,paqi,Faisalabad,034,Faisalabad,31.4324,73.0811,2026-05-13,2026-11-09,142
+c569281a9aa0c0fe,Jamshed Road C KHI,paqi,Karachi,146,Karachi East,24.8809,67.0466,2026-05-13,2026-06-11,29
+f02ea6c127afc01d,Mamti Mahalla Gilgit,paqi,Gilgit,134,Gilgit,35.9257,74.386,2026-05-13,2026-06-02,9
+oaq-6346785,Tajpura,paqi,Lahore,044,Lahore,31.5584,74.3998,2026-05-13,2026-10-26,132
+lc-1894633,"Karachi, Pakistan",lowcost,Karachi,150,Karachi South,24.8111,67.0583,2023-11-29,2024-02-28,91
+lc-1894641,Lahore,lowcost,Lahore,044,Lahore,31.5481,74.344,2023-11-29,2026-08-31,645
+lc-3089895,"Soomra Society, Scheme 33, Karachi",lowcost,Karachi,146,Karachi East,24.9609,67.1618,2024-10-03,2024-10-05,3
+lc-3182341,"Soomra Society, Scheme 33, Karachi",lowcost,Karachi,146,Karachi East,24.9609,67.1618,2024-10-26,2024-10-27,2
+lc-3213801,"Soomra Society, Scheme 33, Karachi",lowcost,Karachi,146,Karachi East,24.9609,67.1618,2024-11-03,2024-11-04,2
+lc-4605120,Hayatabad phase 7,lowcost,Khyber,116,Khyber,33.9687,71.4147,2025-06-05,2026-11-16,303
+lc-4607068,NIUIP,lowcost,Peshawar,025,Peshawar,33.9935,71.4441,2025-06-04,2026-12-02,438
+lc-4608421,"Assistant Commissioner Office, Allama Iqbal",lowcost,Lahore,044,Lahore,31.4719,74.2395,2025-06-11,2025-07-26,21
+lc-4614770,EPA Office,lowcost,Peshawar,025,Peshawar,33.9773,71.5655,2025-08-06,2026-10-02,106
+lc-4616262,District Health Authority,lowcost,Rawalpindi,054,Rawalpindi,33.6333,73.0489,2025-06-05,2026-10-29,192
+lc-4618315,DC Office Murree,lowcost,Rawalpindi,054,Rawalpindi,33.9066,73.398,2025-06-05,2025-11-19,115
+lc-4630451,Dc Office Sialkot,lowcost,Sialkot,042,Sialkot,32.5053,74.533,2025-06-06,2025-08-02,32
+lc-4712030,PSGMEA,lowcost,Sialkot,042,Sialkot,32.4874,74.5124,2025-06-16,2026-11-27,296
+lc-4712608,"Craftive  Apparels, Defence Road",lowcost,Sialkot,042,Sialkot,32.4945,74.499,2025-06-13,2025-06-26,10
+lc-4723667,Sialkot Cantt,lowcost,Sialkot,042,Sialkot,32.5448,74.5695,2025-06-16,2026-11-13,133
+lc-4757305,Forman Christian College & Chartered University,lowcost,Lahore,044,Lahore,31.5211,74.334,2025-06-17,2026-11-18,455
+lc-4758816,BUITEMS,lowcost,Quetta,103,Quetta,30.2713,66.9379,2025-06-17,2025-08-07,52
+lc-4759316,SWISS Plaza Quetta,lowcost,Quetta,103,Quetta,30.2016,67.0145,2025-06-17,2026-10-23,289
+lc-4770826,Helping hand Balochestan,lowcost,Quetta,103,Quetta,30.2402,67.0191,2025-06-18,2026-11-06,386
+lc-4779736,"WASA office, Chungi #09",lowcost,Multan,049,Multan,30.2065,71.4762,2025-09-28,2026-11-06,112
+lc-4790880,PHA Bahawalpur,lowcost,Bahawalpur,027,Bahawalpur,29.3875,71.7098,2025-06-27,2026-09-08,370
+lc-4792427,Grand Asian University,lowcost,Sialkot,042,Sialkot,32.4375,74.578,2025-06-24,2026-10-27,336
+lc-4792975,Union Council Sohwala,lowcost,Sialkot,042,Sialkot,32.4563,74.4075,2025-09-19,2026-05-17,220
+lc-4793474,Wheat Section RARI office,lowcost,Bahawalpur,027,Bahawalpur,29.3865,71.6535,2025-06-20,2026-11-08,438
+lc-4802178,Forest Office,lowcost,Bahawalpur,027,Bahawalpur,29.3846,71.7091,2025-07-10,2026-09-09,186
+lc-4804768,Municipal Office,lowcost,Bahawalpur,027,Bahawalpur,29.3989,71.6842,2025-08-04,2026-09-11,151
+lc-4808369,Gulistan-e-Johar,lowcost,Karachi,146,Karachi East,24.92,67.1367,2025-06-21,2025-06-21,1
+lc-4814288,"3 Marla, Islamia colony",lowcost,Bahawalpur,027,Bahawalpur,29.3656,71.6951,2025-06-22,2025-07-10,18
+lc-4834565,Naimat colony,lowcost,Faisalabad,034,Faisalabad,31.4107,73.1228,2025-06-24,2026-11-09,380
+lc-4837116,PHA Office,lowcost,Faisalabad,034,Faisalabad,31.4289,73.09,2025-09-19,2026-11-05,325
+lc-4837165,"PHA , Gulshan Iqbal Park",lowcost,Gujranwala,037,Gujranwala,32.1887,74.18,2025-06-24,2026-06-05,275
+lc-4837166,Amin town,lowcost,Faisalabad,034,Faisalabad,31.4449,73.1267,2025-06-25,2026-07-10,292
+lc-4846143,WASA OFFICE,lowcost,Faisalabad,034,Faisalabad,31.4495,73.084,2025-07-12,2026-08-04,34
+lc-4847176,GDA OFFICE,lowcost,Gujranwala,037,Gujranwala,32.1738,74.1824,2025-06-25,2026-08-01,329
+lc-4854007,Ayub Agriculture Research Institute,lowcost,Faisalabad,034,Faisalabad,31.407,73.0539,2025-07-02,2026-12-02,222
+lc-4855551,MC Office Grw,lowcost,Gujranwala,037,Gujranwala,32.1474,74.1925,2025-06-26,2026-11-15,398
+lc-4866055,Faisalabad Chamber of Commerce,lowcost,Faisalabad,034,Faisalabad,31.446,73.1429,2025-06-27,2026-09-17,305
+lc-4867094,NFC Institute of Engineering,lowcost,Faisalabad,034,Faisalabad,31.4082,73.1205,2025-06-27,2026-10-18,392
+lc-4875553,"Imdad Town, Manawala",lowcost,Faisalabad,034,Faisalabad,31.4617,73.1286,2025-09-19,2026-05-18,221
+lc-4876581,GC Women University,lowcost,Faisalabad,034,Faisalabad,31.4181,73.1205,2025-06-28,2026-06-08,315
+lc-4889110,"G3 Engineering Consultancy, Hyderabad",lowcost,Hyderabad,064,Hyderabad,25.3857,68.3528,2025-06-29,2026-10-22,440
+lc-4906700,"CHS, Aga Khan University",lowcost,Karachi,146,Karachi East,24.8918,67.0718,2025-07-08,2025-07-21,14
+lc-5000524,Thar Press Club Mithi,lowcost,Tharparkar,078,Tharparkar,24.7334,69.7962,2026-08-03,2026-10-12,41
+lc-5022173,Irrigation Directorate,lowcost,Quetta,103,Quetta,30.1535,66.9842,2025-07-11,2026-09-20,122
+lc-5188633,Lyari Dream House,lowcost,Karachi,150,Karachi South,24.8666,66.9964,2025-09-06,2026-08-31,101
+lc-5311872,Islamia Colony,lowcost,Bahawalpur,027,Bahawalpur,29.3656,71.695,2025-08-05,2026-05-11,247
+lc-5371017,Thokar Niaz Baig,lowcost,Lahore,044,Lahore,31.4731,74.2398,2025-08-12,2026-11-24,303
+lc-5644395,BUITEMS,lowcost,Quetta,103,Quetta,30.2716,66.9392,2025-09-03,2026-12-02,247
+lc-6101815,WWF-02 PU EpicAir,lowcost,Faisalabad,034,Faisalabad,31.5011,73.2179,2025-10-21,2026-11-03,355
+lc-6106468,WWF-06 PU EpicAir,lowcost,Faisalabad,034,Faisalabad,31.4161,73.0917,2025-10-26,2026-10-19,299
+lc-6122104,WWF-07 PU EpicAir,lowcost,Faisalabad,034,Faisalabad,31.5907,73.1726,2025-11-08,2026-11-09,265
+lc-6122106,WWF-09 PU EpicAir,lowcost,Faisalabad,034,Faisalabad,31.3894,73.0262,2025-11-08,2026-11-09,342
+lc-6131254,Govt Sufi Abdul Aziz High School Kotli Sattian,lowcost,Rawalpindi,054,Rawalpindi,33.7984,73.5195,2025-11-16,2026-10-18,202
+lc-6138366,"Aga hadi chowk, near uswa boys school skardu",lowcost,Skardu,129,Skardu,35.2919,75.6457,2025-11-22,2026-08-31,27
+lc-6150964,DHA Bahawalpur,lowcost,Bahawalpur,027,Bahawalpur,29.3198,71.6824,2025-12-04,2026-05-15,157
+lc-6159775,"Deputy Commissioner Office, Loralai",lowcost,Killa Saifullah,110,Killa Saifullah,30.7815,68.6593,2025-12-20,2026-12-02,154
+lc-6505270,North,lowcost,Islamabad,128,Islamabad,33.6439,73.2023,2026-08-25,2026-09-06,5
+lc-6509912,Gulberg Greens Isb,lowcost,Islamabad,128,Islamabad,33.6099,73.1633,2026-08-28,2026-11-08,69
+lc-6509913,Central,lowcost,Islamabad,128,Islamabad,33.6389,73.2039,2026-08-28,2026-10-08,38
+lc-6509914,DHA Phase 8 Lahore,lowcost,Lahore,044,Lahore,31.5005,74.4319,2026-09-02,2026-09-30,24
+lc-6551364,Mudrsa Jamia ul Toheed Chak 150,lowcost,Rahim Yar Khan,028,Rahim Yar Khan,28.2719,70.1818,2026-10-03,2026-11-18,43
+lc-6551398,"Interloop pvt ltd  , Ajwa City",lowcost,Tharparkar,078,Tharparkar,24.7334,69.7962,2026-10-06,2026-11-18,41
+lc-6551415,"Opposite Zahoor Elahi Stadium, Gujrat",lowcost,Gujrat,038,Gujrat,32.5852,74.0833,2026-10-08,2026-11-18,39
+lc-6551417,Wukla Colony,lowcost,Layyah,030,Layyah,30.9602,70.9641,2026-10-09,2026-11-16,34
+lc-6551419,Gulshan e iqbal,lowcost,Rahim Yar Khan,028,Rahim Yar Khan,28.6546,70.6692,2026-10-07,2026-11-18,40
+lc-6551429,"NGS School, Kasur",lowcost,Kasur,043,Kasur,31.1372,74.4648,2026-10-10,2026-11-18,24
+lc-6551432,Quraish colony opposite ideal public school,lowcost,Bahawalnagar,026,Bahawalnagar,30.0009,73.2434,2026-10-08,2026-11-18,34
+lc-6551450,"Lala Zar Colony, Mohallah Eid Gah",lowcost,Pakpattan,056,Pakpattan,30.3468,73.3803,2026-10-25,2026-11-17,5
+lc-6551509,Chak no. 326 gb Tehsil Pirmahal,lowcost,Toba Tek Singh,036,Toba Tek Singh,30.782,72.2925,2026-10-14,2026-11-18,35
+lc-6551521,Opposite Arqam girls high school gojra road jhang saddar,lowcost,Jhang,035,Jhang,31.2624,72.3372,2026-10-14,2026-11-17,25
+lc-6551525,Thar Press Club Mithi,lowcost,Tharparkar,078,Tharparkar,24.7334,69.7962,2026-10-14,2026-11-25,41
+lc-6551527,"Municipal Committee, Nankana Sahib",lowcost,Nankana Sahib,045,Nankana Sahib,31.4502,73.7097,2026-10-14,2026-11-18,25
+lc-6551528,The Limit Group of Colleges,lowcost,Sahiwal,057,Sahiwal,30.6778,73.0883,2026-10-14,2026-11-18,31
+lc-6551535,Qurtuba Model School Trag,lowcost,Mianwali,060,Mianwali,32.7863,71.29,2026-10-15,2026-11-18,35
+lc-6551539,Qasim Park University Road,lowcost,Sargodha,061,Sargodha,32.0669,72.6921,2026-10-15,2026-11-18,31
+lc-6551544,Irrigation Officers Colony Office,lowcost,Bahawalnagar,026,Bahawalnagar,30.0092,73.248,2026-10-16,2026-11-18,17
+lc-6551565,Dunyapur,lowcost,Lodhran,048,Lodhran,29.7817,71.6158,2026-10-17,2026-11-16,28
+lc-6551589,MC Office Pattoki,lowcost,Kasur,043,Kasur,31.0225,73.8514,2026-10-20,2026-11-18,28
+lc-6551611,QIE Indus Plus Pvt. Ltd.,lowcost,Lahore,044,Lahore,31.4535,74.3265,2026-10-22,2026-11-18,20
+lc-6551678,WASA Chenab Orchard,lowcost,Gujrat,038,Gujrat,32.5485,74.0907,2026-10-29,2026-11-18,21
+lc-6551896,SAMA^Verte-1,lowcost,Lahore,044,Lahore,31.4712,74.3651,2026-11-04,2026-11-09,6
+lc-6551897,Municipal Committee,lowcost,Vehari,050,Vehari,30.0415,72.3537,2026-11-04,2026-11-18,15
+lc-6551905,G.C.T Bhakkar,lowcost,Bhakkar,058,Bhakkar,31.6219,71.0889,2026-11-08,2026-11-09,2
+lc-6551911,"Rehmanabad Bhaun village,Chakwal",lowcost,Chakwal,052,Chakwal,32.8597,72.7632,2026-11-05,2026-11-14,9
+lc-6551943,Quaid e Azam Business Park,lowcost,Sheikhupura,046,Sheikhupura,31.7432,74.0428,2026-11-06,2026-11-18,12
+lc-6552015,Sachal Colony Larkana,lowcost,Larkana,073,Larkana,27.558,68.1938,2026-11-12,2026-11-18,7
+lc-6552025,Govt Al Islah High School,lowcost,Chiniot,033,Chiniot,31.7218,72.9805,2026-11-14,2026-11-18,3
+lc-6552052,EPA Office Chiniot,lowcost,Chiniot,033,Chiniot,31.71,72.9857,2026-11-14,2026-11-18,5
+lc-6552092,Khairpur Special Economic Zone,lowcost,Khairpur,081,Khairpur,27.4899,68.6831,2026-11-17,2026-11-24,8
+lc-6552129,Nawabshah,lowcost,Shaheed Benazirabad,083,Shaheed Benazirabad,26.2351,68.4195,2026-11-19,2026-11-25,7
+lc-6552151,Sehwan Sharif,lowcost,Jamshoro,065,Jamshoro,26.4182,67.8646,2026-11-21,2026-11-21,1

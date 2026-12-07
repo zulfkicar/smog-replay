@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="375" height="812" viewBox="0 0 375 812" font-family="-apple-system, system-ui, sans-serif" fill="#fff" stroke="#000" stroke-width="1.5">
+  <!-- Ask · mobile 375×812 · full-screen sheet opened from Home, one answered question -->
+  <rect x="0" y="0" width="375" height="812" rx="0"/>
+  <rect x="0" y="0" width="375" height="56" rx="0"/>
+  <text x="16" y="36" font-size="20" text-anchor="start" stroke="none" fill="#000" font-weight="600">Ask about the air</text>
+  <text x="359" y="36" font-size="20" text-anchor="end" stroke="none" fill="#000">×</text>
+  <rect x="16" y="72" width="216" height="32" rx="16"/>
+  <text x="32" y="93" font-size="14" text-anchor="start" stroke="none" fill="#000">About: Lahore · now</text>
+  <polyline points="208,84 213,89 218,84" fill="none"/>
+  <circle cx="352" cy="80" r="12" fill="#fff" stroke="#d33" stroke-dasharray="3 2"/>
+  <text x="352" y="84" font-size="12" text-anchor="middle" stroke="none" fill="#d33" font-weight="600">1</text>
+  <rect x="104" y="120" width="256" height="40" rx="16"/>
+  <text x="120" y="145" font-size="14" text-anchor="start" stroke="none" fill="#000">Which cities are worst now?</text>
+  <rect x="16" y="176" width="320" height="224" rx="8"/>
+  <text x="32" y="204" font-size="14" text-anchor="start" stroke="none" fill="#000">Kasur is worst right now, then</text>
+  <text x="32" y="224" font-size="14" text-anchor="start" stroke="none" fill="#000">Sialkot and Lahore.</text>
+  <rect x="32" y="248" width="24" height="24" rx="4" fill="#4d4d4d"/>
+  <text x="68" y="265" font-size="14" text-anchor="start" stroke="none" fill="#000" font-weight="600">Kasur</text>
+  <text x="132" y="265" font-size="12" text-anchor="start" stroke="none" fill="#666">Hazardous</text>
+  <text x="320" y="265" font-size="14" text-anchor="end" stroke="none" fill="#000">262</text>
+  <rect x="32" y="288" width="24" height="24" rx="4" fill="#808080"/>
+  <text x="68" y="305" font-size="14" text-anchor="start" stroke="none" fill="#000" font-weight="600">Sialkot</text>
+  <text x="132" y="305" font-size="12" text-anchor="start" stroke="none" fill="#666">Very unhealthy</text>
+  <text x="320" y="305" font-size="14" text-anchor="end" stroke="none" fill="#000">251</text>
+  <rect x="32" y="328" width="24" height="24" rx="4" fill="#808080"/>
+  <text x="68" y="345" font-size="14" text-anchor="start" stroke="none" fill="#000" font-weight="600">Lahore</text>
+  <text x="132" y="345" font-size="12" text-anchor="start" stroke="none" fill="#666">Very unhealthy</text>
+  <text x="320" y="345" font-size="14" text-anchor="end" stroke="none" fill="#000">210</text>
+  <text x="32" y="384" font-size="12" text-anchor="start" stroke="none" fill="#000">Show on map ›</text>
+  <circle cx="352" cy="184" r="12" fill="#fff" stroke="#d33" stroke-dasharray="3 2"/>
+  <text x="352" y="188" font-size="12" text-anchor="middle" stroke="none" fill="#d33" font-weight="600">2</text>
+  <text x="16" y="440" font-size="12" text-anchor="start" stroke="none" fill="#666">Ask next</text>
+  <rect x="16" y="456" width="272" height="32" rx="16"/>
+  <text x="32" y="477" font-size="14" text-anchor="start" stroke="none" fill="#000">Which spots in Lahore are worst?</text>
+  <rect x="16" y="496" width="248" height="32" rx="16"/>
+  <text x="32" y="517" font-size="14" text-anchor="start" stroke="none" fill="#000">How many monitors are working?</text>
+  <rect x="16" y="536" width="248" height="32" rx="16"/>
+  <text x="32" y="557" font-size="14" text-anchor="start" stroke="none" fill="#000">Was yesterday's forecast right?</text>
+  <circle cx="352" cy="456" r="12" fill="#fff" stroke="#d33" stroke-dasharray="3 2"/>
+  <text x="352" y="460" font-size="12" text-anchor="middle" stroke="none" fill="#d33" font-weight="600">3</text>
+  <line x1="0" y1="720" x2="375" y2="720"/>
+  <rect x="16" y="736" width="288" height="48" rx="24"/>
+  <text x="40" y="765" font-size="14" text-anchor="start" stroke="none" fill="#666">Type a question…</text>
+  <circle cx="336" cy="760" r="20" fill="#000"/>
+  <text x="336" y="766" font-size="14" text-anchor="middle" stroke="none" fill="#fff">↑</text>
+  <text x="16" y="804" font-size="12" text-anchor="start" stroke="none" fill="#666">Answers come from monitor readings and our forecasts.</text>
+  <circle cx="352" cy="704" r="12" fill="#fff" stroke="#d33" stroke-dasharray="3 2"/>
+  <text x="352" y="708" font-size="12" text-anchor="middle" stroke="none" fill="#d33" font-weight="600">4</text>
+</svg>

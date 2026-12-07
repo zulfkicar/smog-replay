@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="375" height="812" viewBox="0 0 375 812" font-family="-apple-system, system-ui, sans-serif" fill="#fff" stroke="#000" stroke-width="1.5">
+  <!-- How accurate is this? · mobile 375×812 · populated state -->
+  <rect x="0" y="0" width="375" height="812" rx="0"/>
+  <rect x="0" y="0" width="375" height="56" rx="0"/>
+  <text x="16" y="34" font-size="14" text-anchor="start" stroke="none" fill="#000">‹ Home</text>
+  <text x="359" y="34" font-size="14" text-anchor="end" stroke="none" fill="#000">About</text>
+  <text x="16" y="104" font-size="28" text-anchor="start" stroke="none" fill="#000" font-weight="600">How accurate is this?</text>
+  <text x="16" y="128" font-size="14" text-anchor="start" stroke="none" fill="#666">We check every forecast against what</text>
+  <text x="16" y="148" font-size="14" text-anchor="start" stroke="none" fill="#666">monitors later measured.</text>
+  <circle cx="352" cy="84" r="12" fill="#fff" stroke="#d33" stroke-dasharray="3 2"/>
+  <text x="352" y="88" font-size="12" text-anchor="middle" stroke="none" fill="#d33" font-weight="600">1</text>
+  <rect x="16" y="168" width="200" height="40" rx="4"/>
+  <text x="32" y="193" font-size="14" text-anchor="start" stroke="none" fill="#000">Lahore</text>
+  <polyline points="192,184 197,189 202,184" fill="none"/>
+  <circle cx="232" cy="188" r="12" fill="#fff" stroke="#d33" stroke-dasharray="3 2"/>
+  <text x="232" y="192" font-size="12" text-anchor="middle" stroke="none" fill="#d33" font-weight="600">2</text>
+  <rect x="16" y="224" width="344" height="136" rx="8"/>
+  <text x="32" y="256" font-size="12" text-anchor="start" stroke="none" fill="#666">Last 4 weeks, 1 day ahead</text>
+  <text x="32" y="288" font-size="20" text-anchor="start" stroke="none" fill="#000" font-weight="600">Got the level right</text>
+  <text x="32" y="312" font-size="20" text-anchor="start" stroke="none" fill="#000" font-weight="600">7 days out of 10</text>
+  <text x="32" y="344" font-size="14" text-anchor="start" stroke="none" fill="#666">Usually too low on the very worst days.</text>
+  <circle cx="352" cy="224" r="12" fill="#fff" stroke="#d33" stroke-dasharray="3 2"/>
+  <text x="352" y="228" font-size="12" text-anchor="middle" stroke="none" fill="#d33" font-weight="600">3</text>
+  <text x="16" y="400" font-size="20" text-anchor="start" stroke="none" fill="#000" font-weight="600">Forecast vs measured</text>
+  <rect x="16" y="416" width="344" height="200" rx="8" fill="#e6e6e6"/>
+  <polyline points="32,560 80,520 128,540 176,480 224,500 272,450 320,470 344,440" fill="none"/>
+  <polyline points="32,550 80,500 128,530 176,440 224,470 272,420 320,445 344,425" fill="none" stroke-dasharray="6 4"/>
+  <line x1="32" y1="640" x2="56" y2="640"/>
+  <text x="64" y="644" font-size="12" text-anchor="start" stroke="none" fill="#000">Forecast</text>
+  <line x1="144" y1="640" x2="168" y2="640" stroke-dasharray="6 4"/>
+  <text x="176" y="644" font-size="12" text-anchor="start" stroke="none" fill="#000">Measured</text>
+  <text x="16" y="672" font-size="12" text-anchor="start" stroke="none" fill="#666">Daily average, last 30 days</text>
+  <circle cx="352" cy="400" r="12" fill="#fff" stroke="#d33" stroke-dasharray="3 2"/>
+  <text x="352" y="404" font-size="12" text-anchor="middle" stroke="none" fill="#d33" font-weight="600">4</text>
+  <line x1="16" y1="696" x2="360" y2="696"/>
+  <text x="16" y="728" font-size="14" text-anchor="start" stroke="none" fill="#000">Explore the details (for experts)</text>
+  <text x="360" y="728" font-size="14" text-anchor="end" stroke="none" fill="#000">›</text>
+  <text x="16" y="748" font-size="12" text-anchor="start" stroke="none" fill="#666">Error tables, model comparisons, downloads</text>
+  <circle cx="352" cy="716" r="12" fill="#fff" stroke="#d33" stroke-dasharray="3 2"/>
+  <text x="352" y="720" font-size="12" text-anchor="middle" stroke="none" fill="#d33" font-weight="600">5</text>
+</svg>

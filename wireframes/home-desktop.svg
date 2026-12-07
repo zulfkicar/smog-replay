@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="800" viewBox="0 0 1280 800" font-family="-apple-system, system-ui, sans-serif" fill="#fff" stroke="#000" stroke-width="1.5">
+  <!-- Home · desktop 1280×800 · populated state, Lahore selected -->
+  <rect x="0" y="0" width="1280" height="800" rx="0"/>
+  <rect x="0" y="0" width="1280" height="64" rx="0"/>
+  <circle cx="56" cy="32" r="8" fill="#000"/>
+  <text x="72" y="39" font-size="20" text-anchor="start" stroke="none" fill="#000" font-weight="600">Smog Replay</text>
+  <text x="960" y="38" font-size="14" text-anchor="start" stroke="none" fill="#000">Compare cities</text>
+  <text x="1096" y="38" font-size="14" text-anchor="start" stroke="none" fill="#000">How accurate?</text>
+  <text x="1248" y="38" font-size="14" text-anchor="end" stroke="none" fill="#000">About</text>
+  <circle cx="1256" cy="20" r="12" fill="#fff" stroke="#d33" stroke-dasharray="3 2"/>
+  <text x="1256" y="24" font-size="12" text-anchor="middle" stroke="none" fill="#d33" font-weight="600">1</text>
+  <rect x="48" y="88" width="384" height="48" rx="24"/>
+  <circle cx="72" cy="110" r="7"/>
+  <line x1="77" y1="115" x2="83" y2="121"/>
+  <text x="96" y="117" font-size="14" text-anchor="start" stroke="none" fill="#666">Lahore</text>
+  <rect x="448" y="88" width="112" height="48" rx="24"/>
+  <text x="504.0" y="117.0" font-size="14" text-anchor="middle" stroke="none" fill="#000">◎ Near me</text>
+  <circle cx="560" cy="80" r="12" fill="#fff" stroke="#d33" stroke-dasharray="3 2"/>
+  <text x="560" y="84" font-size="12" text-anchor="middle" stroke="none" fill="#d33" font-weight="600">2</text>
+  <rect x="48" y="160" width="512" height="192" rx="8"/>
+  <text x="72" y="192" font-size="12" text-anchor="start" stroke="none" fill="#666">LAHORE · RIGHT NOW</text>
+  <rect x="72" y="208" width="72" height="72" rx="4" fill="#808080"/>
+  <text x="168" y="240" font-size="28" text-anchor="start" stroke="none" fill="#000" font-weight="600">Very unhealthy</text>
+  <text x="168" y="264" font-size="14" text-anchor="start" stroke="none" fill="#666">Smog is thick across the city today.</text>
+  <text x="72" y="312" font-size="14" text-anchor="start" stroke="none" fill="#000">210 µg/m³ PM2.5 · about 14× the WHO daily safe level</text>
+  <text x="72" y="336" font-size="12" text-anchor="start" stroke="none" fill="#666">Updated Sat 5 Dec, 8:00 am</text>
+  <circle cx="560" cy="160" r="12" fill="#fff" stroke="#d33" stroke-dasharray="3 2"/>
+  <text x="560" y="164" font-size="12" text-anchor="middle" stroke="none" fill="#d33" font-weight="600">3</text>
+  <rect x="48" y="368" width="512" height="88" rx="8"/>
+  <text x="72" y="396" font-size="14" text-anchor="start" stroke="none" fill="#000" font-weight="600">What to do today</text>
+  <text x="72" y="420" font-size="14" text-anchor="start" stroke="none" fill="#000">• Avoid outdoor exercise   • Wear an N95 mask outside</text>
+  <text x="72" y="440" font-size="14" text-anchor="start" stroke="none" fill="#000">• Keep windows closed</text>
+  <circle cx="560" cy="368" r="12" fill="#fff" stroke="#d33" stroke-dasharray="3 2"/>
+  <text x="560" y="372" font-size="12" text-anchor="middle" stroke="none" fill="#d33" font-weight="600">4</text>
+  <text x="48" y="496" font-size="20" text-anchor="start" stroke="none" fill="#000" font-weight="600">Next 3 days</text>
+  <rect x="48" y="512" width="160" height="120" rx="8"/>
+  <text x="64" y="540" font-size="14" text-anchor="start" stroke="none" fill="#000" font-weight="600">Sun 6</text>
+  <rect x="64" y="552" width="40" height="40" rx="4" fill="#808080"/>
+  <text x="64" y="616" font-size="14" text-anchor="start" stroke="none" fill="#000">Very unhealthy</text>
+  <rect x="224" y="512" width="160" height="120" rx="8"/>
+  <text x="240" y="540" font-size="14" text-anchor="start" stroke="none" fill="#000" font-weight="600">Mon 7</text>
+  <rect x="240" y="552" width="40" height="40" rx="4" fill="#b3b3b3"/>
+  <text x="240" y="616" font-size="14" text-anchor="start" stroke="none" fill="#000">Unhealthy</text>
+  <rect x="400" y="512" width="160" height="120" rx="8"/>
+  <text x="416" y="540" font-size="14" text-anchor="start" stroke="none" fill="#000" font-weight="600">Tue 8</text>
+  <rect x="416" y="552" width="40" height="40" rx="4" fill="#b3b3b3"/>
+  <text x="416" y="616" font-size="14" text-anchor="start" stroke="none" fill="#000">Unhealthy</text>
+  <text x="48" y="656" font-size="12" text-anchor="start" stroke="none" fill="#666">Forecasts can be off on the worst days. How accurate? ›</text>
+  <circle cx="560" cy="496" r="12" fill="#fff" stroke="#d33" stroke-dasharray="3 2"/>
+  <text x="560" y="500" font-size="12" text-anchor="middle" stroke="none" fill="#d33" font-weight="600">5</text>
+  <text x="48" y="701" font-size="14" text-anchor="start" stroke="none" fill="#000" font-weight="600">Ask:</text>
+  <rect x="96" y="680" width="216" height="32" rx="16"/>
+  <text x="112" y="701" font-size="14" text-anchor="start" stroke="none" fill="#000">Which cities are worst now?</text>
+  <rect x="320" y="680" width="240" height="32" rx="16"/>
+  <text x="336" y="701" font-size="14" text-anchor="start" stroke="none" fill="#000">Was yesterday's forecast right?</text>
+  <circle cx="560" cy="680" r="12" fill="#fff" stroke="#d33" stroke-dasharray="3 2"/>
+  <text x="560" y="684" font-size="12" text-anchor="middle" stroke="none" fill="#d33" font-weight="600">6</text>
+  <rect x="600" y="88" width="632" height="568" rx="8" fill="#e6e6e6"/>
+  <text x="916" y="360" font-size="14" text-anchor="middle" stroke="none" fill="#666">Map of Pakistan · colour = smog level</text>
+  <text x="916" y="384" font-size="12" text-anchor="middle" stroke="none" fill="#666">hover/tap a place to see its level</text>
+  <circle cx="1000" cy="300" r="7" fill="#000"/>
+  <text x="1012" y="304" font-size="12" text-anchor="start" stroke="none" fill="#000">Lahore</text>
+  <rect x="1184" y="104" width="32" height="32" rx="4"/>
+  <text x="1200.0" y="125.0" font-size="14" text-anchor="middle" stroke="none" fill="#000">+</text>
+  <rect x="1184" y="144" width="32" height="32" rx="4"/>
+  <text x="1200.0" y="165.0" font-size="14" text-anchor="middle" stroke="none" fill="#000">−</text>
+  <rect x="616" y="600" width="600" height="40" rx="8"/>
+  <text x="632" y="625" font-size="12" text-anchor="start" stroke="none" fill="#000">Now</text>
+  <line x1="672" y1="620" x2="1128" y2="620"/>
+  <circle cx="696" cy="620" r="10" fill="#000"/>
+  <text x="1200" y="625" font-size="12" text-anchor="end" stroke="none" fill="#000">+3 days</text>
+  <circle cx="1232" cy="80" r="12" fill="#fff" stroke="#d33" stroke-dasharray="3 2"/>
+  <text x="1232" y="84" font-size="12" text-anchor="middle" stroke="none" fill="#d33" font-weight="600">7</text>
+  <rect x="600.0" y="672" width="122.4" height="16" rx="4" fill="#f2f2f2"/>
+  <text x="661.2" y="704" font-size="12" text-anchor="middle" stroke="none" fill="#000">Good</text>
+  <rect x="726.4" y="672" width="122.4" height="16" rx="4" fill="#d9d9d9"/>
+  <text x="787.6" y="704" font-size="12" text-anchor="middle" stroke="none" fill="#000">Moderate</text>
+  <rect x="852.8" y="672" width="122.4" height="16" rx="4" fill="#b3b3b3"/>
+  <text x="914.0" y="704" font-size="12" text-anchor="middle" stroke="none" fill="#000">Unhealthy</text>
+  <rect x="979.2" y="672" width="122.4" height="16" rx="4" fill="#808080"/>
+  <text x="1040.4" y="704" font-size="12" text-anchor="middle" stroke="none" fill="#000">Very unh.</text>
+  <rect x="1105.6" y="672" width="122.4" height="16" rx="4" fill="#4d4d4d"/>
+  <text x="1166.8" y="704" font-size="12" text-anchor="middle" stroke="none" fill="#000">Hazardous</text>
+  <circle cx="1232" cy="672" r="12" fill="#fff" stroke="#d33" stroke-dasharray="3 2"/>
+  <text x="1232" y="676" font-size="12" text-anchor="middle" stroke="none" fill="#d33" font-weight="600">8</text>
+  <line x1="0" y1="744" x2="1280" y2="744"/>
+  <text x="48" y="776" font-size="12" text-anchor="start" stroke="none" fill="#666">About this data · Sources · Data: PAQI / Hawanama</text>
+  <circle cx="400" cy="768" r="12" fill="#fff" stroke="#d33" stroke-dasharray="3 2"/>
+  <text x="400" y="772" font-size="12" text-anchor="middle" stroke="none" fill="#d33" font-weight="600">9</text>
+</svg>

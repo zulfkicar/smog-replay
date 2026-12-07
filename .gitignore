@@ -58,3 +58,4 @@ node_modules/
 *.bak
 Thumbs.db
 .DS_Store
+logs/
