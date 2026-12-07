@@ -213,12 +213,18 @@ def lahore_series():
     return np.where(np.isnan(v), np.nanmean(v), v)
 
 
+def lahore_has(y):
+    lahore = next(d['id'] for d in DISTRICTS if d['name'] == 'Lahore')
+    rec = YEARS[y]['districts'].get(lahore)
+    return bool(rec) and any(v is not None for v in rec['v'])
+
+
 # ---------------------------------------------------------------- figure 1: overview
 def fig_overview():
     fig = plt.figure(figsize=(10, 3.9))
     ax = fig.add_axes([0, 0, 1, 1]); bare(ax); ax.set_xlim(0, 1); ax.set_ylim(0, 1)
     P = [(.008, .19), (.208, .19), (.432, .196), (.64, .17), (.822, .17)]   # x, width
-    titles = ['Sources', 'Daily district archive', 'Smog-day chance', 'Site', 'Scoring']
+    titles = ['Sources', 'Daily district archive', 'Smog-day chance', 'Interactive atlas', 'Held-out scoring']
     for k, ((x, w), t) in enumerate(zip(P, titles)):
         panel(ax, x, .04, w, .92, 'abcde'[k], t)
     for k in range(4):
@@ -239,30 +245,39 @@ def fig_overview():
         label(ax, xx + .007, .41, nm, fs=7, c=MUTED, ha='left')
     a2 = inset(fig, ax, .022, .13, .16, .27)
     draw_districts(a2, district_day_values('2025-11-20', 'x'), lw=.1)
-    label(ax, .10, .085, 'PAQI daily maps', fs=8, c=MUTED)
+    label(ax, .10, .085, 'daily estimate maps', fs=8, c=MUTED)
 
-    # b. the archive: districts x weeks heat map
-    w, ndays, measured, nd = archive_matrix()
-    a3 = inset(fig, ax, .222, .20, .165, .62)
-    a3.imshow(np.where(np.isnan(w), -1, w), aspect='auto', interpolation='nearest',
+    # b. the archive: one district's daily values as a calendar (rows = years, columns = days of the year)
+    _, ndays, _, nd = archive_matrix()
+    lahore = next(d['id'] for d in DISTRICTS if d['name'] == 'Lahore')
+    years = [y for y in ARCH['years'] if lahore_has(y)]
+    cal = np.full((len(years), 366), np.nan)
+    for r, y in enumerate(years):
+        a = YEARS[y]
+        rec = a['districts'].get(lahore)
+        if not rec:
+            continue
+        d0 = dt.date.fromisoformat(a['days'][0]) + dt.timedelta(days=int(rec['o']))
+        for i, v in enumerate(rec['v']):
+            day = d0 + dt.timedelta(days=i)
+            if v is not None and day.year == y:
+                cal[r, day.timetuple().tm_yday - 1] = v
+    a3 = inset(fig, ax, .228, .25, .155, .55)
+    a3.imshow(np.where(np.isnan(cal), -1, cal), aspect='auto', interpolation='nearest',
               cmap=ListedColormap(['#e4e7eb'] + LEVEL_RGB), norm=BoundaryNorm([-2, 0] + LEVEL_MAX, 7))
     bare(a3)
-    years = ARCH['years']
-    for y in years[::2]:
-        xw = (dt.date(y, 1, 1) - dt.date.fromisoformat(ARCH['first'])).days / 7
-        a3.text(xw, w.shape[0] + 3, f"'{str(y)[2:]}", fontsize=7, color=MUTED, ha='center', va='top')
-    a3.text(w.shape[1] * .37, w.shape[0] * .55, 'before PAQI maps:\nmonitored\ndistricts only', fontsize=7.5,
-            color=MUTED, ha='center', va='center', linespacing=1.15)
-    label(ax, .222, .86, f'{nd} districts', fs=8, c=MUTED, ha='left')
-    label(ax, .387, .86, f'{ndays:,} days', fs=8, c=MUTED, ha='right')
-    label(ax, .305, .085, 'measured, else PAQI map', fs=8, c=MUTED)
+    for r, y in enumerate(years):
+        if r % 2 == 0:
+            a3.text(-6, r, str(y), fontsize=6.5, color=MUTED, ha='right', va='center')
+    for m, nm in [(0, 'Jan'), (181, 'Jul'), (334, 'Dec')]:
+        a3.text(m, len(years) - .3, nm, fontsize=6.5, color=MUTED, ha='left', va='top')
+    label(ax, .222, .86, f'{nd} districts × {ndays:,} days', fs=8, c=MUTED, ha='left')
+    label(ax, .305, .2, 'Lahore, one cell per day', fs=7.5, c=MUTED)
+    label(ax, .305, .085, 'one value per district per day', fs=8, c=MUTED)
     # level colour key
-    for i, c in enumerate(['#e4e7eb', None] + LEVEL_RGB):
-        if c:
-            ax.add_patch(Rectangle((.238 + i * .014, .125), .014, .022, transform=ax.transAxes, fc=c, ec='white',
-                                   lw=.4))
-    label(ax, .233, .136, 'none', fs=7, c=MUTED, ha='right')
-    label(ax, .2605, .136, '0', fs=7, c=MUTED, ha='right'); label(ax, .352, .136, '>225', fs=7, c=MUTED,
+    for i, c in enumerate(LEVEL_RGB):
+        ax.add_patch(Rectangle((.262 + i * .014, .125), .014, .022, transform=ax.transAxes, fc=c, ec='white', lw=.4))
+    label(ax, .2585, .136, '0', fs=7, c=MUTED, ha='right'); label(ax, .35, .136, '>225', fs=7, c=MUTED,
                                                                  ha='left')
 
     # c. the chance model as a glyph, and its output through one winter
@@ -306,7 +321,7 @@ def fig_overview():
         for k, ln in enumerate([.75, .45]):
             ax.plot([xx + .01, xx + .01 + (wd - .02) * ln], [yy + .031 - k * .016] * 2, color='#9aa3ad', lw=1.4,
                     transform=ax.transAxes, solid_capstyle='round', zorder=5)
-    label(ax, .725, .085, 'map · chat · data  (EN, UR)', fs=7.5, c=MUTED)
+    label(ax, .725, .085, 'map · chat · data, English and Urdu', fs=7.5, c=MUTED)
 
     # e. scoring: a reliability glyph and the persistence check
     a6 = inset(fig, ax, .845, .40, .12, .40)
@@ -336,8 +351,8 @@ def fig_model():
     panel(ax, .191, top, .335, bot - top, 'b', 'Probability components')
     panel(ax, .534, top, .27, bot - top, 'c', 'Two-stage update')
     panel(ax, .812, top, .18, bot - top, 'd', 'Smog-day chance')
-    panel(ax, .008, .02, .62, .225, 'e', 'Rolling-origin replay, 2021–25')
-    panel(ax, .636, .02, .356, .225, 'f', 'Live variant, 2026', color='#f7f3ee')
+    panel(ax, .008, .02, .49, .225, 'e', 'Rolling-origin replay, 2021–25')
+    panel(ax, .506, .02, .486, .225, 'f', 'Conformal calibration')
 
     # a. inputs: three groups, then the feature vector
     lv = lahore_series()
@@ -389,10 +404,11 @@ def fig_model():
     ax.plot([tx, tx], [hy + .02, hy + hh - .02], color=LEVEL_RGB[3], lw=1, ls=(0, (2, 1.5)), transform=ax.transAxes,
             zorder=6)
     label(ax, tx + .002, hy + hh - .012, r'$75-\hat{y}$', fs=6.5, c=LEVEL_RGB[3], ha='left', va='top')
-    label(ax, hx + hw / 2, hy + .013, 'errors, last 90 d', fs=6.5, c=MUTED)
+    label(ax, hx + hw / 2, hy + .013, '90-day scores', fs=6.5, c=MUTED)
     for yy, nm in [(.85, 'p_E'), (.78, 'p_G')]:
         arrow(ax, (hx + hw + .002, .815), (hx + hw + .03, yy), lw=.8, head=5)
         label(ax, hx + hw + .042, yy, nm.replace('_', ''), fs=8.5, c=MODEL, fontweight='bold')
+    label(ax, hx + hw + .042, .888, 'conformal', fs=6.5, c=UPDATE)
         # classifier -> Platt -> pC
     yc = .58
     box(ax, xr, yc - .06, .072, .12, '', ec=MODEL, lw=1.2)
@@ -408,7 +424,7 @@ def fig_model():
     # GRU: paper hybrid only (dashed)
     yg = .385
     box(ax, xr - .008, yg - .085, .318, .145, '', fc='none', ec=MUTED, lw=.9, ls=(0, (3, 2)), z=2)
-    label(ax, xr + .305, yg + .045, 'paper hybrid only: pR joins the mean', fs=6.5, c=MUTED, ha='right')
+    label(ax, xr + .305, yg + .045, 'hybrid ensemble: + pR, lowest Brier at 24 h', fs=6.5, c=MUTED, ha='right')
     # 72 x 14 sequence tensor
     for k in range(5):
         ax.add_patch(Rectangle((xr + .004 + k * .004, yg - .06 + k * .008), .04, .07, transform=ax.transAxes,
@@ -477,38 +493,44 @@ def fig_model():
             transform=ax.transAxes, zorder=6)
     label(ax, gx0, gy0 - .045, r'$P(\bar{Y} > 75)$', fs=9)
     label(ax, .902, .5, '24 h · 72 h', fs=8, c=MUTED)
+    paper24 = next(x for x in SCORES['smog_day_chance'] if x['source'] == 'paper' and x['city'] == 'all four'
+                   and x['horizon_h'] == 24)
+    label(ax, .902, .42, f"held out: Brier {paper24['brier']:.3f}", fs=7.5)
+    label(ax, .902, .37, f"{paper24['accuracy_at_50']:.0%} of days right", fs=7.5, c=MUTED)
 
     # e. rolling-origin replay
-    x0, x1 = .035, .6
+    x0, x1 = .03, .47
     span = x1 - x0
     for k in range(3):
         y = .165 - k * .045
-        o = .48 + k * .045
-        ax.add_patch(Rectangle((x0, y), (o - .09) * span, .03, transform=ax.transAxes, fc='#cfdbe6', lw=0))
-        ax.add_patch(Rectangle((x0 + (o - .09) * span, y), .09 * span, .03, transform=ax.transAxes, fc=UPDATE,
+        o = .62 + k * .1
+        ax.add_patch(Rectangle((x0, y), (o - .18) * span, .03, transform=ax.transAxes, fc='#cfdbe6', lw=0))
+        ax.add_patch(Rectangle((x0 + (o - .18) * span, y), .18 * span, .03, transform=ax.transAxes, fc=UPDATE,
                                alpha=.55, lw=0))
-        ax.add_patch(Rectangle((x0 + o * span, y), .03 * span, .03, transform=ax.transAxes, fc=INK, lw=0))
-        ax.plot([x0 + o * span] * 2, [y - .005, y + .035], color=INK, lw=.6, transform=ax.transAxes)
-    label(ax, x0 + .22 * span, .18, 'train (expanding)', fs=7.5, c=MUTED)
-    label(ax, x0 + .435 * span, .209, '90 d calibrate', fs=7.5, c=UPDATE)
-    label(ax, x0 + .58 * span, .209, '30 d test', fs=7.5)
-    arrow(ax, (x0 + .64 * span, .12), (x0 + .76 * span, .12), lw=.9)
-    label(ax, x0 + .77 * span, .12, 'monthly origins,\nrefit every month', fs=7.5, c=MUTED, ha='left',
-          linespacing=1.1)
+        ax.add_patch(Rectangle((x0 + o * span, y), .06 * span, .03, transform=ax.transAxes, fc=INK, lw=0))
+    label(ax, x0 + .25 * span, .18, 'train (expanding)', fs=7.5, c=MUTED)
+    label(ax, x0 + .53 * span, .209, '90 d calibrate', fs=7.5, c=UPDATE)
+    label(ax, x0 + .69 * span, .209, '30 d test', fs=7.5)
+    label(ax, x0, .045, 'monthly origins from January 2021; every model refit each month', fs=7.5, c=MUTED, ha='left')
 
-    # f. the 2026 variant
-    fx = .643
-    for k in range(3):
-        circ(ax, fx + .015 + k * .012, .14, .006, fc='#7fb2d6', ec='none')
-    label(ax, fx + .027, .105, 'low-cost', fs=7, c=MUTED)
-    arrow(ax, (fx + .05, .14), (fx + .068, .14), lw=.8, head=5)
-    box(ax, fx + .07, .11, .07, .06, 'bridge\nto US', fs=7, ec=DATA, tc=DATA)
-    label(ax, fx + .105, .085, 'monthly, RH', fs=6.5, c=MUTED)
-    arrow(ax, (fx + .142, .14), (fx + .16, .14), lw=.8, head=5)
-    box(ax, fx + .162, .11, .05, .06, 'a–d', fs=7.5, ec=MODEL, tc=MODEL)
-    arrow(ax, (fx + .214, .14), (fx + .232, .14), lw=.8, head=5)
-    label(ax, fx + .237, .14, 'w·p + (1−w)·persistence', fs=7, ha='left')
-    label(ax, fx + .237, .1, 'w = .67 (24 h), .57 (72 h)', fs=7, c=MUTED, ha='left')
+    # f. conformal calibration: held-out errors give the exceedance probability
+    rng = np.random.default_rng(7)
+    errs = np.sort(rng.normal(0, 1, 46))
+    ex0, ex1, ey = .53, .73, .125
+    ax.plot([ex0, ex1], [ey, ey], color=LINE, lw=1, transform=ax.transAxes)
+    thr = 1.0
+    for k, e in enumerate(errs):
+        xx = ex0 + (e + 3) / 6 * (ex1 - ex0)
+        jitter = (k % 4) * .012
+        circ(ax, xx, ey + .012 + jitter, .0035, fc=LEVEL_RGB[3] if e > thr else '#9aa3ad', ec='none', zorder=5)
+    tx = ex0 + (thr + 3) / 6 * (ex1 - ex0)
+    ax.plot([tx, tx], [ey - .01, ey + .07], color=LEVEL_RGB[3], lw=1, ls=(0, (2, 1.5)), transform=ax.transAxes)
+    label(ax, tx + .003, ey + .075, r'$75-\hat{y}$', fs=7.5, c=LEVEL_RGB[3], ha='left')
+    label(ax, (ex0 + ex1) / 2, .085, r'errors $e_i = y_i - \hat{y}_i$ on the 90-day calibration block', fs=7.2,
+          c=MUTED)
+    arrow(ax, (ex1 + .01, .15), (ex1 + .035, .15), lw=.9)
+    label(ax, .86, .155, r'$p_E = \dfrac{1 + \#\{e_i > 75-\hat{y}\}}{n + 2}$', fs=10, c=INK)
+    label(ax, .86, .06, 'an outcome joins only once observed (s + h)', fs=7.2, c=MUTED)
     save(fig, 'fig2-model', svg=False)
 
 
@@ -524,10 +546,9 @@ PAPER_TABLE = [  # (model, 24 h, 72 h, kind) from paper/policy_alerts.tex, tab:m
 
 
 def fig_results():
-    fig, axs = plt.subplots(1, 4, figsize=(10, 3.25), gridspec_kw=dict(width_ratios=[1.55, 1, 1, 1.05]))
-    fig.subplots_adjust(left=.165, right=.99, bottom=.16, top=.84, wspace=.42)
-    titles = ['13 models, held out (paper)', 'Site chances, calibration', 'PAQI daily map',
-              'PAQI forecast, 3-hourly']
+    fig, axs = plt.subplots(1, 4, figsize=(10, 3.5), gridspec_kw=dict(width_ratios=[1.55, 1, 1, 1]))
+    fig.subplots_adjust(left=.165, right=.97, bottom=.3, top=.84, wspace=.35)
+    titles = ['13 models, held out', 'Calibration, held out', 'Days called right, 24 h', 'Days called right, 72 h']
     for k, a in enumerate(axs):
         x0 = .008 if k == 0 else a.get_position().x0 - .055
         fig.text(x0, .95, 'abcd'[k], fontsize=11, fontweight='bold', va='center')
@@ -549,59 +570,46 @@ def fig_results():
     a.scatter([], [], s=22, color=INK, label='24 h'); a.scatter([], [], s=22, fc='white', ec=INK, label='72 h')
     a.legend(fontsize=7, frameon=False, loc='upper right', handletextpad=.2, borderaxespad=0)
 
-    # b. calibration of the chances the site shows
+    # b. calibration of the chances, held out
     a = axs[1]
     a.plot([0, 1], [0, 1], color=LINE, lw=1)
-    for src, h, c, m, fc in [('paper', 24, INK, 'o', INK), ('paper', 72, INK, 'o', 'white'),
-                             ('live', 24, MODEL, 's', MODEL), ('live', 72, MODEL, 's', 'white')]:
-        s = next(x for x in SCORES['smog_day_chance'] if x['source'] == src and x['city'] == 'all four'
+    for h, fc in [(24, INK), (72, 'white')]:
+        r = next(x for x in SCORES['smog_day_chance'] if x['source'] == 'paper' and x['city'] == 'all four'
                  and x['horizon_h'] == h)
-        a.plot([b['mean_chance'] for b in s['bands']], [b['smog_share'] for b in s['bands']], '-', color=c, lw=.8,
-               alpha=.6)
-        a.scatter([b['mean_chance'] for b in s['bands']], [b['smog_share'] for b in s['bands']],
-                  s=[8 + b['n'] / 12 for b in s['bands']], marker=m, fc=fc, ec=c, lw=1, zorder=3,
-                  label=f"{'2021–25' if src == 'paper' else '2026'} {h} h")
+        xs_, ys_ = [b['mean_chance'] for b in r['bands']], [b['smog_share'] for b in r['bands']]
+        a.plot(xs_, ys_, '-', color=INK, lw=.8, alpha=.6)
+        a.scatter(xs_, ys_, s=[8 + b['n'] / 12 for b in r['bands']], fc=fc, ec=INK, lw=1, zorder=3, label=f'{h} h')
     a.set_xlim(0, 1); a.set_ylim(0, 1); a.set_aspect('equal')
     a.set_xlabel('chance given', fontsize=8); a.set_ylabel('share that were smog days', fontsize=8)
-    a.legend(fontsize=6.5, frameon=False, loc='upper left', handletextpad=.1, borderaxespad=0, markerscale=.6)
+    a.legend(fontsize=7, frameon=False, loc='upper left', handletextpad=.1, borderaxespad=0, markerscale=.6)
 
-    # c. PAQI estimate map vs measured district value
-    a = axs[2]
-    xs, ms = [], []
-    for y in YEARS.values():
-        mb = y.get('model_basis', {})
-        for rec in y['districts'].values():
-            for i, (b, m, x) in enumerate(zip(rec['b'], rec['m'], rec['x'])):
-                if b == 'm' and m is not None and x is not None and \
-                        mb.get(day_add(y['days'][0], int(rec['o']) + i)) == 'estimate':
-                    xs.append(x); ms.append(m)
-    xs, ms = np.array(xs), np.array(ms)
-    hb = a.hexbin(ms, xs, gridsize=34, extent=(0, 400, 0, 400), bins='log', cmap='Greys', mincnt=1, lw=.1)
-    a.plot([0, 400], [0, 400], color=MODEL, lw=.9)
-    a.axvline(SMOG, color=LEVEL_RGB[3], lw=.6, ls=(0, (2, 1.5))); a.axhline(SMOG, color=LEVEL_RGB[3], lw=.6,
-                                                                              ls=(0, (2, 1.5)))
-    a.set_xlim(0, 400); a.set_ylim(0, 400); a.set_aspect('equal')
-    a.set_xlabel('measured, µg/m³', fontsize=8); a.set_ylabel('PAQI estimate, µg/m³', fontsize=8)
-    sm = next(m for m in SCORES['paqi_maps_vs_measured'] if m['map'] == 'estimate' and m['year'] == 'all')
-    a.text(.04, .97, f"r {sm['r']:.2f}\nMAE {sm['mae']:.0f}\nn {sm['n']:,}", transform=a.transAxes, ha='left',
-           va='top', fontsize=7, color=MUTED, linespacing=1.15,
-           bbox=dict(fc='white', ec='none', pad=1.5))
-    assert len(xs) == sm['n'], (len(xs), sm['n'])
-
-    # d. PAQI forecast at the monitors, by lead, against persistence
-    a = axs[3]
-    L = SCORES['paqi_forecast_at_monitors']['leads']
-    h = [x['lead_h'] for x in L]
-    a.plot(h, [x['mae_on_those'] for x in L], 'o-', color=MODEL, ms=4, lw=1.2, label='PAQI forecast')
-    a.plot(h, [x['mae_persistence'] for x in L], 's--', color=INK, ms=3.5, lw=1, mfc='white',
-           label='last reading')
-    a.set_xscale('log'); a.set_xticks(h); a.set_xticklabels([str(x) for x in h]); a.minorticks_off()
-    a.set_ylim(0, 80); a.set_xlabel('lead time, hours', fontsize=8); a.set_ylabel('MAE, µg/m³', fontsize=8)
-    a.legend(fontsize=7, frameon=False, loc='lower right', handlelength=1.6, borderaxespad=0)
-    f = SCORES['paqi_forecast_at_monitors']
-    d0, d1 = (dt.date.fromisoformat(f[k]) for k in ('first', 'last'))
-    a.text(.03, .97, f"{d0.day} {d0:%b} – {d1.day} {d1:%b %Y}, at monitors", transform=a.transAxes, fontsize=6.5,
-           color=MUTED, va='top')
+    # c, d. right and wrong calls by city
+    cities = ['Lahore', 'Peshawar', 'Karachi', 'Islamabad', 'all four']
+    parts = [('caught', 'smog day called', LEVEL_RGB[3], 1), ('right_clean', 'clean day called', '#8fbf9a', 1),
+             ('missed', 'smog day missed', '#c9ced4', .9), ('false_alarms', 'false alarm', '#5b636d', .9)]
+    for a, h in [(axs[2], 24), (axs[3], 72)]:
+        for i, c in enumerate(cities):
+            r = next(x for x in SCORES['smog_day_chance'] if x['source'] == 'paper' and x['city'] == c
+                     and x['horizon_h'] == h)
+            vals = dict(caught=r['caught'], right_clean=r['right'] - r['caught'], missed=r['missed'],
+                        false_alarms=r['false_alarms'])
+            left = 0
+            y = len(cities) - 1 - i
+            for k, nm, col, al in parts:
+                share = vals[k] / r['n']
+                a.barh(y, share, left=left, color=col, height=.62, lw=0, alpha=al,
+                       label=nm if i == 0 and a is axs[2] else None)
+                left += share
+            a.text(1.02, y, f"{r['right'] / r['n']:.0%}", fontsize=7.5, va='center',
+                   fontweight='bold' if c == 'all four' else 'normal')
+        a.set_yticks(range(len(cities))); a.set_yticklabels([c if c != 'all four' else 'All four' for c in cities][::-1],
+                                                           fontsize=7.5)
+        a.set_xlim(0, 1); a.set_xticks([0, .5, 1]); a.set_xticklabels(['0', '50%', '100%'])
+        a.set_xlabel('share of held-out days', fontsize=8)
+        a.spines['left'].set_visible(False); a.tick_params(axis='y', length=0)
+    axs[3].set_yticklabels([])
+    axs[2].legend(fontsize=6.5, frameon=False, ncol=2, loc='upper center', bbox_to_anchor=(1.05, -.32),
+                  handlelength=1, columnspacing=1)
     save(fig, 'fig3-results', svg=False)
 
 
