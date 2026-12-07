@@ -84,6 +84,35 @@ def write_csv(p, header, rows):
     tmp.replace(p)
 
 
+STUCK = 985  # the BAM-1020 ceiling: hourly values at or above it are a stuck instrument, not air
+RESEARCH_RAW = ROOT / '..' / '..' / '..' / 'Research' / 'pm25-conformal' / 'data' / 'raw'
+REF_HOURLY = {('lahore', 'StateAir Lahore'): 'openaq_pm25_lahore.csv', ('karachi', 'AirNow'): 'openaq_pm25_karachi.csv',
+              ('islamabad', 'StateAir Islamabad'): 'openaq_pm25_islamabad.csv',
+              ('islamabad', 'AirNow'): 'openaq_airnow_islamabad_1343270.csv', ('peshawar', 'AirNow'): 'openaq_pm25_peshawar.csv'}
+
+
+def stuck_days(name):
+    """{day: (hours, mean)} recomputed without stuck hours, for days that had any; None if the hourly file is missing.
+    Hours are labelled by their start, in Pakistan time (this reproduces long-record.json's daily means exactly)."""
+    p = RESEARCH_RAW / name if name else None
+    if not p or not p.exists():
+        return None
+    by = {}
+    with open(p, encoding='utf-8') as f:
+        for row in csv.DictReader(f):
+            v = row.get('pm25') or row.get('value')
+            if v in ('', None):
+                continue
+            day = (dt.datetime.fromisoformat(row[next(k for k in row if k.startswith('time') or k.startswith('date'))]) + dt.timedelta(hours=5)).date().isoformat()
+            by.setdefault(day, []).append(float(v))
+    out = {}
+    for day, vs in by.items():
+        if any(x >= STUCK for x in vs):
+            ok = [x for x in vs if x < STUCK]
+            out[day] = (len(ok), sum(ok) / len(ok) if ok else None)
+    return out
+
+
 def r1(v):
     return None if v is None else round(v, 1)
 
@@ -228,15 +257,25 @@ def main():
     print('PAQI history QC states:', sorted(qc_seen))
 
     # ---------- history: US reference monitors (daily, with hours) ----------
+    # The BAM monitors report 985 µg/m³, their ceiling, when stuck (Peshawar read 985.0 for most of 30 Sep to 3 Oct 2023).
+    # Where the hourly record is on disk, a day with stuck hours is recomputed from its other hours (kept only with
+    # at least 18); without it, a day whose mean is at the ceiling is dropped.
     lr = read(FULL / 'long-record.json')['stations']
+    stuck_fixed = []
     for rid, r in REF.items():
         for city, prov in r['src']:
             s = next((x for x in lr if x['city'] == city and x['provider'] == prov), None)
             if not s:
                 continue
+            fixed = stuck_days(REF_HOURLY.get((city, prov)))
             for day, hours, v in s['days']:
+                if fixed is not None and day in fixed:
+                    hours, v = fixed[day]; stuck_fixed.append((rid, day, hours, v))
+                elif fixed is None and v is not None and v >= STUCK:
+                    stuck_fixed.append((rid, day, 0, None)); continue
                 if hours >= MIN_REF and v is not None and day not in daily.get(rid, {}):
                     daily.setdefault(rid, {})[day] = r1(v); counts.setdefault(rid, {})[day] = hours
+    print('US monitor days with stuck hours (recomputed or dropped):', stuck_fixed)
 
     # ---------- OpenAQ archive: PAQI monitors as republished by OpenAQ (provider "Hawanama", from Nov 2025) ----------
     # The same monitors and the same hourly values as PAQI's own history (checked hour by hour), so they fill

@@ -104842,7 +104842,7 @@ day,monitor_id,monitor,network,city,district_id,pm25_daily_mean,readings
 2022-08-28,us-peshawar,US Consulate Peshawar,us,Peshawar,025,34.4,22
 2022-08-29,us-peshawar,US Consulate Peshawar,us,Peshawar,025,48.9,24
 2022-08-30,us-peshawar,US Consulate Peshawar,us,Peshawar,025,45.9,24
-2022-08-31,us-peshawar,US Consulate Peshawar,us,Peshawar,025,91.6,24
+2022-08-31,us-peshawar,US Consulate Peshawar,us,Peshawar,025,52.7,23
 2022-09-01,us-peshawar,US Consulate Peshawar,us,Peshawar,025,53.1,22
 2022-09-02,us-peshawar,US Consulate Peshawar,us,Peshawar,025,56.7,24
 2022-09-03,us-peshawar,US Consulate Peshawar,us,Peshawar,025,56.9,24
@@ -104914,7 +104914,7 @@ day,monitor_id,monitor,network,city,district_id,pm25_daily_mean,readings
 2022-11-18,us-peshawar,US Consulate Peshawar,us,Peshawar,025,100.5,24
 2022-11-19,us-peshawar,US Consulate Peshawar,us,Peshawar,025,134.9,24
 2022-11-20,us-peshawar,US Consulate Peshawar,us,Peshawar,025,67.2,24
-2022-11-21,us-peshawar,US Consulate Peshawar,us,Peshawar,025,121.6,24
+2022-11-21,us-peshawar,US Consulate Peshawar,us,Peshawar,025,84.0,23
 2022-11-22,us-peshawar,US Consulate Peshawar,us,Peshawar,025,84.2,24
 2022-11-24,us-peshawar,US Consulate Peshawar,us,Peshawar,025,147.4,19
 2022-11-25,us-peshawar,US Consulate Peshawar,us,Peshawar,025,151.3,24
@@ -105018,8 +105018,6 @@ day,monitor_id,monitor,network,city,district_id,pm25_daily_mean,readings
 2023-04-23,us-peshawar,US Consulate Peshawar,us,Peshawar,025,41.7,19
 2023-04-24,us-peshawar,US Consulate Peshawar,us,Peshawar,025,38.0,22
 2023-04-26,us-peshawar,US Consulate Peshawar,us,Peshawar,025,25.2,19
-2023-04-27,us-peshawar,US Consulate Peshawar,us,Peshawar,025,350.2,18
-2023-04-28,us-peshawar,US Consulate Peshawar,us,Peshawar,025,464.8,24
 2023-04-29,us-peshawar,US Consulate Peshawar,us,Peshawar,025,47.5,24
 2023-04-30,us-peshawar,US Consulate Peshawar,us,Peshawar,025,62.8,24
 2023-05-01,us-peshawar,US Consulate Peshawar,us,Peshawar,025,49.3,24
@@ -105095,7 +105093,7 @@ day,monitor_id,monitor,network,city,district_id,pm25_daily_mean,readings
 2023-07-10,us-peshawar,US Consulate Peshawar,us,Peshawar,025,25.5,24
 2023-07-11,us-peshawar,US Consulate Peshawar,us,Peshawar,025,39.6,24
 2023-07-12,us-peshawar,US Consulate Peshawar,us,Peshawar,025,51.0,24
-2023-07-13,us-peshawar,US Consulate Peshawar,us,Peshawar,025,69.9,24
+2023-07-13,us-peshawar,US Consulate Peshawar,us,Peshawar,025,30.1,23
 2023-07-15,us-peshawar,US Consulate Peshawar,us,Peshawar,025,50.6,20
 2023-07-16,us-peshawar,US Consulate Peshawar,us,Peshawar,025,52.7,24
 2023-07-17,us-peshawar,US Consulate Peshawar,us,Peshawar,025,46.6,24
@@ -105172,11 +105170,7 @@ day,monitor_id,monitor,network,city,district_id,pm25_daily_mean,readings
 2023-09-26,us-peshawar,US Consulate Peshawar,us,Peshawar,025,47.2,24
 2023-09-27,us-peshawar,US Consulate Peshawar,us,Peshawar,025,81.0,24
 2023-09-28,us-peshawar,US Consulate Peshawar,us,Peshawar,025,102.0,24
-2023-09-29,us-peshawar,US Consulate Peshawar,us,Peshawar,025,150.3,24
-2023-09-30,us-peshawar,US Consulate Peshawar,us,Peshawar,025,985.0,24
-2023-10-01,us-peshawar,US Consulate Peshawar,us,Peshawar,025,985.0,24
-2023-10-02,us-peshawar,US Consulate Peshawar,us,Peshawar,025,985.0,24
-2023-10-03,us-peshawar,US Consulate Peshawar,us,Peshawar,025,637.0,24
+2023-09-29,us-peshawar,US Consulate Peshawar,us,Peshawar,025,31.0,21
 2023-10-04,us-peshawar,US Consulate Peshawar,us,Peshawar,025,94.0,24
 2023-10-05,us-peshawar,US Consulate Peshawar,us,Peshawar,025,103.4,24
 2023-10-06,us-peshawar,US Consulate Peshawar,us,Peshawar,025,98.5,24
