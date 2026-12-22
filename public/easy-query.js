@@ -7,15 +7,32 @@ export const SMOG_DAY = 75; // a daily average above Pakistan's 24-hour limit, �
 
 // ---------- Places ----------
 // Karachi neighbourhoods named instead of a district (only names that are Karachi's alone).
-const AREAS = [['clifton', '150'], ['gulistan-e-johar', '146'], ['orangi', '147']];
-// Urdu names of the larger districts, mapped to their English names.
-const UR_PLACES = {
+const AREAS = [['clifton', '150'], ['lyari', '150'], ['gulistan-e-johar', '146'], ['gulshan-e-iqbal', '146'],
+  ['nazimabad', '149'], ['orangi', '147'], ['landhi', '154']];
+// Short and older names people use, mapped to the district names.
+const ALIASES = {
+  'di khan': 'dera ismail khan', 'd.i. khan': 'dera ismail khan', 'd i khan': 'dera ismail khan',
+  'dg khan': 'dera ghazi khan', 'd.g. khan': 'dera ghazi khan', 'd g khan': 'dera ghazi khan',
+  'ry khan': 'rahim yar khan', 'pindi': 'rawalpindi', 'isb': 'islamabad', 'khi': 'karachi', 'lhr': 'lahore',
+  'nawabshah': 'shaheed benazirabad', 'umerkot': 'umer kot', 'mirpurkhas': 'mirpur khas',
+};
+// Urdu names of the larger districts, mapped to their English names (the chat and the search box).
+export const UR_PLACES = {
   'لاہور': 'lahore', 'کراچی': 'karachi', 'اسلام آباد': 'islamabad', 'پشاور': 'peshawar', 'راولپنڈی': 'rawalpindi',
   'فیصل آباد': 'faisalabad', 'ملتان': 'multan', 'کوئٹہ': 'quetta', 'گوجرانوالہ': 'gujranwala', 'سیالکوٹ': 'sialkot',
   'حیدرآباد': 'hyderabad', 'سکھر': 'sukkur', 'بہاولپور': 'bahawalpur', 'سرگودھا': 'sargodha', 'شیخوپورہ': 'sheikhupura',
   'قصور': 'kasur', 'ایبٹ آباد': 'abbottabad', 'مردان': 'mardan', 'گجرات': 'gujrat', 'ساہیوال': 'sahiwal',
   'رحیم یار خان': 'rahim yar khan', 'ڈیرہ غازی خان': 'dera ghazi khan', 'لاڑکانہ': 'larkana', 'گلگت': 'gilgit',
   'مظفرآباد': 'muzaffarabad', 'نارووال': 'narowal', 'جہلم': 'jhelum', 'اٹک': 'attock', 'بنوں': 'bannu', 'سوات': 'swat',
+  'اوکاڑہ': 'okara', 'چکوال': 'chakwal', 'خانیوال': 'khanewal', 'وہاڑی': 'vehari', 'پاکپتن': 'pakpattan', 'بھکر': 'bhakkar',
+  'میانوالی': 'mianwali', 'خوشاب': 'khushab', 'جھنگ': 'jhang', 'چنیوٹ': 'chiniot', 'حافظ آباد': 'hafizabad',
+  'ننکانہ صاحب': 'nankana sahib', 'مظفر گڑھ': 'muzaffargarh', 'لیہ': 'layyah', 'راجن پور': 'rajanpur', 'لودھراں': 'lodhran',
+  'بہاولنگر': 'bahawalnagar', 'منڈی بہاؤالدین': 'mandi bahauddin', 'ٹوبہ ٹیک سنگھ': 'toba tek singh',
+  'نوشہرہ': 'nowshera', 'صوابی': 'swabi', 'چارسدہ': 'charsadda', 'کوہاٹ': 'kohat', 'مانسہرہ': 'mansehra', 'ہری پور': 'haripur',
+  'ڈیرہ اسماعیل خان': 'dera ismail khan', 'دادو': 'dadu', 'بدین': 'badin', 'ٹھٹہ': 'thatta', 'خیرپور': 'khairpur',
+  'گھوٹکی': 'ghotki', 'جیکب آباد': 'jacobabad', 'شکارپور': 'shikarpur', 'سانگھڑ': 'sanghar', 'میرپور خاص': 'mirpur khas',
+  'گوادر': 'gwadar', 'خضدار': 'khuzdar', 'سبی': 'sibi', 'ژوب': 'zhob', 'چمن': 'chaman', 'سکردو': 'skardu', 'ہنزہ': 'hunza',
+  'میرپور': 'mirpur', 'کوٹلی': 'kotli', 'کورنگی': 'korangi', 'ملیر': 'malir', 'کیماڑی': 'keamari',
 };
 export const PROVINCES = {
   punjab: 'Punjab', sindh: 'Sindh', 'khyber pakhtunkhwa': 'Khyber Pakhtunkhwa', kpk: 'Khyber Pakhtunkhwa', kp: 'Khyber Pakhtunkhwa',
@@ -29,10 +46,11 @@ const wordRe = name => new RegExp('(^|[^a-z\\u0600-\\u06ff])' + esc(name) + '([^
 // Every district, Karachi neighbourhood and province named in `q` (lower-case), in the order they appear.
 export async function placesIn(q, current) {
   const names = await placeNames(), byName = new Map(names);
-  const all = [...names, ...AREAS, ...Object.entries(UR_PLACES).map(([u, en]) => [u, byName.get(en)]).filter(x => x[1])]
+  const all = [...names, ...AREAS, ...Object.entries({ ...UR_PLACES, ...ALIASES }).map(([u, en]) => [u, byName.get(en)]).filter(x => x[1])]
     .sort((a, b) => b[0].length - a[0].length);
   let rest = q;
   const found = [], provinces = [];
+  let karachi = false; // the city was named, not one of its districts
   // Provinces first, but not where a district has the same words ("Gilgit" stays a district).
   for (const [name, prov] of Object.entries(PROVINCES).sort((a, b) => b[0].length - a[0].length)) {
     const re = wordRe(name);
@@ -45,18 +63,56 @@ export async function placesIn(q, current) {
     const re = wordRe(name);
     let m;
     while ((m = rest.match(re))) {
-      const pick = name === 'karachi' && isKarachi(current) ? current : id; // "Karachi" is seven districts
+      const city = ['karachi', 'khi', 'کراچی'].includes(name);
+      if (city) karachi = true;
+      const pick = city && isKarachi(current) ? current : id; // "Karachi" is seven districts
       if (!found.some(f => f.id === pick)) found.push({ id: pick, at: m.index });
       rest = rest.replace(re, '$1 $2');
     }
   }
-  return { ids: found.sort((a, b) => a.at - b.at).map(f => f.id), provinces: provinces.map(p => p.prov), rest };
+  return { ids: found.sort((a, b) => a.at - b.at).map(f => f.id), provinces: provinces.map(p => p.prov), rest, karachi };
+}
+
+// ---------- Places the archive does not have ----------
+// "How was Paris on 4 Dec?" must not be answered with the district that happens to be selected. `rest` is the
+// question with every known place removed; a word left where a place belongs is returned, with the nearest
+// district name when it looks like a misspelling.
+const NOT_PLACES = new Set(('a an the it its this that these those there here my our your his her their me you we us i he she they all any each every some most more ' +
+  'today yesterday tomorrow now then ever last next past previous first second week weeks month months year years day days date time times ' +
+  'winter winters summer spring autumn fall season seasons smog air pollution aqi pm pm2 pollutants level levels quality weather data archive site map maps forecast forecasts ' +
+  'morning afternoon evening night noon midnight hour hours bad good safe clean dirty worse worst best high low average general total terms urdu english ' +
+  'pakistan country district districts city cities town area areas place places region province provinces monitor monitors sensor sensors ' +
+  'and or on in at of for from to with than during between over under before after since until about compared compare versus vs was were is are be do did does ' +
+  'how what when where why who which many much often long far accurate reliable right wrong outside outdoors indoors going not no yes please same different usual normal expected before ' +
+  'january february march april may june july august september october november december jan feb mar apr jun jul aug sep sept oct nov dec').split(' '));
+const nearWord = (a, b) => { // edit distance, for spelling suggestions
+  let row = Array.from({ length: b.length + 1 }, (_, i) => i);
+  for (let i = 1; i <= a.length; i++) {
+    const next = [i];
+    for (let j = 1; j <= b.length; j++) next[j] = Math.min(next[j - 1] + 1, row[j] + 1, row[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    row = next;
+  }
+  return row[b.length];
+};
+export async function unknownPlace(rest, comparing = false) {
+  const spots = [/\b(?:in|at|near|around)\s+([a-z][a-z' -]*)/g, /^(?:how|what)\s+(?:was|is|were|are|about)\s+([a-z][a-z' -]*)/g, /^and\s+([a-z][a-z' -]*)/g];
+  if (comparing) spots.push(/\b(?:and|with|vs|versus|than|to|compare)\s+(?=([a-z][a-z' -]*))/g);
+  for (const re of spots) for (const m of rest.matchAll(re)) {
+    const words = [];
+    for (const w of m[1].split(/\s+/)) { if (!w || NOT_PLACES.has(w.replace(/'s$/, '')) || words.length === 3) break; words.push(w); }
+    const name = words.join(' ').replace(/'s$/, '');
+    if (name.length < 3) continue;
+    const best = (await placeNames()).map(([n]) => [n, nearWord(name, n)]).sort((a, b) => a[1] - b[1])[0];
+    return { name, like: best && best[1] <= (name.length < 6 ? 1 : 2) ? best[0] : null };
+  }
+  return null;
 }
 
 // ---------- Dates and periods ----------
 const MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
 const monthOf = w => { const i = MONTHS.indexOf((w || '').slice(0, 3)); return i >= 0 && /^[a-z]+$/.test(w) && (w.length === 3 || 'january february march april may june july august september october november december sept'.split(' ').includes(w)) ? i : UR_MONTHS.indexOf(w); };
 const ymd = (y, m, d) => `${y}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+const realDay = (y, m, d) => m >= 0 && m < 12 && d >= 1 && d <= new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
 const monthEnd = (y, m) => ymd(y, m, new Date(Date.UTC(y, m + 1, 0)).getUTCDate());
 const winter = y => [ymd(y, 10, 1), monthEnd(y + 1, 1)]; // November to February
 const W = '([a-z]+|[\\u0600-\\u06ff]+)';
@@ -64,15 +120,41 @@ const W = '([a-z]+|[\\u0600-\\u06ff]+)';
 // The day or period a question names: {from, to, named}. Without one, the chosen day (named: false).
 export async function periodIn(q0, day) {
   const a = await archive();
-  const clamp = (f, t) => ({ from: f < a.first ? a.first : f, to: t > a.last ? a.last : t, named: true });
+  // problem: 'outside' (nothing of it is in the archive) or 'invalid' (31 February): the chat says so.
+  const clamp = (f0, t0) => {
+    const [f, t] = f0 <= t0 ? [f0, t0] : [t0, f0];
+    if (t < a.first || f > a.last) return { from: f, to: t, named: true, problem: 'outside' };
+    return { from: f < a.first ? a.first : f, to: t > a.last ? a.last : t, named: true };
+  };
+  const invalid = { from: day, to: day, named: true, problem: 'invalid' };
+  const isoDay = s => realDay(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(8));
   const Y = +day.slice(0, 4), M = +day.slice(5, 7) - 1;
   const q = q0.replace(/[,،]/g, ' '); // English and Urdu commas ("20 دسمبر، 2025", as the site writes dates)
   let m;
-  if ((m = q.match(/\b(20\d\d-\d\d-\d\d)\b.*?\b(?:to|and|until|till|-)\s+(20\d\d-\d\d-\d\d)\b/))) return clamp(m[1], m[2]);
-  if ((m = q.match(/\b(20\d\d-\d\d-\d\d)\b/))) return clamp(m[1], m[1]);
+  if ((m = q.match(/\b(20\d\d-\d\d-\d\d)\b.*?\b(?:to|and|until|till|-)\s+(20\d\d-\d\d-\d\d)\b/))) return isoDay(m[1]) && isoDay(m[2]) ? clamp(m[1], m[2]) : invalid;
+  if ((m = q.match(/\b(20\d\d-\d\d-\d\d)\b/))) return isoDay(m[1]) ? clamp(m[1], m[1]) : invalid;
+  // "4/12/2025": day first, as dates are written in Pakistan; month first only when the other way is impossible.
+  if ((m = q.match(/(?:^|\D)(\d{1,2})[/.-](\d{1,2})[/.-](20\d\d)(?!\d)/))) {
+    let [dd, mm] = [+m[1], +m[2]]; const y = +m[3];
+    if (mm > 12 && dd <= 12) [dd, mm] = [mm, dd];
+    if (!realDay(y, mm - 1, dd)) return invalid;
+    return clamp(ymd(y, mm - 1, dd), ymd(y, mm - 1, dd));
+  }
+  // "25 nov to 5 dec 2025", "between 25 nov and 5 dec 2025", "nov 25 to dec 5 2025"
+  const D = '(\\d{1,2})(?:st|nd|rd|th)?', YR = '(?:\\s+(20\\d\\d))?', TO = '\\s*(to|until|till|through|and|-|–|سے)\\s*';
+  for (const [k, re] of [new RegExp(D + '\\s+(?:of\\s+)?' + W + YR + TO + D + '\\s+(?:of\\s+)?' + W + YR, 'u'),
+    new RegExp(W + '\\s+' + D + YR + TO + W + '\\s+' + D + YR, 'u')].entries()) {
+    const x = q.match(re); if (!x) continue;
+    const [d1, w1, d2, w2] = k === 0 ? [x[1], x[2], x[5], x[6]] : [x[2], x[1], x[6], x[5]], m1 = monthOf(w1), m2 = monthOf(w2);
+    if (m1 < 0 || m2 < 0 || (x[4] === 'and' && !/\bbetween\b/.test(q))) continue;
+    const y2 = +(x[7] || (x[3] ? +x[3] + (m1 > m2 ? 1 : 0) : Y)), y1 = +(x[3] || (m1 > m2 ? y2 - 1 : y2));
+    if (!realDay(y1, m1, +d1) || !realDay(y2, m2, +d2)) return invalid;
+    return clamp(ymd(y1, m1, +d1), ymd(y2, m2, +d2));
+  }
   // "between 1 and 15 january 2026", "from 3 to 9 dec 2025", "1-15 jan 2026"
   if ((m = q.match(new RegExp('(\\d{1,2})(?:st|nd|rd|th)?\\s*(?:and|to|until|till|-|سے)\\s*(\\d{1,2})(?:st|nd|rd|th)?\\s+(?:of\\s+)?' + W + '(?:\\s+(20\\d\\d))?', 'u'))) && monthOf(m[3]) >= 0) {
     const mi = monthOf(m[3]), y = +(m[4] || Y);
+    if (!realDay(y, mi, +m[1])) return invalid;
     return clamp(ymd(y, mi, +m[1]), ymd(y, mi, Math.min(+m[2], +monthEnd(y, mi).slice(8))));
   }
   // one day: "4 dec 2021", "dec 4 2021", "4 دسمبر 2021"
@@ -80,7 +162,8 @@ export async function periodIn(q0, day) {
     new RegExp(W + '\\s+(\\d{1,2})(?:st|nd|rd|th)?(?:\\s+(20\\d\\d))?(?![\\d])', 'u')].entries()) {
     const x = q.match(re); if (!x) continue;
     const [dd, ww] = k === 0 ? [x[1], x[2]] : [x[2], x[1]], mi = monthOf(ww);
-    if (mi < 0 || +dd < 1 || +dd > 31) continue;
+    if (mi < 0) continue;
+    if (!realDay(+(x[3] || Y), mi, +dd)) return invalid;
     const d = ymd(+(x[3] || Y), mi, +dd);
     return clamp(d, d);
   }
@@ -90,6 +173,16 @@ export async function periodIn(q0, day) {
   }
   if (/\b(last|previous|past)\s+winter\b|پچھلی سردی|پچھلی سردیوں/.test(q)) { const s = M >= 10 ? Y - 1 : Y - 1 - (M <= 1 ? 1 : 0); return clamp(...winter(s)); }
   if (/\bthis winter\b|اس سردی|ان سردیوں/.test(q)) { const s = M >= 10 ? Y : M <= 1 ? Y - 1 : Y - 1; return clamp(...winter(s)); }
+  // several months: "january to march 2025", "between november 2024 and february 2025"
+  for (const x of q.matchAll(new RegExp(W + YR + TO + W + YR, 'gu'))) {
+    const m1 = monthOf(x[1]), m2 = monthOf(x[4]);
+    if (m1 < 0 || m2 < 0 || (x[3] === 'and' && !/\bbetween\b/.test(q))) continue;
+    const y2 = +(x[5] || (x[2] ? +x[2] + (m1 > m2 ? 1 : 0) : Y)), y1 = +(x[2] || (m1 > m2 ? y2 - 1 : y2));
+    return clamp(ymd(y1, m1, 1), monthEnd(y2, m2));
+  }
+  // several years: "2023 to 2025"
+  if ((m = q.match(/(?:^|\D)(20[12]\d)\s*(to|until|till|through|and|-|–|سے)\s*(20[12]\d)(?:\D|$)/)) && (m[2] !== 'and' || /\bbetween\b/.test(q)))
+    return clamp(`${m[1]}-01-01`, `${m[3]}-12-31`);
   // a month: "january 2025", "in jan", "جنوری 2025"
   // (an English month counts with a year after it or "in/during/of/for" before it, so "may" alone is a verb)
   for (const x of q.matchAll(new RegExp('(?:\\b(in|during|of|for|over)\\s+)?' + W + '(?:\\s+(20\\d\\d))?', 'gu'))) {
@@ -100,10 +193,13 @@ export async function periodIn(q0, day) {
   }
   // a year: "in 2023", "2023 میں"
   if ((m = q.match(/(?:^|\D)(20[12]\d)(?:\D|$)/))) return clamp(`${m[1]}-01-01`, `${m[1]}-12-31`);
+  // the whole archive
+  if (/\b(ever|all[- ]time|on record|since 2018|all years|every year)\b/.test(q)) return clamp(a.first, a.last);
   // relative to the chosen day
   if (/\b(today|that day|this day)\b|آج/.test(q)) return clamp(day, day);
-  if (/\byesterday\b|the day before\b/.test(q)) { const d = addDays(day, -1); return clamp(d, d); }
-  if ((m = q.match(/\b(?:last|past|previous)\s+(\d{1,3})\s+days\b/))) return clamp(addDays(day, -(+m[1] - 1)), day);
+  if (/\byesterday\b|the day before\b|گزشتہ روز/.test(q) || (/(^|\s)کل(\s|$)/.test(q) && /تھ[اےی]/.test(q))) { const d = addDays(day, -1); return clamp(d, d); }
+  if ((m = q.match(/\b(?:last|past|previous)\s+(\d{1,3})\s+(day|week|month)s?\b/)))
+    return clamp(addDays(day, -(+m[1] * { day: 1, week: 7, month: 30 }[m[2]] - 1)), day);
   if (/\b(last|past|previous)\s+week\b|\bweek before\b|پچھلے ہفتے/.test(q)) return clamp(addDays(day, -7), addDays(day, -1));
   if (/\b(last|previous)\s+month\b|پچھلے مہینے/.test(q)) { const y = M === 0 ? Y - 1 : Y, mi = (M + 11) % 12; return clamp(ymd(y, mi, 1), monthEnd(y, mi)); }
   if (/\bthis month\b|اس مہینے/.test(q)) return clamp(ymd(Y, M, 1), monthEnd(Y, M));
@@ -130,6 +226,14 @@ export async function districtSeries(id, from, to) {
   return out;
 }
 
+// The month with the highest average (months with at least 15 days of data), for longer periods.
+function worstMonth(s) {
+  const by = new Map();
+  for (const x of s) { const k = x.day.slice(0, 7), a = by.get(k) || by.set(k, { sum: 0, n: 0 }).get(k); a.sum += x.v; a.n++; }
+  const ms = [...by].filter(([, a]) => a.n >= 15).map(([k, a]) => ({ day: k + '-01', v: a.sum / a.n }));
+  return ms.length < 3 ? null : ms.reduce((p, x) => (x.v > p.v ? x : p));
+}
+
 // Average, worst and cleanest day, smog days, and what the values rest on, for one district and period.
 export async function rangeSummary(id, from, to) {
   const s = await districtSeries(id, from, to);
@@ -139,7 +243,7 @@ export async function rangeSummary(id, from, to) {
   for (const x of s) basis[x.b] = (basis[x.b] || 0) + 1;
   const worst = s.reduce((p, x) => (x.v > p.v ? x : p)), best = s.reduce((p, x) => (x.v < p.v ? x : p));
   return { id, from, to, total, n: s.length, mean: s.reduce((t, x) => t + x.v, 0) / s.length,
-    worst: { day: worst.day, v: worst.v }, best: { day: best.day, v: best.v }, smog: s.filter(x => x.v > SMOG_DAY).length, basis };
+    worstMonth: worstMonth(s), worst: { day: worst.day, v: worst.v }, best: { day: best.day, v: best.v }, smog: s.filter(x => x.v > SMOG_DAY).length, basis };
 }
 
 // Every district's average over the period, in one pass over each year file: Map id -> {mean, n}.

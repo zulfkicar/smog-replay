@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Smog Replay</title>
 <meta name="description" content="Smog levels in Pakistan, 2018 to 2026, by district and monitor: a research archive with the data to download.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="Smog Replay">
+<meta property="og:description" content="Daily PM2.5 smog levels in Pakistan's districts, 2018 to 2026: a map, a chat in English and Urdu, and the data to download.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://zulfkicar.github.io/smog-replay/">
 <link rel="stylesheet" href="easy.css">
 </head>
 <body class="app">
@@ -57,6 +62,15 @@
     </main>
   </div>
 </div>
-<script type="module" src="easy-home.js"></script>
+<noscript>This site needs JavaScript. / اس سائٹ کے لیے جاوا اسکرپٹ فعال کریں۔</noscript>
+<script>
+// A script that does not load cannot report itself: offer a reload instead of "Loading…" for ever.
+function scriptFailed() {
+  var c = document.getElementById('dcard');
+  c.innerHTML = '<div class="failed" role="alert"><p>The site did not load fully. / سائٹ مکمل لوڈ نہیں ہوئی۔</p><button class="btn" type="button">Try again / دوبارہ کوشش کریں</button></div>';
+  c.querySelector('button').onclick = function () { location.reload(); };
+}
+</script>
+<script type="module" src="easy-home.js" onerror="scriptFailed()"></script>
 </body>
 </html>

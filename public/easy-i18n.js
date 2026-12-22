@@ -19,6 +19,18 @@ export function setLang(l) {
 }
 
 const EN = {
+  'load.fail': 'Part of the archive did not load. Check your connection and try again.',
+  'load.retry': 'Try again',
+  'near.outside': 'You seem to be outside Pakistan. Type a district instead.',
+  'dl.rows': '{n} rows',
+  'dl.mb': '{mb} MB',
+  'a.range.worstmonth': 'Worst month: {month} (average)',
+  'a.period.invalid': 'That date does not exist. Please check the day and month.',
+  'a.period.outside': 'The archive has nothing for {per}. It covers {from} to {to}.',
+  'a.place.unknown': 'I don\'t know "{x}". This archive covers the districts of Pakistan.',
+  'a.place.like': 'I don\'t know "{x}". Did you mean this?',
+  'a.karachi': 'Karachi is seven districts. This answer is for {d}.',
+  'a.fixed': 'This is a fixed archive that ends on {end}, so it has no current readings. Showing {day}.',
   'u.why': 'the air that day, and why',
   'ai.reload': '✦ Reload the page to try AI again',
   'u.compare': 'a comparison',
@@ -84,7 +96,7 @@ const EN = {
   'a.rankp': 'Worst on average{where}, {per}: {a}, then {b}.',
   'a.trend': 'The monitor networks changed over the years, so a difference between years is not by itself a trend.',
   'a.basis': 'Data on {n} of {total} days: {m} measured, {e} model estimate, {l} low-cost sensors.',
-  'a.range.none': 'No data for {d} in {per}.',
+  'a.range.none': 'No data for {d}, {per}.',
   'a.range.smog': '{smog} of those {n} days were smog days (a daily average above 75 µg/m³).',
   'a.range.bestday': 'Cleanest day: {day}',
   'a.range.worstday': 'Worst day: {day}',
@@ -214,6 +226,18 @@ const EN = {
 };
 
 const UR = {
+  'load.fail': 'ریکارڈ کا کچھ حصہ لوڈ نہیں ہوا۔ انٹرنیٹ دیکھ کر دوبارہ کوشش کریں۔',
+  'load.retry': 'دوبارہ کوشش کریں',
+  'near.outside': 'آپ پاکستان سے باہر معلوم ہوتے ہیں۔ ضلع کا نام لکھیں۔',
+  'dl.rows': '⁦{n}⁩ قطاریں',
+  'dl.mb': '⁦{mb} MB⁩',
+  'a.range.worstmonth': 'سب سے برا مہینہ: {month} (اوسط)',
+  'a.period.invalid': 'یہ تاریخ موجود نہیں۔ دن اور مہینہ دوبارہ دیکھیں۔',
+  'a.period.outside': 'ریکارڈ میں {per} کا ڈیٹا نہیں۔ ریکارڈ {from} سے {to} تک ہے۔',
+  'a.place.unknown': 'مجھے "{x}" نہیں ملا۔ اس ریکارڈ میں صرف پاکستان کے اضلاع ہیں۔',
+  'a.place.like': 'مجھے "{x}" نہیں ملا۔ کیا آپ کا مطلب یہ تھا؟',
+  'a.karachi': 'کراچی میں سات اضلاع ہیں۔ یہ جواب {d} کا ہے۔',
+  'a.fixed': 'یہ ریکارڈ {end} پر ختم ہوتا ہے، اس میں موجودہ ریڈنگز نہیں۔ یہ {day} کی معلومات ہیں۔',
   'u.why': 'اس دن کی ہوا، اور کیوں',
   'ai.reload': '✦ AI دوبارہ آزمانے کے لیے صفحہ ری لوڈ کریں',
   'u.compare': 'موازنہ',

@@ -7,6 +7,7 @@ import { $, el, fmt, listSearch } from './easy-ui.js';
 import { districtMap } from './easy-districts-map.js';
 import { setupAsk } from './easy-ask.js';
 import { t, LANG, RTL, setLang, province, iso } from './easy-i18n.js';
+import { UR_PLACES } from './easy-query.js';
 
 // ---------- language ----------
 document.documentElement.lang = LANG; document.documentElement.dir = RTL ? 'rtl' : 'ltr';
@@ -19,37 +20,63 @@ for (const b of document.querySelectorAll('[data-lang]')) {
   b.setAttribute('aria-label', t('lang.label')); b.onclick = () => setLang(LANG === 'ur' ? 'en' : 'ur');
 }
 
+// Shown wherever an archive file did not load.
+const failed = retry => el('div', { className: 'failed', role: 'alert' }, el('p', { textContent: t('load.fail') }),
+  el('button', { className: 'btn', type: 'button', textContent: t('load.retry'), onclick: retry }));
+
 // ---------- state: district, day, monitor (URL ?d= &day= &m=, then the last choice) ----------
-const A = await archive();
-const { list, byId } = await districts();
+const [A, { list, byId }] = await Promise.all([archive(), districts()]).catch(err => {
+  $('#dcard').replaceChildren(failed(() => location.reload())); $('#dmap').replaceChildren();
+  throw err;
+});
 const params = new URLSearchParams(location.search);
 const saved = k => { try { return localStorage.getItem('easy.' + k); } catch { return null; } };
-const valid = x => /^\d{4}-\d{2}-\d{2}$/.test(x || '') && x >= A.first && x <= A.last;
-let districtId = [params.get('d'), saved('district'), '044'].find(id => id && byId.has(id));
+const valid = x => /^\d{4}-\d{2}-\d{2}$/.test(x || '') && x >= A.first && x <= A.last
+  && new Date(x + 'T00:00:00Z').getTime() > 0 && new Date(x + 'T00:00:00Z').toISOString().slice(0, 10) === x; // not 31 February
+let districtId = [params.get('d'), A.stations[params.get('m')]?.d, saved('district'), '044'].find(id => id && byId.has(id));
 let day = [params.get('day'), A.default_day].find(valid);
 let monitorId = [params.get('m')].find(id => id && A.stations[id]?.d === districtId) || null;
 let city = monitorId ? A.stations[monitorId].c : '';
-function remember() {
+let cityChosen = false; // picked in the filter, so it stays when a monitor is closed
+// A new district or monitor is a step Back returns to; a new day replaces the current step.
+function remember(step = false) {
   try { localStorage.setItem('easy.district', districtId); } catch {}
   const u = new URL(location.href);
   u.searchParams.set('d', districtId); u.searchParams.set('day', day);
   if (monitorId) u.searchParams.set('m', monitorId); else u.searchParams.delete('m');
-  history.replaceState(null, '', u);
+  if (u.href !== location.href) history[step ? 'pushState' : 'replaceState'](null, '', u);
+  setTitle();
 }
 $('#snapshot').textContent = t('snapshot', { from: shortDay(A.first), to: shortDay(A.last) });
 
 // ---------- views ----------
 const ask = setupAsk({ getDistrict: () => districtId, getDay: () => day,
   pick: id => pick(id, { zoom: true }), pickDay: x => setDay(x), pickMonitor: id => { pickMonitor(id); location.hash = 'districts'; }, mount: $('#v-ask') });
+const viewNow = () => (['#ask', '#data'].includes(location.hash) ? location.hash.slice(1) : 'districts');
+function setTitle() {
+  const view = viewNow(), place = monitorId ? A.stations[monitorId].n : byId.get(districtId).name;
+  document.title = (view === 'districts' ? place + ' · ' + shortDay(day) : t('nav.' + view)) + ' · Smog Replay';
+}
 function showView() {
-  const view = ['#ask', '#data'].includes(location.hash) ? location.hash.slice(1) : 'districts';
+  const view = viewNow();
   for (const v of ['districts', 'ask', 'data']) $('#v-' + v).hidden = v !== view;
   $('#viewtitle').textContent = t('nav.' + view);
-  document.querySelectorAll('[data-view]').forEach(a => a.toggleAttribute('aria-current', a.dataset.view === view));
+  document.querySelectorAll('[data-view]').forEach(a => (a.dataset.view === view ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
+  setTitle();
   if (view === 'ask') ask.open();
   if (view === 'data') buildData();
 }
 addEventListener('hashchange', showView);
+addEventListener('popstate', () => { // Back and Forward: show the district, monitor and day of that step
+  const q = new URLSearchParams(location.search), d = q.get('d'), m = q.get('m'), x = q.get('day');
+  const nextDistrict = byId.has(d) ? d : districtId, nextMonitor = A.stations[m]?.d === nextDistrict ? m : null, nextDay = valid(x) ? x : day;
+  if (nextDistrict === districtId && nextMonitor === monitorId && nextDay === day) return;
+  const newDay = nextDay !== day;
+  districtId = nextDistrict; monitorId = nextMonitor; day = nextDay; dsel.value = day;
+  city = monitorId ? A.stations[monitorId].c || '' : ''; cityChosen = false;
+  search.setLabel(byId.get(districtId).name); map?.select(districtId, { zoom: !monitorId });
+  buildFilters(); renderCard(); if (map && newDay) paintMap(); paintDots(!!monitorId); ask.changed(); setTitle();
+});
 
 // ---------- small pieces ----------
 const tag = text => el('span', { className: 'tag', textContent: text });
@@ -91,7 +118,13 @@ async function jumpLink(kind, id) { // when the chosen day has no data: offer th
 
 // ---------- district card ----------
 let seq = 0;
-async function renderCard() { updateStepButtons(); return monitorId ? renderMonitor() : renderDistrict(); }
+async function renderCard() {
+  const shown = [districtId, day, monitorId].join();
+  try { updateStepButtons().catch(() => {}); await (monitorId ? renderMonitor() : renderDistrict()); } catch (err) {
+    console.error(err);
+    if (shown === [districtId, day, monitorId].join()) $('#dcard').replaceChildren(failed(() => { renderCard(); if (map) paintMap(); }));
+  }
+}
 async function renderDistrict() {
   const my = ++seq, d = byId.get(districtId), card = $('#dcard');
   const cc = CHANCE_CITY[d.id];
@@ -138,7 +171,7 @@ async function renderMonitor() {
   const top = Math.max(150, ...readings.map(r => r.v));
   const chart = readings.length ? el('div', { className: 'stripwrap' }, el('p', { className: 'small', textContent: t('mon.readings') }),
     el('div', { className: 'hours', dir: 'ltr' }, readings.map(r => el('div', { className: 'hour', title: hourLabel(r.time) + ' · ' + fmt(r.v) + ' µg/m³' },
-      el('span', { className: 'hv', textContent: fmt(r.v) }), el('i', { style: `height:${Math.max(4, 100 * r.v / top)}%;background:${level(r.v).bg}` }),
+      el('span', { className: 'hv', textContent: fmt(r.v) }), el('i', { style: `height:calc((100% - 34px) * ${Math.max(.04, r.v / top).toFixed(3)});background:${level(r.v).bg}` }),
       el('span', { className: 'hl', textContent: hourLabel(r.time) }))))) : null;
   const histNote = day < A.detailed_from && s.net === 'paqi' && v != null ? el('p', { className: 'small', textContent: t('mon.hist') }) : null;
   card.replaceChildren(...[back, head, kind, el('p', { className: 'small when', textContent: dayName(day, 'long') }), main, jump, chart, histNote,
@@ -156,16 +189,22 @@ async function buildFilters() {
     .sort((a, b) => A.stations[a].n.localeCompare(A.stations[b].n));
   fm.replaceChildren(el('option', { value: '', textContent: t('f.allmon') }), ...ids.map(id => el('option', { value: id, textContent: A.stations[id].n })));
   fm.value = ids.includes(monitorId) ? monitorId : '';
-  fc.onchange = () => { city = fc.value; monitorId = null; remember(); buildFilters(); renderCard(); paintDots(true); };
+  fc.onchange = () => { city = fc.value; cityChosen = !!city; monitorId = null; remember(); buildFilters(); renderCard(); paintDots(true); };
   fm.onchange = () => pickMonitor(fm.value || null);
 }
 
 // ---------- map ----------
 let map;
-async function paintMap() { map.paint(await dayValues(day)); paintDots(false); }
+async function paintMap() {
+  const asked = day, vals = await dayValues(asked).catch(() => new Map());
+  if (asked === day) { map.paint(vals); paintDots(false); } // a slower file for an earlier choice must not win
+}
+let dotSeq = 0;
 async function paintDots(focus) {
   if (!map) return;
-  const ms = await monitorsOn(day, m => m.district === districtId && m.lat != null && (!city || m.city === city));
+  const my = ++dotSeq;
+  const ms = await monitorsOn(day, m => m.district === districtId && m.lat != null && (!city || m.city === city)).catch(() => []);
+  if (my !== dotSeq) return;
   map.dots(ms, monitorId);
   if (focus) {
     const sel = monitorId ? ms.filter(m => m.id === monitorId) : ms;
@@ -176,14 +215,19 @@ async function paintDots(focus) {
 const dsel = $('#dsel');
 dsel.min = A.first; dsel.max = A.last; dsel.value = day;
 dsel.onchange = () => { if (valid(dsel.value)) setDay(dsel.value); else dsel.value = day; };
-async function step(dir) {
+let steps = Promise.resolve();
+const step = dir => (steps = steps.then(() => stepOne(dir)).catch(() => {})); // one after another, so quick taps all count
+async function stepOne(dir) {
   const next = monitorId ? await nextDataDay('monitor', monitorId, day, dir) : await nextDataDay('district', districtId, day, dir);
   if (next) setDay(next);
 }
 $('#dprev').onclick = () => step(-1); $('#dnext').onclick = () => step(1);
+let stepSeq = 0;
 async function updateStepButtons() {
+  const my = ++stepSeq;
   const [kind, id] = monitorId ? ['monitor', monitorId] : ['district', districtId];
   const [b, a] = await Promise.all([nextDataDay(kind, id, day, -1), nextDataDay(kind, id, day, 1)]);
+  if (my !== stepSeq) return;
   $('#dprev').disabled = !b; $('#dnext').disabled = !a;
 }
 function setDay(x) {
@@ -193,29 +237,38 @@ function setDay(x) {
 }
 
 function pick(id, { zoom = false } = {}) {
-  if (id !== districtId) { city = ''; monitorId = null; }
-  districtId = id; remember();
+  const moved = id !== districtId;
+  if (moved) { city = ''; cityChosen = false; monitorId = null; }
+  districtId = id; remember(moved);
   search.setLabel(byId.get(id).name);
   map?.select(id, { zoom });
   buildFilters(); renderCard(); paintDots(false);
   ask.changed();
 }
 function pickMonitor(id) {
-  if (id && A.stations[id]?.d && A.stations[id].d !== districtId) { districtId = A.stations[id].d; map?.select(districtId); search.setLabel(byId.get(districtId).name); city = ''; }
-  monitorId = id; if (id) city = A.stations[id].c || city;
-  remember(); buildFilters(); renderCard(); paintDots(!!id && A.stations[id].la != null);
+  if (id && A.stations[id]?.d && A.stations[id].d !== districtId) { districtId = A.stations[id].d; map?.select(districtId); search.setLabel(byId.get(districtId).name); city = ''; cityChosen = false; }
+  monitorId = id; if (id) city = A.stations[id].c || city; else if (!cityChosen) city = '';
+  remember(true); buildFilters(); renderCard(); paintDots(!!id && A.stations[id].la != null);
   if (!id) map?.select(districtId, { zoom: true });
 }
 
-const search = listSearch($('#find'), list.map(d => ({ key: d.id, label: d.name, hint: province(d.province) })), id => pick(id, { zoom: true }),
-  { near: async (la, lo) => (await nearestDistrict(la, lo))?.id, empty: t('search.none') });
+// Other names the search box accepts: Urdu names, and "Karachi" for its seven districts.
+const KARACHI = new Set(Object.keys(CHANCE_CITY).filter(id => CHANCE_CITY[id] === 'Karachi'));
+const alt = d => [...Object.entries(UR_PLACES).filter(([, en]) => en === d.name.toLowerCase()).map(([u]) => u), ...(KARACHI.has(d.id) ? ['karachi', 'کراچی'] : [])];
+const search = listSearch($('#find'), list.map(d => ({ key: d.id, label: d.name, hint: province(d.province), alt: alt(d) })), id => pick(id, { zoom: true }),
+  { near: async (la, lo) => (await nearestDistrict(la, lo))?.id, empty: t('search.none'), nearNone: t('near.outside') });
 $('#legend').replaceChildren(...LEVELS.map(l => el('span', { style: `--c:${l.bg}` }, l.word, el('small', { textContent: iso(t('legend.aqi', { r: l.aqi[0] + (l.key === 'hazardous' ? '+' : '–' + l.aqi[1]) })) }))));
 
 // ---------- data view ----------
 let dataBuilt = false;
 async function buildData() {
   if (dataBuilt) return; dataBuilt = true;
-  const idx = await load('downloads/index.json');
+  $('#v-data').replaceChildren(el('p', { className: 'loading', textContent: t('loading') }));
+  let idx;
+  try { idx = await load('downloads/index.json'); } catch (err) {
+    console.error(err); dataBuilt = false; $('#v-data').replaceChildren(failed(buildData)); return;
+  }
+  const size = b => (b < 1048576 ? t('dl.size', { kb: Math.round(b / 1024) }) : t('dl.mb', { mb: (b / 1048576).toFixed(1) }));
   $('#v-data').replaceChildren(el('div', { className: 'card datapage' },
     el('h2', { textContent: t('data.title') }),
     el('a', { href: 'warnings.html?lang=' + LANG, textContent: t('data.warnings') }),
@@ -223,7 +276,7 @@ async function buildData() {
     el('ul', { className: 'files' }, idx.files.map(f => el('li', {},
       el('a', { className: 'btn', href: 'downloads/' + f.file, download: f.file, textContent: '⤓ ' + f.file }),
       el('span', {}, t('dl.' + f.name)),
-      el('span', { className: 'small', textContent: iso(`${f.rows.toLocaleString('en-GB')} rows · ${t('dl.size', { kb: Math.round(f.bytes / 1024).toLocaleString('en-GB') })}`) })))),
+      el('span', { className: 'small', textContent: t('dl.rows', { n: f.rows.toLocaleString('en-GB') }) + ' · ' + size(f.bytes) })))),
     el('p', { className: 'small', textContent: t('data.method') }),
     el('p', { className: 'small', textContent: t('data.grids') }),
     el('p', { className: 'credit', textContent: t('data.credit') }),
@@ -232,6 +285,8 @@ async function buildData() {
 
 showView();
 pick(districtId);
-map = await districtMap($('#dmap'), { onPick: id => pick(id), selected: districtId, onPickMonitor: id => pickMonitor(id) });
+try {
+  map = await districtMap($('#dmap'), { onPick: id => pick(id), selected: districtId, onPickMonitor: id => pickMonitor(id) });
+} catch (err) { $('#dmap').replaceChildren(failed(() => location.reload())); throw err; }
 await paintMap();
 if (monitorId && A.stations[monitorId].la != null) paintDots(true);

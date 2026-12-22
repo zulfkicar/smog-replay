@@ -229,8 +229,8 @@ async function startExplorer() {
   } catch (error) {
     console.error(error);
     $('#failure').hidden = false;
-    $('#failure p').textContent = say('Cannot verify the local archive. Check the files and retry.',
-      'مقامی ریکارڈ کی تصدیق نہیں ہوئی۔ فائلیں دیکھ کر دوبارہ کوشش کریں۔');
+    $('#failure p').textContent = say('The forecasts did not load. Check your connection and try again.',
+      'پیشگوئیاں لوڈ نہیں ہوئیں۔ انٹرنیٹ دیکھ کر دوبارہ کوشش کریں۔');
   } finally { $('#loading').hidden = true; }
 }
 $('#retry').onclick = () => location.reload();

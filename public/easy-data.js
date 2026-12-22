@@ -279,6 +279,9 @@ export async function nearestDistrict(lat, lon) {
   const { list } = await districts();
   const inside = list.find(d => d.rings.some(r => pointIn(r, lon, lat)));
   if (inside) return inside;
+  // Near a border or the coast the simplified shapes can miss: accept up to about 50 km, else say it is outside.
+  const near = list.some(d => d.rings.some(r => r.some(([x, y]) => Math.hypot(x - lon, y - lat) < 0.5)));
+  if (!near) return null;
   return list.reduce((b, d) => ((d.lat - lat) ** 2 + (d.lon - lon) ** 2 < (b.lat - lat) ** 2 + (b.lon - lon) ** 2 ? d : b));
 }
 function pointIn(r, x, y) {

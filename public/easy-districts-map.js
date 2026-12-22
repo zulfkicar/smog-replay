@@ -1,5 +1,5 @@
 // District map: each district filled with its smog level for the chosen day. Tap to select.
-// Zoom with the buttons, the mouse wheel, a pinch, or + / - / 0 and the arrow keys; drag to move when zoomed.
+// Zoom with the buttons, Ctrl or Cmd and the mouse wheel (the wheel alone once zoomed in), a pinch, or + / - / 0 and the arrow keys; drag to move when zoomed.
 // The map is one tab stop: the search box is the keyboard way to pick a district by name.
 import { load, districts, level } from './easy-data.js';
 import { t } from './easy-i18n.js';
@@ -48,7 +48,8 @@ export async function districtMap(root, { onPick, selected, onPickMonitor }) {
   const toSvg = (cx, cy) => { const b = svg.getBoundingClientRect(); return [vb.x + (cx - b.left) / b.width * vb.w, vb.y + (cy - b.top) / b.height * vb.h]; };
 
   svg.addEventListener('wheel', e => { // only take the wheel when it changes the zoom, so the page still scrolls
-    const k = zoomK(); if (e.deltaY > 0 ? k <= 1.01 : k >= MAXK - 0.01) return;
+    const k = zoomK(); if (k <= 1.01 && !e.ctrlKey && !e.metaKey) return; // the whole country: let the page scroll
+    if (e.deltaY > 0 ? k <= 1.01 : k >= MAXK - 0.01) return;
     e.preventDefault(); zoomAt(e.deltaY < 0 ? 1.25 : 0.8, ...toSvg(e.clientX, e.clientY));
   }, { passive: false });
   const pts = new Map(); let start = null, moved = false;
