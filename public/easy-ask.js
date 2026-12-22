@@ -378,13 +378,13 @@ export function setupAsk({ getDistrict, getDay, pick, pickDay, pickMonitor, moun
         el('progress', { max: 1, value: state.loading }));
       return;
     }
-    const saved = await ai.cached();
     const msg = aiState === 'failed' ? t('ai.fail') : aiState === 'lost' ? t('ai.lost') : null;
-    aiBar.replaceChildren(
-      // After the GPU was lost, only a fresh page gets it back.
-      el('button', { className: 'btn aibtn', type: 'button', textContent: t(aiState ? 'ai.reload' : saved ? 'ai.on.saved' : 'ai.on'),
-        onclick: aiState ? () => location.reload() : turnOnAI }),
-      msg ? el('p', { className: 'small warn', textContent: msg }) : what());
+    // After the GPU was lost, only a fresh page gets it back.
+    const button = el('button', { className: 'btn aibtn', type: 'button', textContent: t(aiState ? 'ai.reload' : 'ai.on'),
+      onclick: aiState ? () => location.reload() : turnOnAI });
+    aiBar.replaceChildren(button, msg ? el('p', { className: 'small warn', textContent: msg }) : what());
+    // Whether the model is already saved needs a library from the network, so the button does not wait for it.
+    if (!aiState && await ai.cached()) button.textContent = t('ai.on.saved');
   }
   async function turnOnAI() {
     drawAI({ loading: 0 });
@@ -394,7 +394,7 @@ export function setupAsk({ getDistrict, getDay, pick, pickDay, pickMonitor, moun
   }
 
   const chips = qs => el('div', { className: 'chips' },
-    qs.map(q => el('button', { className: 'chip', type: 'button', textContent: q, onclick: () => ask(q) })));
+    qs.map(q => el('button', { className: 'chip', type: 'button', textContent: q, onclick: () => ask(q, true) })));
 
   // Suggestions for the chosen district and day: in the welcome, or as a divider in an ongoing conversation.
   async function refresh() {
@@ -411,10 +411,11 @@ export function setupAsk({ getDistrict, getDay, pick, pickDay, pickMonitor, moun
     thread.lastChild.scrollIntoView({ block: 'end' });
   }
 
-  async function ask(question) {
+  // own: one of the page's suggested questions, which the rules read reliably, so the (slow) AI need not read it.
+  async function ask(question, own = false) {
     if (busy) return;
     busy = true; panel.classList.add('busy'); sendBtn.disabled = true; thread.setAttribute('aria-busy', 'true');
-    try { await answer(question); } catch (err) { // a file did not load: say so instead of "Looking it up…" for ever
+    try { await answer(question, own); } catch (err) { // a file did not load: say so instead of "Looking it up…" for ever
       console.error(err);
       let box = thread.lastElementChild;
       if (!box?.matches('.a') || !box.querySelector('.loading')) thread.append(el('div', { className: 'q', textContent: question }), box = el('div', { className: 'a' }));
@@ -424,7 +425,7 @@ export function setupAsk({ getDistrict, getDay, pick, pickDay, pickMonitor, moun
     }
   }
 
-  async function answer(question) {
+  async function answer(question, own) {
     const q0 = question.toLowerCase().replace(/[?!.؟۔]+$/, '').trim();
     // Places (all of them, and provinces) and the day or period named (easy-query.js).
     let found = await placesIn(q0, getDistrict()), period = await periodIn(q0, getDay());
@@ -496,7 +497,7 @@ export function setupAsk({ getDistrict, getDay, pick, pickDay, pickMonitor, moun
     const noteFits = !rule || rule === 'why' || (learnish && (['level', 'chance', 'safe'].includes(rule) || hits[0]?.score >= 6));
     let plan = null;
     // Follow-ups are read by the rules, which carry over the last question's kind; the model tended to restart them.
-    if (ai.ready() && !follow && !hits.some(h => h.title.toLowerCase() === question.trim().toLowerCase())) plan = await ai.classify(question, await hintFor(found, period, day), convo.question);
+    if (ai.ready() && !own && !follow && !hits.some(h => h.title.toLowerCase() === question.trim().toLowerCase())) plan = await ai.classify(question, await hintFor(found, period, day), convo.question);
     if (plan?.type === 'none' && learnish && strong) plan = { ...plan, type: 'learn' };
     // "and Multan?" with nothing before it is still about Multan, not off-topic.
     if (plan?.type === 'none' && named && FOLLOW_UP.test(q0)) plan = null;
@@ -524,7 +525,7 @@ export function setupAsk({ getDistrict, getDay, pick, pickDay, pickMonitor, moun
       if (kind === 'learn') {
         const cands = hits.length ? hits : await search(question);
         // The model chooses only when the search is unsure (no clear winner); it can also say none fits.
-        const clear = cands[0]?.score >= 3 && cands[0].score >= 2 * (cands[1]?.score || 0);
+        const clear = cands[0]?.score >= 2.5 && cands[0].score >= 1.4 * (cands[1]?.score || 0);
         if (exact) ctx.passageId = exact.id;
         else if (rule === 'why') ctx.passageId = 'causes';
         else if (clear) ctx.passageId = cands[0].id;
@@ -544,7 +545,7 @@ export function setupAsk({ getDistrict, getDay, pick, pickDay, pickMonitor, moun
 
     // Show the computed answer at once; the AI's sentence (if any) is added when it has passed the checks.
     const { byId } = await districts();
-    const sumSlot = (plan || (follow && ai.ready())) && res.facts && LANG === 'en' ? el('p', { className: 'aisum pending', textContent: t('ai.writing') }) : null;
+    const sumSlot = (plan || ((follow || own) && ai.ready())) && res.facts && LANG === 'en' ? el('p', { className: 'aisum pending', textContent: t('ai.writing') }) : null;
     const understood = understoodLine(kind, d, day, ctx, found.ids.map(id => byId.get(id)?.name).filter(Boolean), plan || sumSlot, inherited, res);
     const more = kind === 'learn' && res.related?.length
       ? [note(t('a.learn.more')), chips(res.related.slice(0, 3).map(r => r.title))]

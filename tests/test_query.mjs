@@ -55,3 +55,13 @@ test('a place the archive does not have is noticed', async () => {
   for (const q of ['how was the air in lahore', 'how was it yesterday', 'how bad was the smog in general', 'which districts were worst in winter 2025',
     'was it safe to run outside in the evening', 'how was the air in december 2025']) assert.equal(await find(q), null, q);
 });
+
+test('questions about meanings find the right note', async () => {
+  const real = globalThis.fetch;
+  globalThis.fetch = async url => ({ json: async () => JSON.parse(await readFile(new URL(url), 'utf8')) });
+  const { search } = await import('../public/easy-knowledge.js');
+  for (const [q, id] of Object.entries({ 'What does AQI mean?': 'levels', 'AQI کا کیا مطلب ہے؟': 'levels', 'What does PM2.5 mean?': 'pm25',
+    'What is a smog day?': 'smogday', 'Where does the data come from?': 'sources', 'How accurate are the estimate maps?': 'estimates' }))
+    assert.equal((await search(q))[0].id, id, q);
+  globalThis.fetch = real;
+});
