@@ -1,0 +1,57 @@
+# Provider downloads, raw observations, local research stores and receipts
+/source-*/
+/winter-cache/
+raw/
+data/raw/
+cache/
+.cache/
+private/
+receipts/
+*.sqlite*
+*.db
+*.db-*
+*.parquet
+*.nc
+*.grib*
+*.gz
+*.joblib
+*.pkl
+
+# Site data: track what the Smog Replay site reads; the model maps and other inputs stay local
+/public/full/*
+!/public/full/archive*.json
+!/public/full/districts-lite.json
+!/public/full/series/
+!/public/full/observations/
+!/public/full/alert-library/
+!/public/full/alert-replay.json
+!/public/full/seasonal-v1.json
+
+# Optional local build inputs
+/model-inputs/
+
+# Credentials, editor state and machine-specific config
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+credentials*.json
+secrets*.json
+*.local
+.vscode/
+.idea/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+node_modules/
+*.log
+*.tmp
+*.bak
+Thumbs.db
+.DS_Store
+logs/

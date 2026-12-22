@@ -1,0 +1,4 @@
+* text=auto
+# Frozen fixtures / manifests can be compared by byte-level SHA-256.
+*.json -text
+*.png binary

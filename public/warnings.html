@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Warning explorer · Smog Replay</title>
+<link rel="stylesheet" href="easy.css">
+<link rel="stylesheet" href="warnings.css">
+</head>
+<body>
+<header><nav>
+  <a class="brand" href="./#districts"><i></i>Smog Replay</a>
+  <a id="data" href="./#data"></a>
+  <button class="btn" id="language"></button>
+</nav></header>
+<main>
+  <div class="scope">
+    <div><h1 id="title"></h1><p id="sample" class="sub"></p></div>
+    <div class="fields">
+      <label><span id="cityLabel"></span> <select id="city"></select></label>
+      <label><input type="checkbox" id="complete"> <span id="completeLabel"></span></label>
+    </div>
+  </div>
+  <p id="loading" role="status">Loading archive…</p>
+  <noscript>Enable JavaScript to explore the archive. / ریکارڈ دیکھنے کے لیے جاوا اسکرپٹ فعال کریں۔</noscript>
+  <div id="failure" role="alert" hidden><p></p><button class="btn" id="retry"></button></div>
+  <div id="ready" hidden>
+    <section class="card compare">
+      <div class="plot">
+        <div class="heading"><h2 id="caught"></h2><button class="link" id="reset"></button></div>
+        <div class="legend-line"><span class="fresh"><i></i><span id="newLabel"></span> <b id="newRate"></b></span>
+          <span class="ongoing"><i></i><span id="contLabel"></span> <b id="contRate"></b></span></div>
+        <div id="plot" dir="ltr" aria-hidden="true"></div>
+        <div class="adjust"><label for="cut" id="cutLabel"></label><output for="cut" id="value" dir="ltr"></output></div>
+        <input type="range" min="0" max="100" step="any" id="cut" dir="ltr" value="50">
+      </div>
+      <div class="benchmark">
+        <table aria-live="polite" aria-atomic="true">
+          <thead><tr><th id="result"></th><th id="model"></th><th id="repeat"></th></tr></thead>
+          <tbody id="comparison"></tbody>
+        </table>
+        <p class="small" id="baseline"></p>
+        <div class="budget"><h3 id="match"></h3><div id="choices"></div><p class="small" id="trade"></p></div>
+      </div>
+    </section>
+    <section class="cases">
+      <div class="heading"><h2 id="caseHeading"></h2><label><span class="sr" id="filterLabel"></span><select id="filter"></select></label></div>
+      <div class="card split">
+        <div class="list">
+          <div id="rows"></div>
+          <div class="pages"><button id="prev" class="btn"></button><span id="page" class="small"></span><button id="next" class="btn"></button></div>
+        </div>
+        <article id="case" tabindex="-1" aria-live="polite"></article>
+      </div>
+    </section>
+    <details class="method"><summary id="method"></summary><p id="definitions"></p><p id="source"></p></details>
+  </div>
+</main>
+<script type="module" src="warnings.js"></script>
+</body>
+</html>

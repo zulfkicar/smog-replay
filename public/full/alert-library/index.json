@@ -1,0 +1,75 @@
+{
+  "description": "Held-out two-stage smog-day chances, 2021-2025",
+  "series": [
+    {
+      "city": "islamabad",
+      "series": "islamabad",
+      "horizon": 24,
+      "file": "islamabad-24.json",
+      "n": 563
+    },
+    {
+      "city": "islamabad",
+      "series": "islamabad",
+      "horizon": 72,
+      "file": "islamabad-72.json",
+      "n": 506
+    },
+    {
+      "city": "islamabad",
+      "series": "islamabad_extension",
+      "horizon": 24,
+      "file": "islamabad_extension-24.json",
+      "n": 217
+    },
+    {
+      "city": "islamabad",
+      "series": "islamabad_extension",
+      "horizon": 72,
+      "file": "islamabad_extension-72.json",
+      "n": 205
+    },
+    {
+      "city": "karachi",
+      "series": "karachi",
+      "horizon": 24,
+      "file": "karachi-24.json",
+      "n": 590
+    },
+    {
+      "city": "karachi",
+      "series": "karachi",
+      "horizon": 72,
+      "file": "karachi-72.json",
+      "n": 499
+    },
+    {
+      "city": "lahore",
+      "series": "lahore",
+      "horizon": 24,
+      "file": "lahore-24.json",
+      "n": 655
+    },
+    {
+      "city": "lahore",
+      "series": "lahore",
+      "horizon": 72,
+      "file": "lahore-72.json",
+      "n": 576
+    },
+    {
+      "city": "peshawar",
+      "series": "peshawar",
+      "horizon": 24,
+      "file": "peshawar-24.json",
+      "n": 760
+    },
+    {
+      "city": "peshawar",
+      "series": "peshawar",
+      "horizon": 72,
+      "file": "peshawar-72.json",
+      "n": 671
+    }
+  ]
+}
