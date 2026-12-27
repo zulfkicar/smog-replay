@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 998 418" width="998" height="418" role="img" aria-labelledby="title desc">
+<title id="title">How the archived 24-hour warning is made</title>
+<desc id="desc">The input is a set of 33 features at 8 am. A LightGBM regressor uses the previous 90 days of errors to estimate two probabilities. A classifier estimates a third. The three estimates are checked against past outcomes and averaged. On 8 April 2021 the forecast was 36 percent and the observed 24-hour average was 76.4 micrograms per cubic metre.</desc>
+<rect x="0" y="0" width="998" height="418" rx="0" fill="#fcfefd" stroke="none" stroke-width="1"/>
+<text x="20" y="34" text-anchor="start" font-size="19" font-family="Trebuchet MS, Arial, sans-serif" fill="#102f41" font-weight="bold">33 inputs at 08:00</text>
+<text x="272" y="34" text-anchor="start" font-size="19" font-family="Trebuchet MS, Arial, sans-serif" fill="#102f41" font-weight="bold">LightGBM</text>
+<text x="457" y="34" text-anchor="start" font-size="19" font-family="Trebuchet MS, Arial, sans-serif" fill="#102f41" font-weight="bold">Three estimates</text>
+<text x="818" y="34" text-anchor="start" font-size="19" font-family="Trebuchet MS, Arial, sans-serif" fill="#102f41" font-weight="bold">Warning chance</text>
+<path d="M19 48 L978 48" fill="none" stroke="#a6bdc5" stroke-width="1" stroke-linejoin="round"/>
+<text x="20" y="98" text-anchor="start" font-size="19" font-family="Trebuchet MS, Arial, sans-serif" fill="#102f41">Past PM2.5</text>
+<text x="20" y="139" text-anchor="start" font-size="19" font-family="Trebuchet MS, Arial, sans-serif" fill="#102f41">Earlier weather</text>
+<text x="20" y="180" text-anchor="start" font-size="19" font-family="Trebuchet MS, Arial, sans-serif" fill="#102f41">Time of year</text>
+<path d="M168 91 L182 91" fill="none" stroke="#466370" stroke-width="1.8" stroke-linejoin="round"/>
+<circle cx="168" cy="91" r="3" fill="#466370" stroke="none" stroke-width="1"/>
+<path d="M168 132 L182 132" fill="none" stroke="#466370" stroke-width="1.8" stroke-linejoin="round"/>
+<circle cx="168" cy="132" r="3" fill="#466370" stroke="none" stroke-width="1"/>
+<path d="M168 173 L182 173" fill="none" stroke="#466370" stroke-width="1.8" stroke-linejoin="round"/>
+<circle cx="168" cy="173" r="3" fill="#466370" stroke="none" stroke-width="1"/>
+<path d="M182 91V173 M182 132H206" fill="none" stroke="#466370" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M206 95V195" fill="none" stroke="#466370" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M206 95 L237 95" fill="none" stroke="#466370" stroke-width="2" stroke-linejoin="round"/>
+<path d="M246 95 L237 99.32 L237 90.68 Z" fill="#466370" stroke="#466370" stroke-width="1" stroke-linejoin="round"/>
+<circle cx="257" cy="95" r="5" fill="#006b65" stroke="none" stroke-width="1"/>
+<text x="270" y="101" text-anchor="start" font-size="19" font-family="Trebuchet MS, Arial, sans-serif" fill="#006b65" font-weight="bold">Regressor</text>
+<path d="M371 95 L405 95" fill="none" stroke="#006b65" stroke-width="2" stroke-linejoin="round"/>
+<path d="M206 195 L237 195" fill="none" stroke="#466370" stroke-width="2" stroke-linejoin="round"/>
+<path d="M246 195 L237 199.32 L237 190.68 Z" fill="#466370" stroke="#466370" stroke-width="1" stroke-linejoin="round"/>
+<circle cx="257" cy="195" r="5" fill="#98401c" stroke="none" stroke-width="1"/>
+<text x="270" y="201" text-anchor="start" font-size="19" font-family="Trebuchet MS, Arial, sans-serif" fill="#98401c" font-weight="bold">Classifier</text>
+<path d="M371 195 L405 195" fill="none" stroke="#98401c" stroke-width="2" stroke-linejoin="round"/>
+<path d="M405 72V128" fill="none" stroke="#006b65" stroke-width="2" stroke-linejoin="round"/>
+<path d="M405 72 L438 72" fill="none" stroke="#006b65" stroke-width="2" stroke-linejoin="round"/>
+<path d="M447 72 L438 76.32 L438 67.68 Z" fill="#006b65" stroke="#006b65" stroke-width="1" stroke-linejoin="round"/>
+<text x="457" y="78" text-anchor="start" font-size="18" font-family="Trebuchet MS, Arial, sans-serif" fill="#006b65" font-weight="bold">Count crossings</text>
+<text x="457" y="100" text-anchor="start" font-size="16" font-family="Trebuchet MS, Arial, sans-serif" fill="#466370">Replay 90 days of errors</text>
+<path d="M657 72 L696 72" fill="none" stroke="#006b65" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="704" cy="72" r="7" fill="white" stroke="#006b65" stroke-width="2.5"/>
+<path d="M713 72 C750 72 768 133 819 133" fill="none" stroke="#006b65" stroke-width="2" stroke-linejoin="round"/>
+<path d="M405 128 L438 128" fill="none" stroke="#006b65" stroke-width="2" stroke-linejoin="round"/>
+<path d="M447 128 L438 132.32 L438 123.68 Z" fill="#006b65" stroke="#006b65" stroke-width="1" stroke-linejoin="round"/>
+<text x="457" y="134" text-anchor="start" font-size="18" font-family="Trebuchet MS, Arial, sans-serif" fill="#006b65" font-weight="bold">Fit a normal curve</text>
+<text x="457" y="156" text-anchor="start" font-size="16" font-family="Trebuchet MS, Arial, sans-serif" fill="#466370">Same 90 days of errors</text>
+<path d="M657 128 L696 128" fill="none" stroke="#006b65" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="704" cy="128" r="7" fill="white" stroke="#006b65" stroke-width="2.5"/>
+<path d="M713 128 C750 128 768 133 819 133" fill="none" stroke="#006b65" stroke-width="2" stroke-linejoin="round"/>
+<path d="M405 195 L438 195" fill="none" stroke="#98401c" stroke-width="2" stroke-linejoin="round"/>
+<path d="M447 195 L438 199.32 L438 190.68 Z" fill="#98401c" stroke="#98401c" stroke-width="1" stroke-linejoin="round"/>
+<text x="457" y="201" text-anchor="start" font-size="18" font-family="Trebuchet MS, Arial, sans-serif" fill="#98401c" font-weight="bold">Predict the event</text>
+<text x="457" y="223" text-anchor="start" font-size="16" font-family="Trebuchet MS, Arial, sans-serif" fill="#466370">Above 75 µg/m³ or not</text>
+<path d="M657 195 L696 195" fill="none" stroke="#98401c" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="704" cy="195" r="7" fill="white" stroke="#98401c" stroke-width="2.5"/>
+<path d="M713 195 C750 195 768 133 819 133" fill="none" stroke="#98401c" stroke-width="2" stroke-linejoin="round"/>
+<path d="M819 133 L836 133" fill="none" stroke="#102f41" stroke-width="2" stroke-linejoin="round"/>
+<path d="M845 133 L836 137.32 L836 128.68 Z" fill="#102f41" stroke="#102f41" stroke-width="1" stroke-linejoin="round"/>
+<circle cx="901" cy="133" r="53" fill="#e5f3ef" stroke="#006b65" stroke-width="2"/>
+<text x="901" y="129" text-anchor="middle" font-size="18" font-family="Trebuchet MS, Arial, sans-serif" fill="#006b65" font-weight="bold">Average</text>
+<text x="901" y="151" text-anchor="middle" font-size="17" font-family="Trebuchet MS, Arial, sans-serif" fill="#006b65">of three</text>
+<text x="20" y="262" text-anchor="start" font-size="18" font-family="Trebuchet MS, Arial, sans-serif" fill="#102f41" font-weight="bold">Calibration</text>
+<text x="144" y="262" text-anchor="start" font-size="18" font-family="Trebuchet MS, Arial, sans-serif" fill="#102f41">Earlier outcomes determine whether to adjust each estimate before taking the average.</text>
+<rect x="0" y="284" width="998" height="134" rx="0" fill="#eaf0f4" stroke="none" stroke-width="1"/>
+<text x="20" y="314" text-anchor="start" font-size="20" font-family="Trebuchet MS, Arial, sans-serif" fill="#102f41" font-weight="bold">Lahore   /   8 April 2021</text>
+<text x="977" y="314" text-anchor="end" font-size="16" font-family="Trebuchet MS, Arial, sans-serif" fill="#466370">Pakistan time</text>
+<text x="20" y="353" text-anchor="start" font-size="17" font-family="Trebuchet MS, Arial, sans-serif" fill="#466370">08:00   Forecast issued</text>
+<text x="20" y="390" text-anchor="start" font-size="23" font-family="Trebuchet MS, Arial, sans-serif" fill="#102f41" font-weight="bold">36% chance</text>
+<path d="M271 334 L271 397" fill="none" stroke="#a6bdc5" stroke-width="1" stroke-linejoin="round"/>
+<text x="300" y="353" text-anchor="start" font-size="17" font-family="Trebuchet MS, Arial, sans-serif" fill="#466370">09:00 on 8 April to 09:00 on 9 April</text>
+<text x="300" y="390" text-anchor="start" font-size="23" font-family="Trebuchet MS, Arial, sans-serif" fill="#102f41" font-weight="bold">76.4 µg/m³ measured</text>
+<path d="M694 334 L694 397" fill="none" stroke="#a6bdc5" stroke-width="1" stroke-linejoin="round"/>
+<text x="723" y="353" text-anchor="start" font-size="17" font-family="Trebuchet MS, Arial, sans-serif" fill="#466370">At a 50% warning cutoff</text>
+<text x="723" y="390" text-anchor="start" font-size="23" font-family="Trebuchet MS, Arial, sans-serif" fill="#98401c" font-weight="bold">Missed event</text>
+</svg>
