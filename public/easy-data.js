@@ -166,11 +166,21 @@ async function priorWindow(city, day) {
   }
 }
 
-// Both horizons cover 24 hours. The first interval starts at t+1 or t+49.
+// The year files store the issue day, not timestamps. The archive issues at
+// 08:00 PKT; the last of the 24 hourly intervals starts at t+h (docs/DATA.md).
+const issueTime = day => Date.parse(day + 'T08:00:00+05:00');
+const clock = new Intl.DateTimeFormat(LOCALE, { timeZone: TZ, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
+const forecastTime = instant => {
+  const time = clock.format(instant);
+  return t('chance.time', { time, hour: parseInt(time, 10) });
+};
+export const issueHour = day => forecastTime(issueTime(day));
 export function chancePeriod(day, horizon = 24) {
-  const start = horizon === 72 ? addDays(day, 2) : day;
-  const date = new Intl.DateTimeFormat(LOCALE, { timeZone: TZ, day: 'numeric', month: 'short' });
-  return t('chance.window', { from: date.format(noon(start)), to: date.format(noon(addDays(start, 1))) });
+  const hour = 3600000, end = issueTime(day) + (Number(horizon) + 1) * hour, start = end - 24 * hour;
+  const year = pktDay(end).slice(0, 4) === day.slice(0, 4) ? undefined : 'numeric';
+  const date = new Intl.DateTimeFormat(LOCALE, { timeZone: TZ, day: 'numeric', month: 'short', year });
+  const label = instant => date.format(instant) + ' ' + forecastTime(instant);
+  return t('chance.window', { from: label(start), to: label(end) });
 }
 
 export function chanceSource(city, day, source) {

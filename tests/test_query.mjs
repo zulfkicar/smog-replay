@@ -9,6 +9,7 @@ globalThis.fetch = async path => { // the archive files, from disk
   return { ok: true, json: async () => JSON.parse(body) };
 };
 const { periodIn, placesIn, unknownPlace } = await import('../public/easy-query.js');
+const { chancePeriod, issueHour } = await import('../public/easy-data.js');
 const DAY = '2026-12-04';
 const period = async q => { const p = await periodIn(q, DAY); return p.problem || (p.named ? p.from + ' ' + p.to : null); };
 
@@ -39,12 +40,53 @@ test('dates that do not exist or are not in the archive are reported', async () 
   for (const q of ['5 jan 2027', 'in 2017', 'december 2027']) assert.equal(await period(q), 'outside', q);
 });
 
+test('tomorrow is a target, not a new issue or a clamped archive day', async () => {
+  for (const [issue, target] of [
+    ['2024-08-01', '2024-08-02'], ['2024-02-28', '2024-02-29'], ['2024-02-29', '2024-03-01'],
+    ['2023-02-28', '2023-03-01'], ['2024-12-31', '2025-01-01'], ['2026-12-07', '2026-12-08'],
+  ]) {
+    for (const q of ['TOMORROW?', 'tomorow', 'tommorow', 'tomorrow’s forecast', 'tmrw', 'next day',
+      'Lahore میں کل سموگ کا کیا امکان ہے؟', 'کل لاہور میں سموگ ہو گی؟', 'کل کراچی میں سموگ رہے گی؟',
+      'کَل، اسلام آباد میں اسموگ کا کتنا چانس ہے؟', 'پشاور میں كل دھند ہوگی؟', 'کل کی پیش گوئی',
+      'کیا کل سموگ ہو سکتی ہے؟', 'کل سموگ متوقع ہے؟', 'کل سموگ ہونے والی ہے؟', 'کل کی پیشین گوئی',
+      'اگلے دن', 'kal smog hogi?', 'kal smog ka kya imkaan hai?', 'tmw', 'tomrrow']) {
+      assert.deepEqual(await periodIn(q, issue), { from: target, to: target, named: true, issue }, q);
+    }
+  }
+});
+
+test('past, ambiguous and explicit questions do not borrow a tomorrow issue', async () => {
+  for (const q of ['yesterday', 'کل لاہور میں سموگ تھی؟', 'کل سموگ کا امکان کیا تھا؟', 'کیا کل سموگ ہوئی؟',
+    'کل ہوا کیسی رہی؟', 'گزشتہ روز', 'kal smog ka chance tha?']) {
+    assert.deepEqual(await periodIn(q, '2025-01-01'), { from: '2024-12-31', to: '2024-12-31', named: true }, q);
+  }
+  for (const q of ['کل؟', 'کل لاہور میں سموگ؟', 'kal', 'day after tomorrow', 'tomorrow, 15 Aug 2024', 'yesterday or tomorrow?'])
+    assert.equal((await periodIn(q, '2024-08-01')).problem, 'unclear', q);
+  for (const q of ['۲/۸/۲۰۲۴', '۲ اگست، ۲۰۲۴', 'Aug 2, 2024', '2024-08-02',
+    '72 hour forecast for Lahore issued on 2 August 2024', '۲۴ گھنٹے کی پیش گوئی ۲ اگست ۲۰۲۴'])
+    assert.deepEqual(await periodIn(q, '2024-08-01'), { from: '2024-08-02', to: '2024-08-02', named: true }, q);
+  assert.equal((await periodIn('tomorrow, 2/8/2024', '2024-08-01')).issue, '2024-08-01');
+  assert.equal((await periodIn('yesterday', '2018-01-01')).problem, 'outside');
+  for (const q of ['کلین', 'مشکل', 'tomorrowland']) assert.equal(await period(q), null, q);
+});
+
+test('PKT windows use the issue and horizon, not local midnight or the requested date', () => {
+  assert.equal(issueHour('2024-08-01'), '08:00');
+  assert.equal(chancePeriod('2024-08-01'), '1 Aug 09:00 to 2 Aug 09:00 PKT');
+  assert.equal(chancePeriod('2024-02-27', 72), '29 Feb 09:00 to 1 Mar 09:00 PKT');
+  assert.equal(chancePeriod('2024-12-31'), '31 Dec 2024 09:00 to 1 Jan 2025 09:00 PKT');
+  assert.equal(chancePeriod('2024-12-30', 72), '1 Jan 2025 09:00 to 2 Jan 2025 09:00 PKT');
+});
+
 test('places, short names and Urdu names', async () => {
   const id = async q => (await placesIn(q, '044')).ids[0];
   assert.equal(await id('how was di khan'), await id('dera ismail khan'));
   assert.equal(await id('اوکاڑہ میں ہوا'), await id('okara'));
   assert.equal((await placesIn('karachi in 2023', '044')).karachi, true);
   assert.equal((await placesIn('karachi east in 2023', '044')).karachi, false);
+  for (const [name, expected] of [['لاهور،', '044'], ['كراچي؟', '146'], ['پشاور۔', '025'],
+    ['اسلام آباد', '128'], ['اسلام آباد', '128'], ['اسلاماباد', '128'], ['Islam Abad', '128']])
+    assert.equal(await id(name), expected, name);
 });
 
 test('a place the archive does not have is noticed', async () => {

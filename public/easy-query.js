@@ -13,7 +13,8 @@ const AREAS = [['clifton', '150'], ['lyari', '150'], ['gulistan-e-johar', '146']
 const ALIASES = {
   'di khan': 'dera ismail khan', 'd.i. khan': 'dera ismail khan', 'd i khan': 'dera ismail khan',
   'dg khan': 'dera ghazi khan', 'd.g. khan': 'dera ghazi khan', 'd g khan': 'dera ghazi khan',
-  'ry khan': 'rahim yar khan', 'pindi': 'rawalpindi', 'isb': 'islamabad', 'khi': 'karachi', 'lhr': 'lahore',
+  'ry khan': 'rahim yar khan', 'pindi': 'rawalpindi', 'isb': 'islamabad', 'khi': 'karachi', 'lhr': 'lahore', 'pew': 'peshawar',
+  'islam abad': 'islamabad', 'اسلام اباد': 'islamabad', 'اسلامآباد': 'islamabad', 'اسلاماباد': 'islamabad',
   'nawabshah': 'shaheed benazirabad', 'umerkot': 'umer kot', 'mirpurkhas': 'mirpur khas',
 };
 // Urdu names of the larger districts, mapped to their English names (the chat and the search box).
@@ -41,14 +42,21 @@ export const PROVINCES = {
   'پنجاب': 'Punjab', 'سندھ': 'Sindh', 'خیبر پختونخوا': 'Khyber Pakhtunkhwa', 'بلوچستان': 'Balochistan', 'گلگت بلتستان': 'Gilgit-Baltistan', 'آزاد کشمیر': 'Azad Jammu & Kashmir',
 };
 const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-const wordRe = name => new RegExp('(^|[^a-z\\u0600-\\u06ff])' + esc(name) + '([^a-z\\u0600-\\u06ff]|$)');
+const wordRe = name => new RegExp('(^|[^\\p{L}])' + esc(name) + '([^\\p{L}]|$)', 'u');
+
+// Urdu keyboards differ in letter forms, vowel marks and digits. Keep the original question for display.
+function normalize(q) {
+  return q.normalize('NFKC').toLowerCase().replace(/ك/g, 'ک').replace(/ي/g, 'ی').replace(/ه/g, 'ہ')
+    .replace(/[\u0640\u064b-\u0652\u200c-\u200f]/g, '').replace(/[۰-۹٠-٩]/g, d => d.charCodeAt(0) & 15)
+    .replace(/\b(?:tomm?orr?ow?s?|tomrrow|tmrw?|tmro|tmw)\b/g, 'tomorrow').replace(/\s+/g, ' ').trim();
+}
 
 // Every district, Karachi neighbourhood and province named in `q` (lower-case), in the order they appear.
 export async function placesIn(q, current) {
   const names = await placeNames(), byName = new Map(names);
   const all = [...names, ...AREAS, ...Object.entries({ ...UR_PLACES, ...ALIASES }).map(([u, en]) => [u, byName.get(en)]).filter(x => x[1])]
     .sort((a, b) => b[0].length - a[0].length);
-  let rest = q;
+  let rest = normalize(q);
   const found = [], provinces = [];
   let karachi = false; // the city was named, not one of its districts
   // Provinces first, but not where a district has the same words ("Gilgit" stays a district).
@@ -78,7 +86,8 @@ export async function placesIn(q, current) {
 // question with every known place removed; a word left where a place belongs is returned, with the nearest
 // district name when it looks like a misspelling.
 const NOT_PLACES = new Set(('a an the it its this that these those there here my our your his her their me you we us i he she they all any each every some most more ' +
-  'today yesterday tomorrow now then ever last next past previous first second week weeks month months year years day days date time times ' +
+  'today yesterday tomorrow kal now then ever last next past previous first second week weeks month months year years day days date time times ' +
+  'chance chances odds probability likelihood risk smoggy ' +
   'winter winters summer spring autumn fall season seasons smog air pollution aqi pm pm2 pollutants level levels quality weather data archive site map maps forecast forecasts ' +
   'morning afternoon evening night noon midnight hour hours bad good safe clean dirty worse worst best high low average general total terms urdu english ' +
   'pakistan country district districts city cities town area areas place places region province provinces monitor monitors sensor sensors ' +
@@ -117,9 +126,51 @@ const monthEnd = (y, m) => ymd(y, m, new Date(Date.UTC(y, m + 1, 0)).getUTCDate(
 const winter = y => [ymd(y, 10, 1), monthEnd(y + 1, 1)]; // November to February
 const W = '([a-z]+|[\\u0600-\\u06ff]+)';
 
-// The day or period a question names: {from, to, named}. Without one, the chosen day (named: false).
+// کل can mean yesterday or tomorrow. Past tense wins even in a question about a probability.
+function relativeDay(q) {
+  const past = /\byesterday\b|the day before\b|گزشتہ روز|پچھلے دن/.test(q);
+  const future = /\btomorrow\b|\bnext day\b|اگلے (?:دن|روز)|آئندہ روز/.test(q);
+  if ((past && future) || /\bday after tomorrow\b/.test(q)) return 'unclear';
+  if (past) return 'past';
+  if (future) return 'future';
+  if (!wordRe('کل').test(q) && !/\bkal\b/.test(q)) return null;
+  if (/آج کل/.test(q)) return null;
+  if (/تھ[اےی]|گزرا|گزرے|گزشتہ|\b(was|were|did|tha|thi|thay|thee)\b/.test(q)) return 'past';
+  // رہے گی is future, but رہی on its own describes yesterday.
+  if (/ہو *گ[ایے]|[ےی] *گ[ایے]|(?:آنے|ہونے) وال|\b(will|ho *g[aiy])\b/.test(q)) return 'future';
+  if (/ہوئی|رہ[ایے]|گئی|گیا|کیا ہوا[؟?]?$|\bhui\b/.test(q)) return 'past';
+  if (/ہو *سکت|امکان|چانس|فیصد|خدشہ|خطرہ|متوقع|پیش(?:ی?ن)? *گوئی|[%٪]|\b(chances?|probability|odds|likely|forecast|imkaa?n)\b/.test(q)) return 'future';
+  return 'unclear';
+}
+
+// For tomorrow, from/to name the requested calendar day, even at the end of the
+// archive. Only the issue date can be used to look up a probability.
+export function tomorrowFrom(issue) {
+  const target = addDays(issue, 1);
+  return { from: target, to: target, named: true, issue };
+}
+
 export async function periodIn(q0, day) {
-  const a = await archive();
+  const q = normalize(q0).replace(/[,،]/g, ' ');
+  const a = await archive(), parsed = parsePeriod(q, day, a);
+  const relative = relativeDay(q);
+  if (parsed.problem === 'invalid') return parsed;
+  if (relative === 'future') {
+    const tomorrow = tomorrowFrom(day);
+    if (parsed.named && (parsed.from !== parsed.to || ![day, tomorrow.from].includes(parsed.from)))
+      return { ...parsed, problem: 'unclear' };
+    return tomorrow;
+  }
+  if (parsed.named) return parsed;
+  if (relative === 'unclear') return { ...parsed, named: true, problem: 'unclear' };
+  if (relative === 'past') {
+    const date = addDays(day, -1);
+    return { from: date, to: date, named: true, ...(date < a.first ? { problem: 'outside' } : {}) };
+  }
+  return parsed;
+}
+
+function parsePeriod(q, day, a) {
   // problem: 'outside' (nothing of it is in the archive) or 'invalid' (31 February): the chat says so.
   const clamp = (f0, t0) => {
     const [f, t] = f0 <= t0 ? [f0, t0] : [t0, f0];
@@ -129,7 +180,6 @@ export async function periodIn(q0, day) {
   const invalid = { from: day, to: day, named: true, problem: 'invalid' };
   const isoDay = s => realDay(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(8));
   const Y = +day.slice(0, 4), M = +day.slice(5, 7) - 1;
-  const q = q0.replace(/[,،]/g, ' '); // English and Urdu commas ("20 دسمبر، 2025", as the site writes dates)
   let m;
   if ((m = q.match(/\b(20\d\d-\d\d-\d\d)\b.*?\b(?:to|and|until|till|-)\s+(20\d\d-\d\d-\d\d)\b/))) return isoDay(m[1]) && isoDay(m[2]) ? clamp(m[1], m[2]) : invalid;
   if ((m = q.match(/\b(20\d\d-\d\d-\d\d)\b/))) return isoDay(m[1]) ? clamp(m[1], m[1]) : invalid;
@@ -157,10 +207,9 @@ export async function periodIn(q0, day) {
     if (!realDay(y, mi, +m[1])) return invalid;
     return clamp(ymd(y, mi, +m[1]), ymd(y, mi, Math.min(+m[2], +monthEnd(y, mi).slice(8))));
   }
-  // one day: "4 dec 2021", "dec 4 2021", "4 دسمبر 2021"
-  for (const [k, re] of [new RegExp('(\\d{1,2})(?:st|nd|rd|th)?\\s+(?:of\\s+)?' + W + '(?:\\s+(20\\d\\d))?', 'u'),
-    new RegExp(W + '\\s+(\\d{1,2})(?:st|nd|rd|th)?(?:\\s+(20\\d\\d))?(?![\\d])', 'u')].entries()) {
-    const x = q.match(re); if (!x) continue;
+  // One day: skip non-dates like "72 hours" before "4 dec 2021" or "4 دسمبر 2021".
+  for (const [k, re] of [new RegExp(D + '\\s+(?:of\\s+)?' + W + YR, 'gu'),
+    new RegExp(W + '\\s+' + D + YR + '(?!\\d)', 'gu')].entries()) for (const x of q.matchAll(re)) {
     const [dd, ww] = k === 0 ? [x[1], x[2]] : [x[2], x[1]], mi = monthOf(ww);
     if (mi < 0) continue;
     if (!realDay(+(x[3] || Y), mi, +dd)) return invalid;
@@ -197,7 +246,6 @@ export async function periodIn(q0, day) {
   if (/\b(ever|all[- ]time|on record|since 2018|all years|every year)\b/.test(q)) return clamp(a.first, a.last);
   // relative to the chosen day
   if (/\b(today|that day|this day)\b|آج/.test(q)) return clamp(day, day);
-  if (/\byesterday\b|the day before\b|گزشتہ روز/.test(q) || (/(^|\s)کل(\s|$)/.test(q) && /تھ[اےی]/.test(q))) { const d = addDays(day, -1); return clamp(d, d); }
   if ((m = q.match(/\b(?:last|past|previous)\s+(\d{1,3})\s+(day|week|month)s?\b/)))
     return clamp(addDays(day, -(+m[1] * { day: 1, week: 7, month: 30 }[m[2]] - 1)), day);
   if (/\b(last|past|previous)\s+week\b|\bweek before\b|پچھلے ہفتے/.test(q)) return clamp(addDays(day, -7), addDays(day, -1));
